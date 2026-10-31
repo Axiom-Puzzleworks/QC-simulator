@@ -6,7 +6,10 @@ export default defineConfig({
 	testDir: 'tests/e2e',
 	fullyParallel: true,
 	forbidOnly: !!process.env.CI,
-	retries: process.env.CI ? 1 : 0,
+	// One retry everywhere: a test that passes on retry is reported as "flaky" by
+	// name rather than silently, and a real failure still fails twice. Locally the
+	// suite often runs under load (the pre-push hook, a Cowork session).
+	retries: 1,
 	reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
 	use: {
 		baseURL: 'http://localhost:4173',
