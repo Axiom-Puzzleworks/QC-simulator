@@ -28,7 +28,7 @@ Tasks:
 
 1. Record the hosting and integration findings from the site repository review in `docs/adr/001-publishing-context.md`: Render, SvelteKit with `adapter-node` and sitewide prerendering, client-only Labs classification, the three publication options, and the decision to develop standalone.
 2. Scaffold the repository with the SvelteKit CLI: Svelte 5 (runes forced, as the site does in `vite.config.ts`), TypeScript strict, `adapter-static`, mdsvex, ESLint with `eslint-plugin-svelte`, Prettier with the Svelte plugin, `svelte-check`, Vitest, Playwright, axe-core, Husky pre-commit hooks. Pin the same Svelte, SvelteKit and Vite major versions as the site. Copy the site's Prettier settings (tabs, single quotes, no trailing commas, 100-character width).
-3. Set up CI (GitHub Actions): install, `svelte-check`, lint, unit tests, build, Playwright smoke test, upload the build as an artifact, deploy to a **Render Static Site** on `main` for staging. Confirm with the sponsor whether the Render staging URL should sit behind a sub-domain such as `quantum.axiom-verity.com` (a DNS record only) or stay on Render's default URL.
+3. Set up CI (GitHub Actions): install, `svelte-check`, lint, unit tests, build, Playwright smoke test, upload the build as an artifact, deploy to a **Render Static Site** on `main` for staging, on Render's default URL. No sub-domain: the sponsor has decided the simulator is one of several projects that will live under paths on Axiom-verity.com.
 4. Create `src/lib/quantum/tokens.css` by copying the colour, typography, radius, spacing and shadow values from the site's `DESIGN.md` frontmatter and named rules. Install the same `@fontsource` packages (Newsreader, Inter, IBM Plex Mono). Record in the ADR that tokens are copied, not imported, so this repository never depends on the site's.
 5. Write `README.md` (how to run, test, deploy; the boundary with the site repository) and `docs/adr/000-template.md`.
 6. Seed `content/citations.json` from the specification's Works Cited list.
@@ -69,7 +69,7 @@ Tasks:
 
 1. `worker/sim.worker.ts` with Comlink: `loadCircuit`, `runTo(opIndex)`, `getSnapshot(opIndex)`, `measure(register, seed)`, `batchRun(n, onProgress)`. Transferable `Float64Array` buffers to avoid copies.
 2. `worker/client.svelte.ts`: a runes-based `SimulationSession` class exposing current op index, snapshot, probabilities, phases and controls as `$state`/`$derived`, constructing the worker only in `onMount`. A synchronous in-thread fallback computes the lesson's default state at build time so every component has a meaningful server-rendered frame.
-3. `viz/PhaseWheel.svelte` legend and the shared `phaseToColour` function with the cyclic colour map; contrast-checked against the paper and surface backgrounds. Raise the colour-map exception with the sponsor at this point (design document section 5.4).
+3. `viz/PhaseWheel.svelte` legend and the shared `phaseToColour` function with the cyclic colour map; contrast-checked against the paper and surface backgrounds. The colour-map exception is already accepted by the sponsor (design document section 5.7).
 4. `viz/AmplitudeBars.svelte`: SVG up to 64 states, Canvas above; animated transitions; text alternative and data-table toggle.
 5. `viz/StateGrid.svelte`: joint-register grid (rows = target value, columns = counting value), Canvas-backed, hover tooltip with amplitude, probability and phase.
 6. `viz/CircuitDiagram.svelte`: SVG circuit from a `Circuit`, grouped by stage tags, draggable and keyboard-operable playhead, greyed "identity" ops.
@@ -258,7 +258,7 @@ Style guide for prose: the site's board-paper register for the plain-English lay
 |------|-----------|--------|------------|-------|
 | Site framework versions move on during the sixteen weeks | Medium | Integration friction later | Pin the site's major versions at the start; re-check at the integration-readiness review and upgrade then if needed | Developer |
 | Accidental change to the Axiom-verity.com repository | Low | Breach of the sponsor's instruction | All work in `QC-simulator`; the site repository is opened read-only for reference; the ADR states the boundary | Developer |
-| The phase colour map is judged incompatible with the single-accent design system | Medium | Visual rework of the state views | Raised with the sponsor in phase 2 at the first visual review; fallback is a lightness-plus-two-hue encoding using navy and gold-bronze for positive and negative real parts | Developer and sponsor |
+| Several future projects share the Axiom-verity.com domain and `/labs` section | Medium | Naming or routing collisions at publication | Keep all code under `$lib/quantum` and all routes under one slug; the integration-readiness review proposes a slug that leaves room for siblings | Developer |
 | SME reviewers unavailable in the review windows | Medium | Launch slips | Book both windows at project start; allow asynchronous review via staging and a comments document | Project lead |
 | Canvas/SVG performance on low-end corporate laptops | Medium | Degraded experience | Worker isolation, Canvas above 64 states, snapshot-per-stage for large circuits, nightly throttled tests | Developer |
 | Mathematical error in prose or maths layer | Medium | Credibility | Specification numbers pinned in tests; every maths-layer formula cross-checked by SME; ADR records any deviation from the specification | Developer and SME |
@@ -286,6 +286,6 @@ Not in scope for v1.0 but recorded so the architecture leaves room:
 ## 9. Immediate next steps
 
 1. Sponsor reviews [DESIGN.md](DESIGN.md) and this plan; confirms the module list, the sixteen-week baseline, the two review windows, and the switch to SvelteKit.
-2. Sponsor confirms whether the Render staging site should sit on a `quantum.axiom-verity.com` sub-domain or Render's default URL, and whether the phase colour-map exception is acceptable in principle.
+2. Decided 31 October 2026: the phase colour-map exception is accepted; a standalone look and feel is acceptable; no sub-domain, staging stays on Render's default URL.
 3. Developer executes phase 0 and opens the first pull request: SvelteKit scaffold with the site's conventions and tokens, CI deploying to the Render static staging site.
 4. Phase 1 begins with the `StateVector` and gate kernels, test-first against the specification's N = 15 numbers.

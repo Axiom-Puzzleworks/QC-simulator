@@ -304,12 +304,18 @@ The `core` and `algorithms` folders have no dependency on anything in `viz`, the
 
 ### 5.7 Deployment and the path to Axiom-verity.com
 
-**Now: standalone, in this repository.** The simulator is developed and proven in `QC-simulator` as its own SvelteKit project. `vite build` with `adapter-static` produces a static folder. For review it is deployed as a **Render Static Site** on a Render-provided URL (or, if preferred, behind a sub-domain such as `quantum.axiom-verity.com`, which is a DNS record and not a change to the site repository). CI builds every pull request, runs unit, end-to-end and accessibility tests, and publishes a preview. The sponsor can review each milestone at that URL without anything touching the live site.
+**Sponsor decisions recorded 31 October 2026.**
 
-**Later, if and when the sponsor decides to publish.** Three options exist, in order of preference. None is started under this plan; the design simply keeps all three open.
+- The phase colour-map exception (section 5.4) is accepted.
+- A **standalone look and feel is acceptable**. The simulator need not reproduce the site's masthead or page chrome; the site's tokens remain the starting palette and type so that a later move under the site is a light touch, but the simulator may develop its own identity within them.
+- **No sub-domain**, at least for now. The simulator is one of several future projects that will live on Axiom-verity.com, so its eventual home is a path on the main domain, not `quantum.axiom-verity.com`. Staging uses Render's default URL. This could be revisited later.
+
+**Now: standalone, in this repository.** The simulator is developed and proven in `QC-simulator` as its own SvelteKit project. `vite build` with `adapter-static` produces a static folder. For review it is deployed as a **Render Static Site** on Render's default URL. CI builds every pull request, runs unit, end-to-end and accessibility tests, and publishes a preview. The sponsor can review each milestone at that URL without anything touching the live site.
+
+**Later, if and when the sponsor decides to publish.** Three options exist, in order of preference. None is started under this plan; the design simply keeps all three open. Because several projects will share the domain, option 1 (a path on the main site) is the expected destination, and the simulator should be built so that it can live alongside sibling projects under a common `/labs` section.
 
 1. **Native route in the site repository.** Copy `src/lib/quantum` into the site's `$lib`, add a `/labs/quantum-threat-explorer` route (or a module-per-page set under it), add a `labs.ts` entry with `governanceNotes` linking to the site's existing cryptography and post-quantum glossary and risk entries, add the route to `sitemap.xml`'s static list and `llms.txt`, and render through the site's `SeoHead`. The pages prerender under the site's sitewide default, inherit the masthead, breadcrumb and design system, and run on the existing Render Node service with no new environment variables and no database use. This is the cleanest outcome and is why the simulator shares the site's framework and conventions.
-2. **Standalone static site on a sub-domain**, linked from a Labs entry. Zero code change to the site repository; the visitor leaves the main site's chrome.
+2. **Standalone static site on a sub-domain**, linked from a Labs entry. Zero code change to the site repository; the visitor leaves the main site's chrome. Ruled out for now by the sponsor's no-sub-domain decision; kept here only as a documented pivot.
 3. **Iframe embed** of the standalone build inside a Labs page. Not recommended: it duplicates chrome, complicates accessibility and breaks the site's "no content behind hydration" rule for the embedded part.
 
 **Labs policy classification.** Under the site's ratified Labs security policy the simulator is a **client-only** demo: it makes no network request after page load, holds no credentials and incurs no server cost. It therefore qualifies for the policy's "ship freely and first" path and needs no member gating, rate limiting or spend cap. The design keeps it that way: no feature may add a server call.
@@ -341,7 +347,7 @@ The `core` and `algorithms` folders have no dependency on anything in `viz`, the
 |------------------|-------------------------------|
 | Hosting and brand were unknown in v0.1 | Resolved by the repository review (section 1.2): Render, SvelteKit with sitewide prerendering, a ratified light-only design system. Tokens are copied, not linked, so this repository never depends on the site repository. |
 | Svelte major-version drift between the two repositories by the time of publication | Pin the same Svelte, SvelteKit and Vite major versions as the site at project start; re-check at the integration-readiness review |
-| The phase colour map could read as a breach of the single-accent rule | Recorded as a chart-interior exception in section 5.4; raised with the sponsor at the first visual review so it is a decision, not a surprise |
+| The phase colour map could read as a breach of the single-accent rule | Resolved: the sponsor accepted the chart-interior exception on 31 October 2026 (section 5.7) |
 | mdsvex is a dependency the site does not have | Lessons are written so prose and components separate cleanly; the integration-readiness review includes a dry-run conversion of one module to the site's typed-static pattern |
 | Mathematical or factual errors in content would damage credibility with the CISO persona | Subject-matter review gate before launch; unit tests pin the maths; citations carry review dates |
 | Published quantum resource estimates change quickly | Keep estimates in one data file with "last reviewed" dates and ranges; schedule a quarterly review |
