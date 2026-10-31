@@ -53,11 +53,28 @@ export default defineConfig({
 			alias: {
 				// The Cowork visuals hand-off folder. See visuals/BRIEF.md.
 				$visuals: 'visuals'
+			},
+
+			typescript: {
+				// The generated config type-checks src/ and test/, but this project's
+				// tests live in tests/ and its command-line tools in scripts/.
+				config: (config) => {
+					config.include.push('../tests/**/*.ts', '../scripts/**/*.ts');
+				}
 			}
 		})
 	],
 	test: {
 		include: ['tests/unit/**/*.test.ts', 'src/**/*.test.ts'],
-		environment: 'node'
+		environment: 'node',
+		coverage: {
+			provider: 'v8',
+			// The milestone M1 bar: the engine and algorithms are the parts whose
+			// correctness can be proven, so they carry the coverage requirement.
+			include: ['src/lib/quantum/core/**/*.ts', 'src/lib/quantum/algorithms/**/*.ts'],
+			exclude: ['**/index.ts'],
+			reporter: ['text', 'html'],
+			thresholds: { lines: 95, statements: 95, functions: 95, branches: 90 }
+		}
 	}
 });

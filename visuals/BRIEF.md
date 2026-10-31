@@ -167,12 +167,23 @@ Other bases coprime to 15:
 
 ### The four key frames of the state
 
-| Stage                  | What is lit                                                                                          | Probability                                                               |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Setup                  | one cell: counting 0, target 1                                                                       | 1                                                                         |
-| Superposition          | counting 0 to 15, all at target 1 (16 cells)                                                         | 1/16 each                                                                 |
-| Modular exponentiation | counting x at target 7^x mod 15: targets cycle 1, 7, 4, 13 as x goes 0, 1, 2, 3, 4, 5 ... (16 cells) | 1/16 each                                                                 |
-| After inverse QFT      | counting 0, 4, 8, 12 crossed with target 1, 4, 7, 13 (16 cells)                                      | 1/16 each; each counting column totals 1/4; phases differ within a column |
+| Stage                  | What is lit                                                                                          | Probability                                                           |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Setup                  | one cell: counting 0, target 1                                                                       | 1                                                                     |
+| Superposition          | counting 0 to 15, all at target 1 (16 cells)                                                         | 1/16 each                                                             |
+| Modular exponentiation | counting x at target 7^x mod 15: targets cycle 1, 7, 4, 13 as x goes 0, 1, 2, 3, 4, 5 ... (16 cells) | 1/16 each                                                             |
+| After inverse QFT      | counting 0, 4, 8, 12 crossed with target 1, 4, 7, 13 (16 cells)                                      | 1/16 each; each counting column totals 1/4; phases in the table below |
+
+In the first three frames every lit cell has phase 0. After the inverse QFT, the phases are as follows, computed by the simulator and pinned by its tests. Phase 0 and phase π are the pair that cancel, so make that contrast the clearest in the phase colour map.
+
+| Target \ counting | 0   | 4    | 8   | 12   |
+| ----------------- | --- | ---- | --- | ---- |
+| 1                 | 0   | 0    | 0   | 0    |
+| 7                 | 0   | 3π/2 | π   | π/2  |
+| 4                 | 0   | π    | 0   | π    |
+| 13                | 0   | π/2  | π   | 3π/2 |
+
+So column 0 is a single colour, column 8 alternates between two opposite colours, and columns 4 and 12 step through all four quarter turns in opposite directions.
 
 ### Measurement outcomes
 

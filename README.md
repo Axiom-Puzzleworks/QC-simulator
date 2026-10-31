@@ -12,7 +12,12 @@ It is intended for eventual publication on Axiom-verity.com. Until the sponsor d
 
 ## Status
 
-Phase 0 (foundations) is complete: the SvelteKit shell, design tokens, placeholder pages for all eight modules, tests and CI. No simulation code exists yet; phase 1 builds the engine.
+Phases 0 and 1 are complete. The SvelteKit shell, design tokens, placeholder pages for all eight modules, tests and CI are in place. The simulation engine and Shor's algorithm reproduce every number in the specification. Phase 2 connects the engine to the visual components.
+
+```sh
+npm run shor                 # break the specification's toy RSA key on the command line
+npm run test:coverage        # unit tests with the 95% coverage gate
+```
 
 ## Run it
 

@@ -370,7 +370,7 @@
 				"Frame 1 setup: one lit cell at counting 0, target 1",
 				"Frame 2 superposition: counting 0-15 all lit at target 1, each probability 1/16",
 				"Frame 3 modular exponentiation: staircase, counting x lit at target 7^x mod 15, cycling 1, 7, 4, 13",
-				"Frame 4 after inverse QFT: 16 lit cells, counting 0, 4, 8, 12 crossed with target 1, 4, 7, 13, each cell probability 1/16 (so each counting column totals 1/4), with cells in a column showing different phases"
+				"Frame 4 after inverse QFT: 16 lit cells, counting 0, 4, 8, 12 crossed with target 1, 4, 7, 13, each cell probability 1/16 (so each counting column totals 1/4), with the phases given in BRIEF.md section 5: column 0 all phase 0, column 8 alternating 0 and pi, columns 4 and 12 stepping through all four quarter turns"
 			],
 			"status": "placeholder",
 			"notes": "Numbers are fixed by the specification; see BRIEF.md 'Canonical numbers'. Do not invent values."

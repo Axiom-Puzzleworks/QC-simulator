@@ -35,7 +35,7 @@ Tasks:
 
 **Milestone M0:** the Render staging URL serves a prerendered "hello" page in the site's visual register; CI is green on a trivial pull request.
 
-**Phase 0 status (31 October 2026):** built and verified locally. Done beyond the original task list: placeholder pages for all eight modules, the `Visual` component and visuals manifest for the Cowork hand-off (section 6.1), and end-to-end tests for prerendering, network isolation, console errors and accessibility. Outstanding, because each needs the sponsor's accounts: creating the GitHub repository, pushing, and connecting `render.yaml` as a Render Blueprint. M0 is met once those three steps are done and the first CI run is green.
+**Phase 0 status (31 October 2026):** built and verified locally. Done beyond the original task list: placeholder pages for all eight modules, the `Visual` component and visuals manifest for the Cowork hand-off (section 6.1), and end-to-end tests for prerendering, network isolation, console errors and accessibility. The code is pushed to the private repository `Axiom-Puzzleworks/QC-simulator` and CI is green on Node 26.13.0. Outstanding: connecting `render.yaml` as a Render Blueprint, which needs the sponsor's Render account. M0 is met once the staging URL serves the site.
 
 ### Phase 1 — Simulation core (weeks 2 to 3)
 
@@ -62,6 +62,25 @@ Tasks:
 11. A command-line script (`npm run shor -- --N 15 --a 7`) that prints the same report as the specification's Python script, for side-by-side verification.
 
 **Milestone M1:** the CLI prints a report matching the specification's reference output; test coverage of `core` and `algorithms` is at or above 95 percent.
+
+**Phase 1 status (31 October 2026): M1 met.** All eleven tasks are done, with these differences from the task list:
+
+- The modular-multiplication table builder lives in `algorithms/shor.ts`, not `core/permutation.ts`, so the engine core has no dependency on number theory.
+- Post-processing follows the specification's own rule rather than a separate `limitDenominator`: it takes the last continued-fraction convergent whose denominator is below N, then tests that denominator and its multiples. It never substitutes a different measurement after a failure.
+- The command-line report is `npm run shor`, with options `--p --q --e --message --a --t --seed --attempts`, and runs on Node's built-in TypeScript support. Its format follows the specification's Python script; it shows failed runs and measures again.
+- Type checking now covers `tests/` and `scripts/`; the generated SvelteKit configuration only covered `test/`.
+
+Results:
+
+| Check                               | Result                                                 |
+| ----------------------------------- | ------------------------------------------------------ |
+| Unit tests                          | 124 pass, including 600 property-based random circuits |
+| Coverage of `core` and `algorithms` | 99.8% of lines, 100% of branches and functions         |
+| N = 15 distribution                 | exactly 0.25 at 0, 4, 8 and 12                         |
+| Success per run, N = 15             | 75% with the multiple check, 50% without               |
+| N = 21 preset (15 qubits)           | about 11 ms per full run; 82% success per run          |
+
+Verifying the phases after the inverse QFT corrected one statement in the visuals brief: the counting-0 column has a single phase, not differing ones. `visuals/BRIEF.md` section 5 now lists the exact phases.
 
 ### Phase 2 — Worker bridge and visual primitives (weeks 4 to 5)
 
