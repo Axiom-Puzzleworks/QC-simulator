@@ -2,7 +2,7 @@
 
 **Project:** Browser-based quantum computer simulator and learning aid for Axiom-verity.com
 **Audience for this document:** project sponsor, content reviewers, implementing engineers
-**Status:** Initial design proposal, v0.1 (31 October 2026)
+**Status:** Initial design proposal, v0.2 (31 October 2026; revised the same day after reviewing the Axiom-verity.com repository)
 **Companion document:** [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
 
 ---
@@ -25,6 +25,22 @@ The source specification in this folder ("Software Design Specification: Classic
 - Not a benchmark of real hardware. Everything runs noise-free on the visitor's CPU. The application says so repeatedly, because the difference between "we simulated 8 qubits" and "someone built 4,000 logical qubits" is itself a key learning outcome.
 - Not investment or procurement advice. The implications module presents public consensus (NIST PQC standards, regulator guidance, published resource estimates) with sources and dates.
 
+### 1.2 Publishing context: what the Axiom-verity.com repository tells us
+
+The live site's repository was reviewed read-only on 31 October 2026. Nothing in it is to be changed by this project; publication on the live site is a separate decision to be taken once the simulator is complete and proven. The findings below shape this design so that the eventual decision is cheap.
+
+| Finding | Source in the site repository | Consequence for this design |
+|---------|-------------------------------|-----------------------------|
+| The site is **SvelteKit on Svelte 5** with runes forced project-wide, TypeScript, Vite, hand-authored CSS on custom properties. | `CLAUDE.md`, `SVELTE5.md`, `vite.config.ts` | The simulator is built in **SvelteKit and Svelte 5**, not React, so it can later be transplanted as a route without introducing a second UI framework. |
+| Hosting is **Render**, as a Node web service using `adapter-node`. Sitewide `prerender = true`; only routes that read Supabase or auth opt out. The site's rule is that every page returns full server-rendered HTML and never gates real content behind hydration. | `CLAUDE.md` Rendering section | All lesson prose must prerender to static HTML. Only the interactive panels hydrate. Simulator code must be server-safe (no `window` or Worker construction at module scope). |
+| A **Supabase** backend exists, structurally read-only, with Auth and a member tier. | `CLAUDE.md` Data section | The simulator needs **no database and no backend**. Everything runs in the visitor's browser; progress lives in `localStorage`. This matches the sponsor's wish to avoid the database. |
+| A ratified **Labs security policy** classifies demos as client-only or server-proxied. Client-only demos "ship freely and first" with no further gate. | `src/docs/v4-labs-security-policy.md` | The simulator is a client-only demo by construction and therefore falls under the no-gate path. |
+| `/labs/[slug]` entries are typed-static records with a `governanceNotes` block linking each demo back to the site's risk and control library, and a `draft`/`published` gate. `/learning` holds curated, ordered paths in a board or practitioner register. | `src/lib/labs.ts`, `src/routes/learning` | The natural future home is a **Labs entry** carrying the running demo, possibly paired with a Learning path that walks the modules in order. The design's eight modules already map onto a path's "stops". |
+| The design system is **light-only**, "Central-Bank / Regulator Publication": paper ground, navy ink, one gold-bronze accent, Newsreader serif headings, Inter body, IBM Plex Mono for data, near-square corners, no dark mode, no glow, no second accent hue. | `DESIGN.md` at the repository root | The simulator adopts these tokens from day one. The earlier proposal for a dark theme is withdrawn. Phase colouring in the visualisations needs a recorded exception (section 5.4). |
+| Editorial registers are defined: a **board-paper register** (implication first, short declarative sentences, no unexplained jargon) with a **layered-depth pattern** that opens with a "What this means for the board" summary before descending into detail. British English. `.eyebrow` labels are functional only, never decorative. | `src/docs/v4-editorial-guide.md` | This matches the plain-English and maths layers already proposed; the labels and voice are aligned to the site's conventions. |
+| The site has **no test runner** and no analytics yet; validation is `svelte-check` and lint. | `CLAUDE.md` Commands | The simulator repository keeps its own Vitest and Playwright suites. The analytics proposal is dropped; the site will decide analytics sitewide. |
+| Conventions: tabs, single quotes, no trailing commas, 100-character lines, Prettier with the Svelte plugin, Node 20 or later. | `CLAUDE.md` Conventions, `package.json` | The simulator repository adopts the same formatting and tooling so a future transplant produces a clean diff. |
+
 ---
 
 ## 2. Audience and learning outcomes
@@ -38,7 +54,7 @@ The source specification in this folder ("Software Design Specification: Classic
 - **Security architect / CISO team member** who wants to verify that the demonstration is mathematically honest and to see the circuit and amplitudes.
 - **Graduate / early-career technologist** using the site as a first encounter with quantum computing.
 
-Every screen therefore has two layers: a **plain-English layer** (always visible) and a **"Show me the maths" layer** (collapsed by default). Nothing in the plain-English layer depends on reading the maths layer.
+Every screen therefore has two layers: a **plain-English layer** (always visible, written in the site's board-paper register) and a **"Show me the maths" layer** (collapsed by default, practitioner register). Nothing in the plain-English layer depends on reading the maths layer. Each module opens with a short summary under the functional label "What this means for the board", following the site's layered-depth pattern.
 
 ### 2.3 Learning outcomes
 
@@ -86,7 +102,7 @@ Total guided time is about 35 minutes. Module 0 plus modules 5 and 7 form a 15-m
 - **Circuits are timelines.** A horizontal circuit diagram with a draggable playhead. Scrubbing the playhead re-renders the state at that gate (the simulator snapshots state after each gate for circuits of this size).
 - **Measurement is a dice roll you can repeat.** A prominent "Measure" button, a histogram that accumulates over repeated runs, and a counter of successes and failures.
 - **Scale is a mountain.** The final module uses a log-scale chart where the visitor's own laptop, a supercomputer, "all the atoms in the Earth" and "the observable universe" appear as horizon lines, and the state vectors for RSA-512 and RSA-2048 tower above them.
-- Tone: calm, confident, no science-fiction clichés. Colour palette and typography follow Axiom-verity.com brand guidelines (to be supplied); dark and light themes are both supported.
+- Tone: calm, confident, no science-fiction clichés. Colour palette and typography follow the Axiom-verity.com design system: paper-white ground, navy ink, one gold-bronze accent, Newsreader headings, Inter body, IBM Plex Mono for numbers and labels, near-square corners. Light mode only; there is no dark theme, matching the site.
 
 ### 3.3 Interaction principles
 
@@ -167,66 +183,80 @@ Also available in this module:
 
 | Concern | Choice | Reason |
 |---------|--------|--------|
-| Language | TypeScript 5.x, strict mode | Sponsor requirement; browser execution; strong typing for the numeric core |
-| Build | Vite | Fast, static output, trivial deployment to any host |
-| UI framework | React 18, function components and hooks | Large component ecosystem, easy for future contributors; the UI is view-only over a pure simulation core, so the framework is replaceable |
-| State | Zustand (small store) for app and lesson state; simulation state lives in a Web Worker | Keeps React renders cheap and the simulator independent of the UI |
-| Visualisation | SVG via React for circuits and small state views; HTML Canvas 2D for the 16 x 16 grid and large amplitude bar charts; D3 scales and shapes only (no D3 DOM manipulation) | SVG for crisp, accessible, inspectable diagrams; Canvas where thousands of bars must animate at 60 fps |
-| Bloch sphere | Three.js in a lazily loaded chunk, with an SVG orthographic fallback | Only the qubit module needs 3D; the fallback keeps the site working without WebGL |
-| Maths typesetting | KaTeX, rendered at build time where possible | Fast; the maths layer must not slow the plain-English layer |
-| Content | MDX files per module | Writers edit prose and embed interactive components without touching TypeScript |
-| Worker bridge | Comlink | Typed RPC to the simulation worker |
-| Testing | Vitest (unit), Playwright (end-to-end and visual regression), axe-core (accessibility) | |
-| Lint and format | ESLint, Prettier, typescript-eslint | |
-| Analytics | Privacy-respecting, cookie-less page and module-completion counts (for example Plausible), configurable off | Audience includes regulated institutions; no personal data |
+| Language | TypeScript (strict), matching the site's TypeScript 6 line | Sponsor requirement; browser execution; strong typing for the numeric core |
+| Framework | **SvelteKit with Svelte 5 runes**, the same stack as Axiom-verity.com | One UI framework across the site; a future transplant is a route move, not a rewrite; Svelte's compiled output keeps the bundle small |
+| Build and adapter | Vite; `adapter-static` for the standalone build, switching to the site's `adapter-node` on integration | Static output for standalone hosting; the site already prerenders by default so the pages carry over unchanged |
+| State | Svelte runes (`$state`, `$derived`) in `.svelte.ts` modules for lesson and app state; simulation state lives in a Web Worker | Matches `SVELTE5.md`; no extra state library |
+| Visualisation | SVG rendered by Svelte for circuits and small state views; HTML Canvas 2D for the 16 x 16 grid and large amplitude bar charts; D3 scale and shape helpers only (no D3 DOM manipulation) | SVG for crisp, accessible, inspectable diagrams; Canvas where thousands of bars must animate at 60 fps |
+| Bloch sphere | SVG orthographic projection with drag interaction; no WebGL dependency | Keeps the restrained visual register and avoids a 600 KB 3D library; a WebGL version is on the backlog if ever wanted |
+| Maths typesetting | KaTeX, rendered at build time so the prerendered HTML contains the formulas | The maths layer must not slow the plain-English layer; no client-side typesetting |
+| Content | mdsvex (Markdown in Svelte) files per module, with a small set of custom components | Writers edit prose and embed interactives without touching TypeScript; compiles to prerenderable Svelte components. If the site later prefers its typed-static pattern, the prose converts mechanically |
+| Worker bridge | Comlink, with the worker created inside `onMount` so server rendering never touches it | Typed RPC to the simulation worker; prerender-safe |
+| Testing | Vitest (unit), Playwright (end-to-end and visual regression), axe-core (accessibility) | The site has no test runner; the simulator keeps its own suites in its own repository |
+| Lint and format | ESLint with `eslint-plugin-svelte`, Prettier with the Svelte plugin, `svelte-check`; the site's conventions (tabs, single quotes, no trailing commas, 100-character lines) | A future move into the site repository produces a clean diff |
+| Analytics | None in the simulator | The site decides analytics sitewide; the simulator collects nothing |
 
-No backend. The build output is a folder of static files. Routing uses history routing with a 404 fallback to index.html, or hash routing if the Axiom-verity.com host cannot provide rewrites (to be confirmed in phase 0 of the implementation plan).
+No backend and no database. The standalone build is a folder of static files. Routing is ordinary SvelteKit file-based routing, prerendered; the standalone host serves a 404 fallback for unknown paths.
 
 ### 5.2 Source layout
+
+The layout follows SvelteKit conventions and keeps everything transplantable under a single `$lib/quantum` namespace, so a future move into the site repository is a copy of one folder plus a handful of route files.
 
 ```
 quantum-threat-explorer/
   src/
-    core/                 Pure TypeScript simulation engine. No DOM, no React.
-      state-vector.ts     StateVector class: Float64Array re/im, n qubits
-      gates.ts            H, X, Z, S, T, phase, controlled-phase, SWAP, CNOT kernels
-      permutation.ts      Controlled permutation (modular multiply) kernel
-      qft.ts              QFT and inverse QFT as gate sequences
-      measure.ts          Marginal distributions, seedable sampling, collapse
-      circuit.ts          Circuit = ordered GateOps; executor with per-gate snapshots
-      complex.ts          Small helpers (hue from phase, magnitude)
-    algorithms/
-      number-theory.ts    gcd, extended Euclid, modular inverse, modpow, continued fractions
-      rsa-toy.ts          Key generation, encrypt, decrypt for small p, q
-      shor.ts             Builds the order-finding circuit for (N, a, t, m); post-processing
-      grover.ts           Builds oracle + diffusion circuit for a predicate; optimal iterations
-      toy-cipher.ts       4-bit block cipher used by the Grover oracle
-    worker/
-      sim.worker.ts       Comlink-exposed API: run, step, snapshot, measure, batch-run
-      protocol.ts         Message types shared with the UI
-    viz/                  Reusable visual components (React)
-      AmplitudeBars.tsx   Bars with phase hue, Canvas-backed above ~64 states
-      StateGrid.tsx       16 x 16 (or r x c) joint-register grid
-      CircuitDiagram.tsx  SVG circuit with playhead
-      Histogram.tsx       Measurement histogram with accumulating runs
-      BlochSphere.tsx     Three.js with SVG fallback
-      PhaseWheel.tsx      Legend
-      ContinuedFractionLadder.tsx
-      GroverRotation.tsx  2D rotation view
-      MemoryMountain.tsx  Log-scale scaling chart
-    lessons/              One folder per module: MDX content and module-specific components
-      00-why/ 01-rsa/ 02-toy-key/ 03-qubit/ 04-circuits/ 05-shor/ 06-grover/ 07-scale/
-    app/                  Shell, routing, progress rail, theme, Lab mode
-    content/              Glossary, citations.json (with "last reviewed" dates), quiz bank
+    lib/quantum/
+      core/                      Pure TypeScript simulation engine. No DOM, no Svelte.
+        state-vector.ts          StateVector class: Float64Array re/im, n qubits
+        gates.ts                 H, X, Z, S, T, phase, controlled-phase, SWAP, CNOT kernels
+        permutation.ts           Controlled permutation (modular multiply) kernel
+        qft.ts                   QFT and inverse QFT as gate sequences
+        measure.ts               Marginal distributions, seedable sampling, collapse
+        circuit.ts               Circuit = ordered GateOps; executor with per-gate snapshots
+        complex.ts               Small helpers (hue from phase, magnitude)
+      algorithms/
+        number-theory.ts         gcd, extended Euclid, modular inverse, modpow, continued fractions
+        rsa-toy.ts               Key generation, encrypt, decrypt for small p, q
+        shor.ts                  Builds the order-finding circuit for (N, a, t, m); post-processing
+        grover.ts                Builds oracle + diffusion circuit for a predicate; optimal iterations
+        toy-cipher.ts            4-bit block cipher used by the Grover oracle
+      worker/
+        sim.worker.ts            Comlink-exposed API: run, step, snapshot, measure, batch-run
+        protocol.ts              Message types shared with the UI
+        client.svelte.ts         Runes-based client wrapper; constructs the worker in onMount only
+      viz/                       Reusable visual components (Svelte 5)
+        AmplitudeBars.svelte     Bars with phase hue, Canvas-backed above ~64 states
+        StateGrid.svelte         16 x 16 (or r x c) joint-register grid
+        CircuitDiagram.svelte    SVG circuit with playhead
+        Histogram.svelte         Measurement histogram with accumulating runs
+        BlochSphere.svelte       SVG orthographic sphere with drag
+        PhaseWheel.svelte        Legend
+        ContinuedFractionLadder.svelte
+        GroverRotation.svelte    2D rotation view
+        MemoryMountain.svelte    Log-scale scaling chart
+      lesson/                    Lesson-shell components: Module, Stage, Maths, BoardSummary,
+                                 SelfCheck, Cite, Interactive
+      content/                   Glossary, citations.json (with "last reviewed" dates), quiz bank,
+                                 estimates.json (resource estimates with review dates)
+      tokens.css                 Design tokens copied from the site's DESIGN.md frontmatter
+    routes/
+      +layout.svelte             Standalone shell (masthead stand-in, progress rail, footer)
+      +layout.ts                 export const prerender = true
+      +page.svelte               Landing page: full journey and executive path
+      modules/[slug]/            One route per module; prose in lessons/*.svx via mdsvex
+      lab/                       Lab mode: every simulator control without narration
+    lessons/
+      00-why.svx 01-rsa.svx 02-toy-key.svx 03-qubit.svx 04-circuits.svx
+      05-shor.svx 06-grover.svx 07-scale.svx
   tests/
-    core/                 Unit tests against the specification's numbers
+    core/                        Unit tests against the specification's numbers
     algorithms/
-    e2e/                  Playwright journeys
-  public/
-  docs/                   This document, implementation plan, architecture decision records
+    e2e/                         Playwright journeys
+  static/
+  docs/                          This document, implementation plan, architecture decision records
 ```
 
-The `core` and `algorithms` folders have no dependency on anything in `viz`, `app` or the DOM. They are the only parts of the system where correctness is mathematically checkable, and they are tested exhaustively.
+The `core` and `algorithms` folders have no dependency on anything in `viz`, the routes, or the DOM. They are the only parts of the system where correctness is mathematically checkable, and they are tested exhaustively. The `lib/quantum` folder as a whole has no dependency on the standalone shell in `routes/+layout.svelte`, which exists only so the simulator can be developed and reviewed on its own.
 
 ### 5.3 Simulation engine design
 
@@ -251,28 +281,40 @@ The `core` and `algorithms` folders have no dependency on anything in `viz`, `ap
 
 ### 5.4 Visual layer design
 
-- Every visual component takes plain data (a `Float64Array` of probabilities and phases, or a `CircuitView` model) so it can be reused in Lab mode and in MDX lessons.
-- Rendering budget: 16 ms per frame for animations; Canvas views redraw only on data change; SVG circuit diagrams are memoised per circuit.
+- Every visual component takes plain data (a `Float64Array` of probabilities and phases, or a `CircuitView` model) through typed `$props()`, so it can be reused in Lab mode and in the mdsvex lessons.
+- Components render a meaningful static frame on the server (the lesson's default state, computed at build time) and only start the worker and animations after mount. This honours the site's rule that real content never waits for hydration.
+- Rendering budget: 16 ms per frame for animations; Canvas views redraw only on data change; SVG circuit diagrams are derived once per circuit with `$derived`.
 - Animations between simulator snapshots interpolate amplitude magnitude and phase (shortest arc) over 300 to 600 ms, are skippable, and are disabled under `prefers-reduced-motion`.
-- Colour: phase hue uses a perceptually uniform cyclic colour map so that equal phase differences look equally different; magnitude is encoded in height or lightness, never only in hue, so the views remain usable for colour-blind visitors. Every chart carries a text alternative and a data-table toggle.
+- Colour follows the site's design system everywhere in the interface: navy, ink, paper, hairlines and the single gold-bronze accent for interactive states and labels. **One recorded exception:** the interior of phase-bearing charts uses a perceptually uniform cyclic colour map, because a complex phase is a point on a circle and a single accent hue cannot show it. This is data colour, confined to chart marks, never applied to interface chrome, buttons or text. Magnitude is encoded in height or lightness, never only in hue, so the views remain usable for colour-blind visitors. Charts that carry no phase (histograms, the memory mountain, gauges) use navy and gold-bronze only. Every chart carries a text alternative and a data-table toggle.
+- Shapes, spacing, shadows and typography follow the site's named rules: near-square corners, the One Lift Rule (at most one shadow token per surface), Newsreader for headings, IBM Plex Mono for every number in a chart or table.
 
 ### 5.5 Content pipeline
 
-- Module prose lives in MDX with a small set of custom components (`<Interactive>`, `<Maths>`, `<Callout kind="business">`, `<SelfCheck>`, `<Cite id>`).
-- Citations are kept in `content/citations.json` with title, URL, access date and a "claim" field; the Works Cited list in the specification seeds this file. A build step fails if an MDX `<Cite>` references an unknown id.
+- Module prose lives in mdsvex files with a small set of custom components (`<BoardSummary>`, `<Interactive>`, `<Maths>`, `<Callout kind="business">`, `<SelfCheck>`, `<Cite id>`). Each module opens with `<BoardSummary>`, rendered under the functional label "What this means for the board".
+- Prose is written to the site's editorial guide: board-paper register in the plain-English layer (implication first, short declarative sentences, jargon glossed on first use), practitioner register in the maths layer, British English throughout. No decorative labels above headings.
+- Citations are kept in `content/citations.json` with title, URL, access date and a "claim" field; the Works Cited list in the specification seeds this file. A build step fails if a `<Cite>` references an unknown id. Where a term already exists in the site's glossary, the simulator's glossary entry records the site slug so a future integration can link to it instead.
 - A glossary (qubit, amplitude, interference, superposition, period, modulus, oracle, logical vs. physical qubit, PQC, crypto-agility) powers hover definitions.
+- No `{@html}` anywhere in lesson rendering, matching the site's standing rule; mdsvex compiles prose to components, and KaTeX output is generated at build time into the component tree.
 
 ### 5.6 Accessibility, privacy and compliance
 
 - WCAG 2.2 AA target: keyboard operation of every control including the playhead and sliders; sensible focus order; ARIA live regions for measurement results; colour contrast; text alternatives for all charts.
 - No cookies, no accounts, no personal data. Progress is stored in `localStorage` only, with a visible "clear my progress" control.
-- Content security policy with no inline scripts; all third-party assets self-hosted (fonts, KaTeX, Three.js) so the site works inside corporate networks that block CDNs.
+- No inline scripts, so the pages work under a strict content security policy; all assets self-hosted (fonts via `@fontsource`, the same packages the site uses, and KaTeX) so the pages work inside corporate networks that block CDNs.
 
-### 5.7 Deployment
+### 5.7 Deployment and the path to Axiom-verity.com
 
-- `vite build` produces `dist/`. Output is deployed to Axiom-verity.com under a path to be agreed (proposal: `axiom-verity.com/quantum`), with Vite's `base` configured accordingly.
-- The hosting mechanism depends on how Axiom-verity.com is served today (static host, CMS, reverse proxy). Phase 0 of the implementation plan confirms this and sets up a staging URL.
-- CI builds on every pull request, runs unit, end-to-end and accessibility tests, and publishes a preview. Production deploys are from tagged releases.
+**Now: standalone, in this repository.** The simulator is developed and proven in `QC-simulator` as its own SvelteKit project. `vite build` with `adapter-static` produces a static folder. For review it is deployed as a **Render Static Site** on a Render-provided URL (or, if preferred, behind a sub-domain such as `quantum.axiom-verity.com`, which is a DNS record and not a change to the site repository). CI builds every pull request, runs unit, end-to-end and accessibility tests, and publishes a preview. The sponsor can review each milestone at that URL without anything touching the live site.
+
+**Later, if and when the sponsor decides to publish.** Three options exist, in order of preference. None is started under this plan; the design simply keeps all three open.
+
+1. **Native route in the site repository.** Copy `src/lib/quantum` into the site's `$lib`, add a `/labs/quantum-threat-explorer` route (or a module-per-page set under it), add a `labs.ts` entry with `governanceNotes` linking to the site's existing cryptography and post-quantum glossary and risk entries, add the route to `sitemap.xml`'s static list and `llms.txt`, and render through the site's `SeoHead`. The pages prerender under the site's sitewide default, inherit the masthead, breadcrumb and design system, and run on the existing Render Node service with no new environment variables and no database use. This is the cleanest outcome and is why the simulator shares the site's framework and conventions.
+2. **Standalone static site on a sub-domain**, linked from a Labs entry. Zero code change to the site repository; the visitor leaves the main site's chrome.
+3. **Iframe embed** of the standalone build inside a Labs page. Not recommended: it duplicates chrome, complicates accessibility and breaks the site's "no content behind hydration" rule for the embedded part.
+
+**Labs policy classification.** Under the site's ratified Labs security policy the simulator is a **client-only** demo: it makes no network request after page load, holds no credentials and incurs no server cost. It therefore qualifies for the policy's "ship freely and first" path and needs no member gating, rate limiting or spend cap. The design keeps it that way: no feature may add a server call.
+
+**Known site constraint to respect.** The simulator must not rely on HTTP security headers for correctness. It does not.
 
 ---
 
@@ -284,8 +326,10 @@ The `core` and `algorithms` folders have no dependency on anything in `viz`, `ap
 | Faithful reproduction of the specification's N = 15, a = 7, t = 4 circuit as the primary narrative | Generalised Shor with t = 2m from the start | Exact 0.25 peaks make the interference story unmissable. The general case is offered as the N = 21 preset so the simplification is disclosed, not hidden. |
 | Controlled modular multiply as a permutation kernel, not a decomposed Toffoli circuit | Full reversible arithmetic circuit | Decomposition adds hundreds of gates and teaches nothing to this audience; the maths layer and module 7 explain that real hardware must decompose it and that this is a major cost. |
 | Grover oracle marks states by classical evaluation of a toy cipher | Reversible cipher circuit | Same reason; the "checker" framing is honest and standard for simulators, and the toy cipher gives the oracle a tangible meaning. |
-| React and Vite single-page app, no backend | Next.js, Astro, Svelte | Static output and zero server dependency simplify hosting on an existing domain; React's ecosystem suits the number of reusable visuals. Astro was a close second for content-heavy sites and could still host the shell if Axiom-verity.com already uses it. |
-| Canvas for the big views, SVG for the rest | All SVG, or WebGL everywhere | Thousands of animated bars need Canvas; circuits and small views benefit from SVG's accessibility and crispness; WebGL is confined to the optional Bloch sphere. |
+| SvelteKit with Svelte 5, developed standalone, no backend | React and Vite (the v0.1 proposal), Next.js, Astro | Axiom-verity.com is SvelteKit with Svelte 5 runes on Render. Sharing the framework means a future publication is a route move rather than a second framework or an iframe. The simulation core is framework-free either way, so nothing mathematical depends on this choice. |
+| Prerender-first components with a meaningful static frame | Client-only rendering of interactives | The site never gates real content behind hydration; lesson prose and default chart states must be in the HTML. |
+| Canvas for the big views, SVG for the rest, no WebGL | All SVG, or WebGL for 3D | Thousands of animated bars need Canvas; circuits and small views benefit from SVG's accessibility and crispness; an SVG Bloch sphere avoids a large dependency and suits the restrained visual register. |
+| Site design tokens from day one; light mode only; one recorded data-colour exception for phase | Own palette, dark theme | The site's design system is ratified and light-only; adopting it now removes a re-skin later. Phase needs a cyclic colour map, which is recorded as a chart-interior exception rather than a new interface accent. |
 | Honest failure handling in Shor runs | The specification script's fallback to a resonant state | Probabilistic failure is a learning outcome (LO6). |
 | No sign-in, no personal data | Accounts for progress tracking | The audience's institutions have strict rules; frictionless access matters more than tracking. |
 
@@ -295,8 +339,10 @@ The `core` and `algorithms` folders have no dependency on anything in `viz`, `ap
 
 | Risk or question | Mitigation or decision needed |
 |------------------|-------------------------------|
-| Hosting constraints on Axiom-verity.com (path, rewrites, CSP, CMS) are unknown | Phase 0 discovery; the design supports hash routing and sub-path deployment as fallbacks |
-| Brand guidelines not yet supplied | Build with design tokens; swap palette and type once supplied |
+| Hosting and brand were unknown in v0.1 | Resolved by the repository review (section 1.2): Render, SvelteKit with sitewide prerendering, a ratified light-only design system. Tokens are copied, not linked, so this repository never depends on the site repository. |
+| Svelte major-version drift between the two repositories by the time of publication | Pin the same Svelte, SvelteKit and Vite major versions as the site at project start; re-check at the integration-readiness review |
+| The phase colour map could read as a breach of the single-accent rule | Recorded as a chart-interior exception in section 5.4; raised with the sponsor at the first visual review so it is a decision, not a surprise |
+| mdsvex is a dependency the site does not have | Lessons are written so prose and components separate cleanly; the integration-readiness review includes a dry-run conversion of one module to the site's typed-static pattern |
 | Mathematical or factual errors in content would damage credibility with the CISO persona | Subject-matter review gate before launch; unit tests pin the maths; citations carry review dates |
 | Published quantum resource estimates change quickly | Keep estimates in one data file with "last reviewed" dates and ranges; schedule a quarterly review |
 | Performance on low-end devices and locked-down corporate laptops | Worker-based simulation, no WebGL dependency, capability checks, CI run on a throttled Playwright profile |
@@ -313,3 +359,4 @@ The `core` and `algorithms` folders have no dependency on anything in `viz`, `ap
 4. An accessibility audit passes WCAG 2.2 AA with no critical issues.
 5. Two subject-matter reviewers (one cryptographer, one quantum computing practitioner) sign off the content.
 6. Three members of the target audience complete a moderated walkthrough and can state LO1, LO4, LO7 and LO9 in their own words afterwards.
+7. An integration-readiness review confirms the simulator could be moved into the Axiom-verity.com repository as a client-only Labs entry without design-system exceptions beyond the recorded phase colour map, without any server call, and without any change to the site's data layer. The review is a report; the move itself is a separate decision for the sponsor.

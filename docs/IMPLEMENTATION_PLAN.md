@@ -1,8 +1,10 @@
 # Quantum Threat Explorer — Implementation Plan
 
 **Companion to:** [DESIGN.md](DESIGN.md)
-**Status:** v0.1 (31 October 2026)
+**Status:** v0.2 (31 October 2026; revised after reviewing the Axiom-verity.com repository)
 **Planning assumptions:** one full-time TypeScript developer with AI pair-programming support, one part-time content author (about two days a week), subject-matter reviewers available for two review windows. Durations are in working weeks and should be re-baselined after phase 1.
+
+**Boundary:** all work happens in the `QC-simulator` repository. The Axiom-verity.com repository is read for reference only and is not changed by this plan. Publishing on the live site is a separate decision the sponsor will take once the simulator is complete and proven; this plan ends with the simulator proven on its own staging URL and a written integration-readiness report.
 
 ---
 
@@ -11,7 +13,8 @@
 - **Core first, then visuals, then narrative.** The simulation engine is the part that can be proven correct against the specification; it is built and tested before any pixel is drawn. Visual components are then built against real simulator output, and lesson prose is written last against working interactives.
 - **Vertical slice early.** By the end of phase 3 the Shor module works end to end, ugly but true. Everything after that is widening and polishing. The sponsor sees the centrepiece at week 7, not week 16.
 - **Trunk-based development.** Short-lived feature branches merged to `main` through pull requests with green CI. Every merge deploys to a staging URL. Production deploys are tagged releases.
-- **Definition of done** for every ticket: typed, linted, unit-tested where it touches `core` or `algorithms`, accessible by keyboard, works in the three target browsers, documented in the relevant architecture decision record (ADR) or MDX file where it changes behaviour.
+- **Built to be moved.** The simulator shares the live site's framework (SvelteKit, Svelte 5 runes), formatting conventions and design tokens, and keeps all of its code under one `$lib/quantum` folder, so that a future move into the site repository is a copy rather than a port. Nothing in the simulator calls a server or a database.
+- **Definition of done** for every ticket: typed, passes `svelte-check` and lint, unit-tested where it touches `core` or `algorithms`, prerenders to meaningful HTML, accessible by keyboard, works in the target browsers, documented in the relevant architecture decision record (ADR) or lesson file where it changes behaviour.
 
 ---
 
@@ -23,14 +26,14 @@
 
 Tasks:
 
-1. Confirm hosting for Axiom-verity.com: how the domain is served, whether a sub-path (`/quantum`) or sub-domain is preferred, whether rewrites to `index.html` are possible, what CSP headers are in place. Record the answer in `docs/adr/001-hosting.md`.
-2. Scaffold the repository: Vite + React + TypeScript (strict), ESLint, Prettier, Vitest, Playwright, axe-core, Husky pre-commit hooks.
-3. Set up CI (GitHub Actions or equivalent): install, type-check, lint, unit tests, build, Playwright smoke test, upload `dist/` as an artifact, deploy to staging on `main`.
-4. Create the design-token file (colours, type scale, spacing, motion durations) with placeholder values pending brand guidelines.
-5. Write `README.md` (how to run, test, deploy) and `docs/adr/000-template.md`.
+1. Record the hosting and integration findings from the site repository review in `docs/adr/001-publishing-context.md`: Render, SvelteKit with `adapter-node` and sitewide prerendering, client-only Labs classification, the three publication options, and the decision to develop standalone.
+2. Scaffold the repository with the SvelteKit CLI: Svelte 5 (runes forced, as the site does in `vite.config.ts`), TypeScript strict, `adapter-static`, mdsvex, ESLint with `eslint-plugin-svelte`, Prettier with the Svelte plugin, `svelte-check`, Vitest, Playwright, axe-core, Husky pre-commit hooks. Pin the same Svelte, SvelteKit and Vite major versions as the site. Copy the site's Prettier settings (tabs, single quotes, no trailing commas, 100-character width).
+3. Set up CI (GitHub Actions): install, `svelte-check`, lint, unit tests, build, Playwright smoke test, upload the build as an artifact, deploy to a **Render Static Site** on `main` for staging. Confirm with the sponsor whether the Render staging URL should sit behind a sub-domain such as `quantum.axiom-verity.com` (a DNS record only) or stay on Render's default URL.
+4. Create `src/lib/quantum/tokens.css` by copying the colour, typography, radius, spacing and shadow values from the site's `DESIGN.md` frontmatter and named rules. Install the same `@fontsource` packages (Newsreader, Inter, IBM Plex Mono). Record in the ADR that tokens are copied, not imported, so this repository never depends on the site's.
+5. Write `README.md` (how to run, test, deploy; the boundary with the site repository) and `docs/adr/000-template.md`.
 6. Seed `content/citations.json` from the specification's Works Cited list.
 
-**Milestone M0:** staging URL serves a "hello" page; CI is green on a trivial pull request.
+**Milestone M0:** the Render staging URL serves a prerendered "hello" page in the site's visual register; CI is green on a trivial pull request.
 
 ### Phase 1 — Simulation core (weeks 2 to 3)
 
@@ -65,13 +68,13 @@ Tasks:
 Tasks:
 
 1. `worker/sim.worker.ts` with Comlink: `loadCircuit`, `runTo(opIndex)`, `getSnapshot(opIndex)`, `measure(register, seed)`, `batchRun(n, onProgress)`. Transferable `Float64Array` buffers to avoid copies.
-2. React hook `useSimulation(circuit)` exposing current op index, snapshot, probabilities, phases, and controls.
-3. `viz/PhaseWheel.tsx` legend and the shared `phaseToColour` function with the cyclic colour map; contrast-checked against both themes.
-4. `viz/AmplitudeBars.tsx`: SVG up to 64 states, Canvas above; animated transitions; text alternative and data-table toggle.
-5. `viz/StateGrid.tsx`: joint-register grid (rows = target value, columns = counting value), Canvas-backed, hover tooltip with amplitude, probability and phase.
-6. `viz/CircuitDiagram.tsx`: SVG circuit from a `Circuit`, grouped by stage tags, draggable and keyboard-operable playhead, greyed "identity" ops.
-7. `viz/Histogram.tsx`: measurement histogram with expected distribution overlay and accumulating tally.
-8. Storybook (or a lightweight `/dev/gallery` route) showing each component with fixtures from the N = 15 run.
+2. `worker/client.svelte.ts`: a runes-based `SimulationSession` class exposing current op index, snapshot, probabilities, phases and controls as `$state`/`$derived`, constructing the worker only in `onMount`. A synchronous in-thread fallback computes the lesson's default state at build time so every component has a meaningful server-rendered frame.
+3. `viz/PhaseWheel.svelte` legend and the shared `phaseToColour` function with the cyclic colour map; contrast-checked against the paper and surface backgrounds. Raise the colour-map exception with the sponsor at this point (design document section 5.4).
+4. `viz/AmplitudeBars.svelte`: SVG up to 64 states, Canvas above; animated transitions; text alternative and data-table toggle.
+5. `viz/StateGrid.svelte`: joint-register grid (rows = target value, columns = counting value), Canvas-backed, hover tooltip with amplitude, probability and phase.
+6. `viz/CircuitDiagram.svelte`: SVG circuit from a `Circuit`, grouped by stage tags, draggable and keyboard-operable playhead, greyed "identity" ops.
+7. `viz/Histogram.svelte`: measurement histogram with expected distribution overlay and accumulating tally, in navy and gold-bronze only.
+8. A `/dev/gallery` route (excluded from the production build) showing each component with fixtures from the N = 15 run, in the site's `.page`/`.section` layout vocabulary.
 9. Visual regression baselines in Playwright for each component.
 
 **Milestone M2:** gallery route shows the N = 15 circuit scrubbing from setup to the four-peak distribution, at 60 fps, with the worker doing the work.
@@ -82,10 +85,10 @@ Tasks:
 
 Tasks:
 
-1. App shell: routing, progress rail, module page template, theme toggle, "Simulated on your device" label, reduced-motion handling.
-2. MDX pipeline with the custom components (`<Interactive>`, `<Maths>`, `<Callout>`, `<SelfCheck>`, `<Cite>`), KaTeX rendering, and the citation-id build check.
+1. Standalone shell: `+layout.svelte` with a masthead stand-in, progress rail, module page template built from the site's class vocabulary (`.page`, `.hero`, `.section`, `.panel`, `.callout`), "Simulated on your device" label, reduced-motion handling, visible breadcrumb. Light mode only.
+2. mdsvex pipeline with the custom components (`<BoardSummary>`, `<Interactive>`, `<Maths>`, `<Callout>`, `<SelfCheck>`, `<Cite>`), build-time KaTeX rendering, the citation-id build check, and a lint rule forbidding `{@html}` in lesson files.
 3. Module 5 stage-by-stage flow (eight stages as described in the design), wiring `StateGrid`, `CircuitDiagram`, `Histogram`.
-4. `viz/ContinuedFractionLadder.tsx` and the factor-extraction and key-reconstruction panels.
+4. `viz/ContinuedFractionLadder.svelte` and the factor-extraction and key-reconstruction panels.
 5. Honest failure path for x = 0 and for the a = 14 trivial-factor case, with retry.
 6. "Change the base a" control and the live order table.
 7. "Run it 100 times" batch with progress and success-rate readout under both acceptance rules.
@@ -101,11 +104,11 @@ Tasks:
 
 Tasks:
 
-1. `viz/BlochSphere.tsx`: Three.js implementation in a lazy chunk; SVG orthographic fallback; drag to set state; derived probability bars; measure-and-tally.
+1. `viz/BlochSphere.svelte`: SVG orthographic projection with latitude and longitude guides; drag to set state; derived probability bars; measure-and-tally. No WebGL.
 2. Interference demo component (two-path wave view with adjustable phase).
 3. Two-qubit entanglement demo with correlated measurement.
 4. Gate playground: palette, drag-and-drop onto 1 to 4 wires, live `AmplitudeBars`, undo/redo, reset, three checked tasks.
-5. Module 3 and 4 MDX content with maths layers.
+5. Module 3 and 4 lesson content with maths layers.
 6. Playwright journeys and accessibility checks for both modules.
 
 **Milestone M4:** modules 3 to 5 complete on staging.
@@ -118,10 +121,10 @@ Tasks:
 
 1. `algorithms/toy-cipher.ts`: Toy-4 block cipher (4-bit block, n-bit key for n = 4 to 12), with test vectors and a statement in the maths layer of exactly what it is.
 2. `algorithms/grover.ts`: oracle from a predicate (bitmask cache), diffusion in gate form and mean-reflection form, optimal iteration count, circuit builder with stage tags per iteration.
-3. `viz/GroverRotation.tsx`: 2D rotation view synchronised to the amplitude bars.
+3. `viz/GroverRotation.svelte`: 2D rotation view synchronised to the amplitude bars.
 4. Iteration slider with overshoot, classical-tries and Grover-iterations readouts, "effective bits" gauge.
 5. AES extrapolation panel with cited caveats (no cheap parallelisation; relative difficulty versus Shor on RSA-2048).
-6. Module 6 MDX content; Playwright journey; performance check at n = 12 (4,096 amplitudes with per-iteration snapshots) and at n = 20 in Lab mode without snapshots.
+6. Module 6 lesson content; Playwright journey; performance check at n = 12 (4,096 amplitudes with per-iteration snapshots) and at n = 20 in Lab mode without snapshots.
 
 **Milestone M5:** module 6 complete on staging.
 
@@ -134,10 +137,10 @@ Tasks:
 1. Module 1: prime multiplication machine; business tie-in card.
 2. Module 2: toy key panel (p, q selection; N, φ, e, d; extended Euclid ladder), clock-arithmetic dial, hand-encrypt exercise with checking.
 3. Module 0: harvest-now-decrypt-later timeline.
-4. Module 7: `viz/MemoryMountain.tsx` from the specification's scaling table; "Try 24 qubits" gated experiment with memory check; real-hardware estimates panel from `content/estimates.json` with review dates; draggable data-lifetime band chart; three-action board card; final five-question self-check with shareable text summary.
+4. Module 7: `viz/MemoryMountain.svelte` from the specification's scaling table; "Try 24 qubits" gated experiment with memory check; real-hardware estimates panel from `content/estimates.json` with review dates; draggable data-lifetime band chart; three-action board card; final five-question self-check with shareable text summary.
 5. Landing page with the full journey and the executive path.
 6. Glossary and hover definitions.
-7. Content author completes all MDX prose to first-draft quality.
+7. Content author completes all lesson prose to first-draft quality in the site's board-paper register, with a `<BoardSummary>` opening every module.
 
 **Milestone M6:** feature-complete on staging. Content freeze for review.
 
@@ -150,13 +153,13 @@ Tasks:
 1. Subject-matter review window 1 (cryptographer and quantum practitioner): factual and mathematical review of all modules and the maths layers. Fix list triaged within the week.
 2. Moderated usability walkthroughs with three target-audience participants; measure LO1, LO4, LO7, LO9 recall; fix list triaged.
 3. Accessibility audit (automated axe-core across all routes plus a manual keyboard and screen-reader pass); fix to WCAG 2.2 AA.
-4. Performance pass: bundle analysis, lazy chunks for Three.js and KaTeX, Lighthouse score targets (performance 90+, accessibility 100, best practices 100), low-end device test.
-5. Security and privacy pass: CSP, no third-party requests, `localStorage` clearing, dependency audit.
-6. Brand application once guidelines arrive: swap design tokens, review typography and spacing.
+4. Performance pass: bundle analysis, no runtime KaTeX, Lighthouse score targets (performance 90+, accessibility 100, best practices 100), low-end device test, confirmation that every route's HTML contains its prose and default chart frames before hydration.
+5. Security and privacy pass: no inline scripts, no network requests after page load (verified in Playwright by failing the test on any request), `localStorage` clearing, dependency audit.
+6. **Integration-readiness review**, written as `docs/integration-readiness.md`: the simulator checked against the site's conventions as a dry run, without changing the site. Covers: `svelte-check` and the site's ESLint configuration run against `src/lib/quantum` with zero errors; no `{@html}`; every component prerenders; the design-token diff against the site's `DESIGN.md` is empty apart from the recorded phase colour map; Svelte, SvelteKit and Vite versions match the site; a draft `labs.ts` entry with `governanceNotes` pointing at existing site glossary and risk slugs; the `sitemap.xml` static entries and `llms.txt` bullet the site would need; a dry-run conversion of one module from mdsvex to the site's typed-static pattern with the effort recorded. The report ends with a recommendation among the three publication options in the design document, for the sponsor to decide.
 7. Subject-matter review window 2: sign-off.
-8. Production deployment runbook; tag v1.0.0; deploy to Axiom-verity.com; post-launch monitoring of error reports and analytics for two weeks.
+8. Tag v1.0.0; deploy to the Render staging URL as the proven release; hand the sponsor the staging link, the sign-offs and the integration-readiness report.
 
-**Milestone M7:** v1.0.0 live on Axiom-verity.com with sign-offs recorded in `docs/release-notes/1.0.0.md`.
+**Milestone M7:** v1.0.0 proven on its own Render URL with sign-offs recorded in `docs/release-notes/1.0.0.md` and the integration-readiness report delivered. Publication on Axiom-verity.com is the sponsor's next decision, outside this plan.
 
 ---
 
@@ -171,9 +174,9 @@ Tasks:
 | 4 Qubit and circuits | 8 to 9 | M4 modules 3 to 5 complete |
 | 5 Grover | 10 to 11 | M5 module 6 complete |
 | 6 RSA, scale, executive | 12 to 13 | M6 feature complete, content freeze |
-| 7 Review and launch | 14 to 16 | M7 v1.0.0 live |
+| 7 Review and release | 14 to 16 | M7 v1.0.0 proven on staging, integration report delivered |
 
-Sixteen weeks to launch. If the schedule must compress, phases 4 and 5 can run in parallel with a second developer (saving about two weeks), and module 7's "Try 24 qubits" experiment and the Bloch sphere's Three.js version can be deferred to v1.1 without affecting the learning outcomes.
+Sixteen weeks to a proven release. If the schedule must compress, phases 4 and 5 can run in parallel with a second developer (saving about two weeks), and module 7's "Try 24 qubits" experiment can be deferred to v1.1 without affecting the learning outcomes.
 
 ---
 
@@ -181,24 +184,24 @@ Sixteen weeks to launch. If the schedule must compress, phases 4 and 5 can run i
 
 | Component | Phase | Estimate (days) | Depends on |
 |-----------|-------|-----------------|------------|
-| Repo scaffold, CI, staging | 0 | 3 | hosting answer |
-| Design tokens, README, ADR template | 0 | 2 | |
+| Repo scaffold (SvelteKit), CI, Render static staging | 0 | 3 | |
+| Design tokens copied from the site, fonts, README, ADRs | 0 | 2 | |
 | StateVector, gates, permutation | 1 | 3 | |
 | QFT, measurement, circuit executor | 1 | 2 | gates |
 | Number theory, RSA toy | 1 | 1 | |
 | Shor builder and post-processing | 1 | 2 | all core |
 | Test suite and CLI | 1 | 2 | all core |
-| Worker and hook | 2 | 2 | circuit executor |
+| Worker and runes session client | 2 | 2 | circuit executor |
 | PhaseWheel, AmplitudeBars | 2 | 2 | worker |
 | StateGrid | 2 | 2 | worker |
 | CircuitDiagram with playhead | 2 | 3 | circuit types |
 | Histogram | 2 | 1 | measure |
 | Gallery and visual baselines | 2 | 1 | all viz |
-| App shell, routing, theme | 3 | 3 | tokens |
-| MDX pipeline and custom components | 3 | 2 | shell |
+| Standalone shell, routing, site class vocabulary | 3 | 3 | tokens |
+| mdsvex pipeline and custom components | 3 | 2 | shell |
 | Shor module flow and panels | 3 | 4 | viz, shell |
 | Base selector, 100-run batch, N = 21 preset | 3 | 2 | Shor flow |
-| Bloch sphere (Three.js and SVG fallback) | 4 | 3 | shell |
+| Bloch sphere (SVG) | 4 | 2 | shell |
 | Interference and entanglement demos | 4 | 2 | AmplitudeBars |
 | Gate playground | 4 | 4 | CircuitDiagram, worker |
 | Toy cipher and Grover builder | 5 | 2 | core |
@@ -211,10 +214,10 @@ Sixteen weeks to launch. If the schedule must compress, phases 4 and 5 can run i
 | SME review cycles and fixes | 7 | 5 | content freeze |
 | Usability walkthroughs and fixes | 7 | 3 | M6 |
 | Accessibility, performance, security passes | 7 | 4 | M6 |
-| Brand application | 7 | 2 | guidelines |
-| Launch and runbook | 7 | 1 | sign-offs |
+| Integration-readiness review and report | 7 | 3 | M6 |
+| Release tagging and handover | 7 | 1 | sign-offs |
 
-Developer total: about 75 days, consistent with sixteen weeks allowing for review latency and integration.
+Developer total: about 75 days, consistent with sixteen weeks allowing for review latency.
 
 ---
 
@@ -224,12 +227,14 @@ Developer total: about 75 days, consistent with sixteen weeks allowing for revie
 |-------|---------|-----------------|------|
 | Unit: core and algorithms | Vitest | Gate matrices, unitarity, QFT inverse, every specification number, number theory edge cases (odd order, trivial factors, x = 0), toy cipher vectors, Grover optimal iterations | Every commit |
 | Property-based | fast-check in Vitest | Random circuits preserve norm; permutation kernels are bijections; continued fractions round-trip | Every commit |
-| Component | Vitest + Testing Library | Visual components render text alternatives and respond to keyboard | Every commit |
+| Types and framework | `svelte-check`, ESLint with the Svelte plugin | Type errors, runes misuse, legacy Svelte syntax, `{@html}` in lessons | Every commit |
+| Component | Vitest with Svelte Testing Library | Visual components render text alternatives, respond to keyboard, and render a meaningful frame on the server | Every commit |
+| Prerender and isolation | Playwright | Each route's HTML contains its prose before hydration; no network request occurs after page load | Every pull request |
 | End-to-end | Playwright | Executive path and full journey; each module's key interaction; failure-path retry in Shor; slider overshoot in Grover | Every pull request |
 | Visual regression | Playwright screenshots | Each viz component against fixtures, both themes | Every pull request |
 | Accessibility | axe-core in Playwright, manual pass | WCAG 2.2 AA | Every pull request (automated); phase 7 (manual) |
 | Performance | Lighthouse CI, custom timing in e2e | Budgets: first contentful paint under 1.5 s on staging; 16-qubit step-through under 100 ms per op; no main-thread block over 50 ms | Every pull request |
-| Content | Build-time checks | Citation ids resolve; every module has a self-check; no `TODO` in MDX | Every build |
+| Content | Build-time checks | Citation ids resolve; every module has a self-check; no `TODO` in lesson files | Every build |
 | Cross-browser | Playwright projects | Latest Chrome, Edge, Firefox, Safari; one low-end Windows profile with CPU throttling | Nightly |
 
 ---
@@ -237,13 +242,13 @@ Developer total: about 75 days, consistent with sixteen weeks allowing for revie
 ## 6. Content production workflow
 
 1. Developer ships the interactive for a module with placeholder prose.
-2. Content author writes the plain-English layer in MDX against the working interactive, following the module brief in the design document, then the maths layer.
+2. Content author writes the plain-English layer in mdsvex against the working interactive, following the module brief in the design document, then the maths layer.
 3. Developer and author pair for an hour per module to align narrative beats with simulator stages (stage tags).
 4. Every factual claim gets a `<Cite>`; the citation record carries the claim text and a review date.
 5. Module is marked "ready for SME" and reviewed in phase 7's first window.
 6. Glossary terms are added as they first appear.
 
-Style guide for prose: second person, present tense, sentences under 25 words, one idea per paragraph, no unexplained acronyms, a "what this means for you" card at the end of every module. British English spelling to match Axiom-verity.com.
+Style guide for prose: the site's board-paper register for the plain-English layer (implication first, short declarative sentences, no hedging, jargon glossed on first use) and practitioner register for the maths layer. Second person, present tense, sentences under 25 words, one idea per paragraph. Every module opens with a "What this means for the board" summary and ends with a "What this means for you" card. British English spelling to match Axiom-verity.com. Labels above headings are functional only, never decorative.
 
 ---
 
@@ -251,14 +256,15 @@ Style guide for prose: second person, present tense, sentences under 25 words, o
 
 | Risk | Likelihood | Impact | Mitigation | Owner |
 |------|-----------|--------|------------|-------|
-| Hosting answer delayed beyond week 1 | Medium | Blocks production deploy only | Build to a neutral static target; deploy to a temporary staging host; design supports sub-path and hash routing | Sponsor |
-| Brand guidelines arrive late | High | Cosmetic rework | Design tokens isolate brand; schedule brand application in phase 7 | Sponsor |
+| Site framework versions move on during the sixteen weeks | Medium | Integration friction later | Pin the site's major versions at the start; re-check at the integration-readiness review and upgrade then if needed | Developer |
+| Accidental change to the Axiom-verity.com repository | Low | Breach of the sponsor's instruction | All work in `QC-simulator`; the site repository is opened read-only for reference; the ADR states the boundary | Developer |
+| The phase colour map is judged incompatible with the single-accent design system | Medium | Visual rework of the state views | Raised with the sponsor in phase 2 at the first visual review; fallback is a lightness-plus-two-hue encoding using navy and gold-bronze for positive and negative real parts | Developer and sponsor |
 | SME reviewers unavailable in the review windows | Medium | Launch slips | Book both windows at project start; allow asynchronous review via staging and a comments document | Project lead |
 | Canvas/SVG performance on low-end corporate laptops | Medium | Degraded experience | Worker isolation, Canvas above 64 states, snapshot-per-stage for large circuits, nightly throttled tests | Developer |
 | Mathematical error in prose or maths layer | Medium | Credibility | Specification numbers pinned in tests; every maths-layer formula cross-checked by SME; ADR records any deviation from the specification | Developer and SME |
 | Scope growth in Lab mode | High | Schedule | Gate set frozen in design section 5.3; new gates go to v1.1 backlog | Project lead |
 | Resource estimates in module 7 go stale | Certain over time | Credibility | Single data file with review dates; quarterly review task in the runbook | Content author |
-| Three.js bundle size | Low | Performance budget | Lazy chunk; SVG fallback is the default on slow connections | Developer |
+| mdsvex diverges from the site's content pattern | Medium | Conversion effort at publication | Prose kept separable from components; dry-run conversion of one module in the readiness review quantifies the cost | Developer |
 
 ---
 
@@ -266,18 +272,20 @@ Style guide for prose: second person, present tense, sentences under 25 words, o
 
 Not in scope for v1.0 but recorded so the architecture leaves room:
 
+- Publication on Axiom-verity.com as a native `/labs` route, with an accompanying `/learning` path walking the eight modules in order, if the sponsor decides to proceed after the integration-readiness review.
 - Noise model toggle (depolarising and dephasing channels) to show why error correction is needed.
+- WebGL Bloch sphere, if the SVG version proves limiting.
 - Shor on user-chosen semiprimes up to N = 63 in Lab mode.
 - A "circuit depth and gate count" readout comparing the permutation shortcut with a decomposed modular multiplier.
 - Downloadable one-page board briefing generated from the visitor's final self-check.
-- Localisation (the MDX pipeline keeps prose separate from code for this reason).
+- Localisation (the mdsvex pipeline keeps prose separate from code for this reason).
 - Embeddable single-module widgets for Axiom-verity.com articles.
 
 ---
 
 ## 9. Immediate next steps
 
-1. Sponsor reviews [DESIGN.md](DESIGN.md) and this plan; confirms the module list, the sixteen-week baseline and the two review windows.
-2. Sponsor supplies hosting details for Axiom-verity.com and brand guidelines (or a date for them).
-3. Developer executes phase 0 and opens the first pull request: repository scaffold with CI deploying to staging.
+1. Sponsor reviews [DESIGN.md](DESIGN.md) and this plan; confirms the module list, the sixteen-week baseline, the two review windows, and the switch to SvelteKit.
+2. Sponsor confirms whether the Render staging site should sit on a `quantum.axiom-verity.com` sub-domain or Render's default URL, and whether the phase colour-map exception is acceptable in principle.
+3. Developer executes phase 0 and opens the first pull request: SvelteKit scaffold with the site's conventions and tokens, CI deploying to the Render static staging site.
 4. Phase 1 begins with the `StateVector` and gate kernels, test-first against the specification's N = 15 numbers.
