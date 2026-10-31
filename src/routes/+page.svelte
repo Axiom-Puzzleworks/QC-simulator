@@ -1,0 +1,79 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import { executiveMinutes, modules, totalMinutes } from '$lib/quantum/modules';
+	import Visual from '$lib/quantum/visuals/Visual.svelte';
+
+	const firstExecutive = modules.find((m) => m.executivePath)!;
+</script>
+
+<svelte:head>
+	<title>Quantum Threat Explorer</title>
+	<meta
+		name="description"
+		content="Watch a simulated quantum computer break a tiny RSA key and shrink a symmetric key search, step by step, in your browser."
+	/>
+</svelte:head>
+
+<article class="page">
+	<section class="hero">
+		<h1>Watch a quantum computer break a (tiny) RSA key.</h1>
+		<p class="hero-copy">
+			This explorer runs a real, if small, quantum computer simulation in your browser. You will
+			factor a toy RSA key with Shor's algorithm, shrink a symmetric key search with Grover's
+			algorithm, and see why the same trick at full scale matters to every bank.
+		</p>
+		<div class="button-row">
+			<a class="button" href={resolve('/modules/[slug]', { slug: firstExecutive.slug })}>
+				Executive path, about {executiveMinutes} minutes
+			</a>
+			<a class="button-secondary" href={resolve('/modules/[slug]', { slug: modules[0].slug })}>
+				Full journey, about {totalMinutes} minutes
+			</a>
+		</div>
+		<Visual id="landing-hero" />
+	</section>
+
+	<section class="section" aria-labelledby="modules-heading">
+		<h2 id="modules-heading">The journey</h2>
+		<p class="section-lead">
+			Eight short modules. The executive path covers modules 0, 5 and 7. Every module has a
+			plain-English layer, with the mathematics one click away for those who want it.
+		</p>
+		<ol class="card-grid module-list">
+			{#each modules as m (m.slug)}
+				<li>
+					<a class="card" href={resolve('/modules/[slug]', { slug: m.slug })}>
+						<Visual id="module-thumbnails" file="module-thumbnails-{m.number}" />
+						<span class="label">
+							Module {m.number} · {m.minutes} min{m.executivePath ? ' · executive path' : ''}
+						</span>
+						<h3>{m.title}</h3>
+						<p>{m.summary}</p>
+					</a>
+				</li>
+			{/each}
+		</ol>
+	</section>
+</article>
+
+<style>
+	.module-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.module-list li {
+		display: grid;
+	}
+
+	/* Thumbnails are small; keep their placeholders compact. */
+	.module-list :global(.visual-placeholder) {
+		min-height: 5rem;
+	}
+
+	.module-list :global(.visual-placeholder .purpose),
+	.module-list :global(.visual-placeholder .meta) {
+		display: none;
+	}
+</style>

@@ -1,0 +1,85 @@
+/*
+ * Design tokens for Quantum Threat Explorer.
+ *
+ * Copied (not imported) from the Axiom-verity.com design system: the site
+ * repository's DESIGN.md frontmatter and the :root block of its layout.css,
+ * as read on 31 October 2026. Copying keeps this project independent of the
+ * site repository (docs/adr/001-publishing-context.md). The sponsor has
+ * accepted a standalone look and feel, so these are a starting point the
+ * simulator may extend, not a constraint it must match exactly.
+ *
+ * Every simulator-specific token is prefixed --qte- so it can never collide
+ * with a site token if the two are ever loaded on the same page.
+ */
+
+:root {
+	color-scheme: light;
+
+	/* Site palette (names and values as in the site's layout.css) */
+	--bg: #f7f7f5;
+	--bg-soft: #eef0ec;
+	--surface: #ffffff;
+	--surface-inset: #eef1ee;
+	--text: #10233a;
+	--muted: #4a5a72;
+	--navy: #0e2a4a;
+	--navy-hover: #163c66;
+	--accent: #a8781f; /* large text, icons, rules, non-text UI only (3.6-3.9:1) */
+	--accent-ink: #7a5a1a; /* any accent-coloured text under 18px (5.9-6.5:1) */
+	--accent-tint: #f2e6c8;
+	--border: #dde2df;
+	--border-strong: #c4ccd3;
+
+	/* Elevation: the One Lift Rule - a surface carries at most one of these */
+	--shadow: 0 1px 2px rgba(16, 35, 58, 0.06), 0 16px 32px rgba(16, 35, 58, 0.07);
+	--shadow-sm: 0 1px 2px rgba(16, 35, 58, 0.07);
+
+	/* Shape: near-square corners */
+	--radius-xs: 0.25rem;
+	--radius-md: 0.35rem;
+	--radius-lg: 0.55rem;
+
+	/* Layout */
+	--content-width: 72rem;
+	--content-narrow: 48rem;
+	--space-sm: 0.55rem;
+	--space-md: 1rem;
+	--space-lg: 2rem;
+
+	/* Typography */
+	--font-sans: 'Inter', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+	--font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+	--font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+	--text-display: clamp(2.25rem, 4.6vw, 4.25rem);
+	--text-title: clamp(1.3rem, 2vw, 1.9rem);
+	--text-body: 1rem;
+	--text-small: 0.9rem;
+	--text-label: 0.8rem;
+
+	/* Simulator-specific tokens */
+	--qte-motion-fast: 300ms;
+	--qte-motion-slow: 600ms;
+	--qte-placeholder-stripe: rgba(14, 42, 74, 0.05);
+
+	/*
+	 * Phase colour map: the one accepted exception to the single-accent rule
+	 * (DESIGN.md sections 5.4 and 5.7). Used ONLY inside chart marks that
+	 * encode complex phase; never on interface chrome, buttons or text.
+	 * PLACEHOLDER values: a provisional six-stop cyclic ramp. The final
+	 * perceptually uniform map is a Cowork deliverable (visuals/BRIEF.md,
+	 * visual id "phase-colour-map") and will replace these stops.
+	 */
+	--qte-phase-0: #0e2a4a; /* 0 rad */
+	--qte-phase-1: #2f6f8f; /* pi/3 */
+	--qte-phase-2: #6fa39a; /* 2pi/3 */
+	--qte-phase-3: #c9a54a; /* pi */
+	--qte-phase-4: #b0603a; /* 4pi/3 */
+	--qte-phase-5: #6b3a5e; /* 5pi/3 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--qte-motion-fast: 0ms;
+		--qte-motion-slow: 0ms;
+	}
+}

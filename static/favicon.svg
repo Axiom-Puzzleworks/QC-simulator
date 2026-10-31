@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<!-- PLACEHOLDER favicon: a ket |q>. Final mark is a Cowork deliverable (visual id "favicon"). -->
+	<rect width="32" height="32" rx="4" fill="#0e2a4a" />
+	<path d="M9 7v18" stroke="#f7f7f5" stroke-width="2.2" stroke-linecap="round" />
+	<path d="M21 7l5 9-5 9" fill="none" stroke="#a8781f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+	<text x="15" y="21" font-family="Georgia, serif" font-size="12" font-style="italic" fill="#f7f7f5" text-anchor="middle">q</text>
+</svg>

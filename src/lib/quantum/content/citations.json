@@ -1,0 +1,182 @@
+{
+	"$comment": "Seeded from the Works Cited list of 'Quantum RSA Cracking Specification.docx'. None of these sources has been opened or checked yet: 'verified' stays false and 'claims' stays empty until the content author reads the source and records exactly which statement it supports. Lessons may only cite verified entries (enforced from phase 3).",
+	"citations": [
+		{
+			"id": "quantumvillage-shor",
+			"title": "The Quantum Threat - Shor's Algorithm",
+			"url": "https://quantumvillage.org/scrollytelling/shor.html",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "qcsp-programming-shor",
+			"title": "Programming the Shor's Algorithm to Crack the RSA Cryptography",
+			"url": "https://www.qcsp.ph/programming-shors-algorithm/",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "quantumrings-shor",
+			"title": "Shor's Algorithm - Quantum Rings SDK Documentation",
+			"url": "https://www.quantumrings.com/doc/Shors.html",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "cambridge-lecture-10",
+			"title": "Lecture 10: Application 1 of QFT / QPE: Factoring (University of Cambridge)",
+			"url": "https://www.cl.cam.ac.uk/teaching/2021/QuantComp/Quantum_Computing_Lecture_10__2021_.pdf",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "ibm-learning-shor",
+			"title": "Shor's algorithm | IBM Quantum Learning",
+			"url": "https://quantum.cloud.ibm.com/learning/modules/computer-science/shors-algorithm",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "arxiv-2306-09122",
+			"title": "Shor's Factoring Algorithm and Modular Exponentiation Operators",
+			"url": "https://arxiv.org/abs/2306.09122",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "medium-qiskit-shor",
+			"title": "Implement Shor's Algorithm with IBM Qiskit (Medium)",
+			"url": "https://18520339.medium.com/implement-shors-algorithm-with-ibm-qiskit-2295653f6fd1",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "spec-source-8-unknown",
+			"title": "Source 8 in the specification (listed as 'unknown_url')",
+			"url": null,
+			"verified": false,
+			"accessed": null,
+			"claims": [],
+			"notes": "The specification cites this source for the register layout, the N = 15 modular multipliers and the scaling table, but gives no URL. It cannot be cited until identified."
+		},
+		{
+			"id": "ibm-docs-shor",
+			"title": "Shor's algorithm | IBM Quantum Documentation",
+			"url": "https://quantum.cloud.ibm.com/docs/en/tutorials/shors-algorithm",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "qiskit-textbook-shor",
+			"title": "Qiskit textbook: shor.ipynb",
+			"url": "https://github.com/Qiskit/textbook/blob/main/notebooks/ch-algorithms/shor.ipynb",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "boost-quantum-computing",
+			"title": "Quantum Computing - Boost C++ Libraries",
+			"url": "https://www.boost.org/doc/user-guide/task-quantum-computing.html",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "naukri-shor",
+			"title": "Shor's Algorithm - Naukri Code 360",
+			"url": "https://www.naukri.com/code360/library/shors-algorithm",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "wayama-qiskit-shor",
+			"title": "[qiskit] Shor's Algorithm (wayama.io)",
+			"url": "https://wayama.io/en/rec/qiskit/shor/",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "quniv-shor",
+			"title": "Shor's Algorithm - Quniv Quantum Computing Platform",
+			"url": "https://qunivq.com/hubs/ftqc-hub/detail/1",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "qachub-lab3-shor",
+			"title": "quantum-algorithms Lab 3 - Shor's Algorithm (qachub, GitHub)",
+			"url": "https://github.com/qachub/quantum-algorithms/blob/main/Lab%203%20-%20Shor's%20Algorithm.ipynb",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "arxiv-2507-08699",
+			"title": "A novel quantum circuit for the quantum Fourier transform",
+			"url": "https://arxiv.org/html/2507.08699v2",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "qcse-9246-qpe",
+			"title": "Quantum Phase Estimation implementation (Quantum Computing Stack Exchange)",
+			"url": "https://quantumcomputing.stackexchange.com/questions/9246/quantum-phase-estimation-implementation",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "aps-dft-modular",
+			"title": "Discrete Fourier-transform-based quantum circuit for modular ... (APS)",
+			"url": "https://link.aps.org/doi/10.1103/lrld-vn7g",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "researchgate-modexp-note",
+			"title": "A Note on the Quantum Modular Exponentiation Method Used in Shor's Factoring Algorithm",
+			"url": "https://www.researchgate.net/publication/265128137_A_Note_on_the_Quantum_Modular_Exponentiation_Method_Used_in_Shor's_Factoring_Algorithm",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "bristol-qc-notes",
+			"title": "Quantum computation lecture notes, University of Bristol",
+			"url": "https://people.maths.bris.ac.uk/~csxam/teaching/qc2017/lecturenotes.pdf",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "cmu-hpec-2023-shor",
+			"title": "Optimization and Performance Analysis of Shor's Algorithm in Qiskit (HPEC 2023)",
+			"url": "https://users.ece.cmu.edu/~franzf/papers/hpec_2023_Quantum_final.pdf",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		},
+		{
+			"id": "arxiv-2503-10008",
+			"title": "A discrete Fourier transform based quantum circuit for modular ...",
+			"url": "https://arxiv.org/pdf/2503.10008",
+			"verified": false,
+			"accessed": null,
+			"claims": []
+		}
+	]
+}

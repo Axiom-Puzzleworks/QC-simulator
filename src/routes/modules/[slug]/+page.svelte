@@ -1,0 +1,66 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import Visual from '$lib/quantum/visuals/Visual.svelte';
+
+	let { data } = $props();
+	let m = $derived(data.module);
+</script>
+
+<svelte:head>
+	<title>{m.title} · Quantum Threat Explorer</title>
+	<meta name="description" content={m.summary} />
+</svelte:head>
+
+<article class="page">
+	<section class="hero">
+		<span class="label">Module {m.number} · about {m.minutes} minutes</span>
+		<h1>{m.title}</h1>
+		<p class="hero-copy">{m.summary}</p>
+	</section>
+
+	<section class="section callout" aria-labelledby="board-summary">
+		<h2 id="board-summary" class="label">What this means for the board</h2>
+		<p>
+			Board summary to be written in phase 6. This module's core visual is
+			<strong>{m.coreVisual.toLowerCase()}</strong>, and it supports learning outcomes
+			<span class="mono">{m.outcomes.join(', ')}</span>.
+		</p>
+	</section>
+
+	<section class="section" aria-labelledby="visuals-heading">
+		<h2 id="visuals-heading">Visuals in this module</h2>
+		<p class="section-lead">
+			Placeholders until the finished artwork and interactive components arrive. Each one names what
+			it must show.
+		</p>
+		<div class="visual-stack">
+			{#each m.visuals as id (id)}
+				<Visual {id} />
+			{/each}
+		</div>
+	</section>
+
+	<nav class="button-row module-nav" aria-label="Module navigation">
+		{#if data.previous}
+			<a class="button-secondary" href={resolve('/modules/[slug]', { slug: data.previous.slug })}>
+				Previous: {data.previous.title}
+			</a>
+		{/if}
+		{#if data.next}
+			<a class="button" href={resolve('/modules/[slug]', { slug: data.next.slug })}>
+				Next: {data.next.title}
+			</a>
+		{/if}
+	</nav>
+</article>
+
+<style>
+	.visual-stack {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.module-nav {
+		justify-content: space-between;
+	}
+</style>

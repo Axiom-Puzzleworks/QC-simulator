@@ -35,6 +35,8 @@ Tasks:
 
 **Milestone M0:** the Render staging URL serves a prerendered "hello" page in the site's visual register; CI is green on a trivial pull request.
 
+**Phase 0 status (31 October 2026):** built and verified locally. Done beyond the original task list: placeholder pages for all eight modules, the `Visual` component and visuals manifest for the Cowork hand-off (section 6.1), and end-to-end tests for prerendering, network isolation, console errors and accessibility. Outstanding, because each needs the sponsor's accounts: creating the GitHub repository, pushing, and connecting `render.yaml` as a Render Blueprint. M0 is met once those three steps are done and the first CI run is green.
+
 ### Phase 1 — Simulation core (weeks 2 to 3)
 
 **Goal:** a pure-TypeScript state-vector engine that reproduces every number in the specification.
@@ -165,16 +167,16 @@ Tasks:
 
 ## 3. Timeline summary
 
-| Phase | Weeks | Milestone |
-|-------|-------|-----------|
-| 0 Foundations | 1 | M0 staging URL and CI |
-| 1 Simulation core | 2 to 3 | M1 CLI matches specification |
-| 2 Worker and visuals | 4 to 5 | M2 gallery scrubs the N = 15 circuit |
-| 3 Shor vertical slice | 6 to 7 | M3 sponsor demo, go/no-go |
-| 4 Qubit and circuits | 8 to 9 | M4 modules 3 to 5 complete |
-| 5 Grover | 10 to 11 | M5 module 6 complete |
-| 6 RSA, scale, executive | 12 to 13 | M6 feature complete, content freeze |
-| 7 Review and release | 14 to 16 | M7 v1.0.0 proven on staging, integration report delivered |
+| Phase                   | Weeks    | Milestone                                                 |
+| ----------------------- | -------- | --------------------------------------------------------- |
+| 0 Foundations           | 1        | M0 staging URL and CI                                     |
+| 1 Simulation core       | 2 to 3   | M1 CLI matches specification                              |
+| 2 Worker and visuals    | 4 to 5   | M2 gallery scrubs the N = 15 circuit                      |
+| 3 Shor vertical slice   | 6 to 7   | M3 sponsor demo, go/no-go                                 |
+| 4 Qubit and circuits    | 8 to 9   | M4 modules 3 to 5 complete                                |
+| 5 Grover                | 10 to 11 | M5 module 6 complete                                      |
+| 6 RSA, scale, executive | 12 to 13 | M6 feature complete, content freeze                       |
+| 7 Review and release    | 14 to 16 | M7 v1.0.0 proven on staging, integration report delivered |
 
 Sixteen weeks to a proven release. If the schedule must compress, phases 4 and 5 can run in parallel with a second developer (saving about two weeks), and module 7's "Try 24 qubits" experiment can be deferred to v1.1 without affecting the learning outcomes.
 
@@ -182,40 +184,40 @@ Sixteen weeks to a proven release. If the schedule must compress, phases 4 and 5
 
 ## 4. Work breakdown by component
 
-| Component | Phase | Estimate (days) | Depends on |
-|-----------|-------|-----------------|------------|
-| Repo scaffold (SvelteKit), CI, Render static staging | 0 | 3 | |
-| Design tokens copied from the site, fonts, README, ADRs | 0 | 2 | |
-| StateVector, gates, permutation | 1 | 3 | |
-| QFT, measurement, circuit executor | 1 | 2 | gates |
-| Number theory, RSA toy | 1 | 1 | |
-| Shor builder and post-processing | 1 | 2 | all core |
-| Test suite and CLI | 1 | 2 | all core |
-| Worker and runes session client | 2 | 2 | circuit executor |
-| PhaseWheel, AmplitudeBars | 2 | 2 | worker |
-| StateGrid | 2 | 2 | worker |
-| CircuitDiagram with playhead | 2 | 3 | circuit types |
-| Histogram | 2 | 1 | measure |
-| Gallery and visual baselines | 2 | 1 | all viz |
-| Standalone shell, routing, site class vocabulary | 3 | 3 | tokens |
-| mdsvex pipeline and custom components | 3 | 2 | shell |
-| Shor module flow and panels | 3 | 4 | viz, shell |
-| Base selector, 100-run batch, N = 21 preset | 3 | 2 | Shor flow |
-| Bloch sphere (SVG) | 4 | 2 | shell |
-| Interference and entanglement demos | 4 | 2 | AmplitudeBars |
-| Gate playground | 4 | 4 | CircuitDiagram, worker |
-| Toy cipher and Grover builder | 5 | 2 | core |
-| GroverRotation, slider, gauges | 5 | 3 | AmplitudeBars |
-| AES extrapolation panel | 5 | 1 | citations |
-| RSA machine and toy key panel | 6 | 3 | number theory |
-| HNDL timeline, MemoryMountain, estimates panel | 6 | 3 | citations |
-| Landing page, glossary, self-checks | 6 | 2 | shell |
-| Content first draft (author) | 3 to 6 | 20 (part-time) | interactives |
-| SME review cycles and fixes | 7 | 5 | content freeze |
-| Usability walkthroughs and fixes | 7 | 3 | M6 |
-| Accessibility, performance, security passes | 7 | 4 | M6 |
-| Integration-readiness review and report | 7 | 3 | M6 |
-| Release tagging and handover | 7 | 1 | sign-offs |
+| Component                                               | Phase  | Estimate (days) | Depends on             |
+| ------------------------------------------------------- | ------ | --------------- | ---------------------- |
+| Repo scaffold (SvelteKit), CI, Render static staging    | 0      | 3               |                        |
+| Design tokens copied from the site, fonts, README, ADRs | 0      | 2               |                        |
+| StateVector, gates, permutation                         | 1      | 3               |                        |
+| QFT, measurement, circuit executor                      | 1      | 2               | gates                  |
+| Number theory, RSA toy                                  | 1      | 1               |                        |
+| Shor builder and post-processing                        | 1      | 2               | all core               |
+| Test suite and CLI                                      | 1      | 2               | all core               |
+| Worker and runes session client                         | 2      | 2               | circuit executor       |
+| PhaseWheel, AmplitudeBars                               | 2      | 2               | worker                 |
+| StateGrid                                               | 2      | 2               | worker                 |
+| CircuitDiagram with playhead                            | 2      | 3               | circuit types          |
+| Histogram                                               | 2      | 1               | measure                |
+| Gallery and visual baselines                            | 2      | 1               | all viz                |
+| Standalone shell, routing, site class vocabulary        | 3      | 3               | tokens                 |
+| mdsvex pipeline and custom components                   | 3      | 2               | shell                  |
+| Shor module flow and panels                             | 3      | 4               | viz, shell             |
+| Base selector, 100-run batch, N = 21 preset             | 3      | 2               | Shor flow              |
+| Bloch sphere (SVG)                                      | 4      | 2               | shell                  |
+| Interference and entanglement demos                     | 4      | 2               | AmplitudeBars          |
+| Gate playground                                         | 4      | 4               | CircuitDiagram, worker |
+| Toy cipher and Grover builder                           | 5      | 2               | core                   |
+| GroverRotation, slider, gauges                          | 5      | 3               | AmplitudeBars          |
+| AES extrapolation panel                                 | 5      | 1               | citations              |
+| RSA machine and toy key panel                           | 6      | 3               | number theory          |
+| HNDL timeline, MemoryMountain, estimates panel          | 6      | 3               | citations              |
+| Landing page, glossary, self-checks                     | 6      | 2               | shell                  |
+| Content first draft (author)                            | 3 to 6 | 20 (part-time)  | interactives           |
+| SME review cycles and fixes                             | 7      | 5               | content freeze         |
+| Usability walkthroughs and fixes                        | 7      | 3               | M6                     |
+| Accessibility, performance, security passes             | 7      | 4               | M6                     |
+| Integration-readiness review and report                 | 7      | 3               | M6                     |
+| Release tagging and handover                            | 7      | 1               | sign-offs              |
 
 Developer total: about 75 days, consistent with sixteen weeks allowing for review latency.
 
@@ -223,19 +225,19 @@ Developer total: about 75 days, consistent with sixteen weeks allowing for revie
 
 ## 5. Testing strategy
 
-| Layer | Tooling | What is checked | When |
-|-------|---------|-----------------|------|
-| Unit: core and algorithms | Vitest | Gate matrices, unitarity, QFT inverse, every specification number, number theory edge cases (odd order, trivial factors, x = 0), toy cipher vectors, Grover optimal iterations | Every commit |
-| Property-based | fast-check in Vitest | Random circuits preserve norm; permutation kernels are bijections; continued fractions round-trip | Every commit |
-| Types and framework | `svelte-check`, ESLint with the Svelte plugin | Type errors, runes misuse, legacy Svelte syntax, `{@html}` in lessons | Every commit |
-| Component | Vitest with Svelte Testing Library | Visual components render text alternatives, respond to keyboard, and render a meaningful frame on the server | Every commit |
-| Prerender and isolation | Playwright | Each route's HTML contains its prose before hydration; no network request occurs after page load | Every pull request |
-| End-to-end | Playwright | Executive path and full journey; each module's key interaction; failure-path retry in Shor; slider overshoot in Grover | Every pull request |
-| Visual regression | Playwright screenshots | Each viz component against fixtures, both themes | Every pull request |
-| Accessibility | axe-core in Playwright, manual pass | WCAG 2.2 AA | Every pull request (automated); phase 7 (manual) |
-| Performance | Lighthouse CI, custom timing in e2e | Budgets: first contentful paint under 1.5 s on staging; 16-qubit step-through under 100 ms per op; no main-thread block over 50 ms | Every pull request |
-| Content | Build-time checks | Citation ids resolve; every module has a self-check; no `TODO` in lesson files | Every build |
-| Cross-browser | Playwright projects | Latest Chrome, Edge, Firefox, Safari; one low-end Windows profile with CPU throttling | Nightly |
+| Layer                     | Tooling                                       | What is checked                                                                                                                                                                | When                                             |
+| ------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| Unit: core and algorithms | Vitest                                        | Gate matrices, unitarity, QFT inverse, every specification number, number theory edge cases (odd order, trivial factors, x = 0), toy cipher vectors, Grover optimal iterations | Every commit                                     |
+| Property-based            | fast-check in Vitest                          | Random circuits preserve norm; permutation kernels are bijections; continued fractions round-trip                                                                              | Every commit                                     |
+| Types and framework       | `svelte-check`, ESLint with the Svelte plugin | Type errors, runes misuse, legacy Svelte syntax, `{@html}` in lessons                                                                                                          | Every commit                                     |
+| Component                 | Vitest with Svelte Testing Library            | Visual components render text alternatives, respond to keyboard, and render a meaningful frame on the server                                                                   | Every commit                                     |
+| Prerender and isolation   | Playwright                                    | Each route's HTML contains its prose before hydration; no network request occurs after page load                                                                               | Every pull request                               |
+| End-to-end                | Playwright                                    | Executive path and full journey; each module's key interaction; failure-path retry in Shor; slider overshoot in Grover                                                         | Every pull request                               |
+| Visual regression         | Playwright screenshots                        | Each viz component against fixtures, both themes                                                                                                                               | Every pull request                               |
+| Accessibility             | axe-core in Playwright, manual pass           | WCAG 2.2 AA                                                                                                                                                                    | Every pull request (automated); phase 7 (manual) |
+| Performance               | Lighthouse CI, custom timing in e2e           | Budgets: first contentful paint under 1.5 s on staging; 16-qubit step-through under 100 ms per op; no main-thread block over 50 ms                                             | Every pull request                               |
+| Content                   | Build-time checks                             | Citation ids resolve; every module has a self-check; no `TODO` in lesson files                                                                                                 | Every build                                      |
+| Cross-browser             | Playwright projects                           | Latest Chrome, Edge, Firefox, Safari; one low-end Windows profile with CPU throttling                                                                                          | Nightly                                          |
 
 ---
 
@@ -250,21 +252,32 @@ Developer total: about 75 days, consistent with sixteen weeks allowing for revie
 
 Style guide for prose: the site's board-paper register for the plain-English layer (implication first, short declarative sentences, no hedging, jargon glossed on first use) and practitioner register for the maths layer. Second person, present tense, sentences under 25 words, one idea per paragraph. Every module opens with a "What this means for the board" summary and ends with a "What this means for you" card. British English spelling to match Axiom-verity.com. Labels above headings are functional only, never decorative.
 
+### 6.1 Visual artefacts: the Cowork session
+
+The sponsor runs a separate Claude Cowork session to design every visual artefact ([ADR 002](adr/002-visuals-handoff.md)). The hand-off is the `visuals/` folder:
+
+- `visuals/BRIEF.md` is the self-contained brief: audience, visual language, the accepted phase colour map exception, canonical numbers, deliverable formats, order of work and checklist.
+- `visuals/manifest.json` lists all 34 visuals with id, purpose, size, format, required content and status. Module code refers to visuals only by these ids.
+- Finished artwork goes in `visuals/assets/` and appears in the app automatically. Designs for interactive components go in `visuals/specs/` and appear inside the placeholder on staging; the developer then builds them in Svelte.
+- `npm run visuals:check` validates names and statuses in CI and the pre-commit hook.
+
+The brief's order of work follows this plan: chart foundations and the Shor visuals first (needed in phases 2 and 3), then identity, then modules 3 and 4, then Grover, then the RSA, scale and landing visuals. Until each design arrives, development uses the labelled placeholders, so no phase waits on artwork. Where a phase needs a spec that has not arrived, the developer builds to the brief and adjusts when the design lands.
+
 ---
 
 ## 7. Risks, dependencies and mitigations
 
-| Risk | Likelihood | Impact | Mitigation | Owner |
-|------|-----------|--------|------------|-------|
-| Site framework versions move on during the sixteen weeks | Medium | Integration friction later | Pin the site's major versions at the start; re-check at the integration-readiness review and upgrade then if needed | Developer |
-| Accidental change to the Axiom-verity.com repository | Low | Breach of the sponsor's instruction | All work in `QC-simulator`; the site repository is opened read-only for reference; the ADR states the boundary | Developer |
-| Several future projects share the Axiom-verity.com domain and `/labs` section | Medium | Naming or routing collisions at publication | Keep all code under `$lib/quantum` and all routes under one slug; the integration-readiness review proposes a slug that leaves room for siblings | Developer |
-| SME reviewers unavailable in the review windows | Medium | Launch slips | Book both windows at project start; allow asynchronous review via staging and a comments document | Project lead |
-| Canvas/SVG performance on low-end corporate laptops | Medium | Degraded experience | Worker isolation, Canvas above 64 states, snapshot-per-stage for large circuits, nightly throttled tests | Developer |
-| Mathematical error in prose or maths layer | Medium | Credibility | Specification numbers pinned in tests; every maths-layer formula cross-checked by SME; ADR records any deviation from the specification | Developer and SME |
-| Scope growth in Lab mode | High | Schedule | Gate set frozen in design section 5.3; new gates go to v1.1 backlog | Project lead |
-| Resource estimates in module 7 go stale | Certain over time | Credibility | Single data file with review dates; quarterly review task in the runbook | Content author |
-| mdsvex diverges from the site's content pattern | Medium | Conversion effort at publication | Prose kept separable from components; dry-run conversion of one module in the readiness review quantifies the cost | Developer |
+| Risk                                                                          | Likelihood        | Impact                                      | Mitigation                                                                                                                                       | Owner             |
+| ----------------------------------------------------------------------------- | ----------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
+| Site framework versions move on during the sixteen weeks                      | Medium            | Integration friction later                  | Pin the site's major versions at the start; re-check at the integration-readiness review and upgrade then if needed                              | Developer         |
+| Accidental change to the Axiom-verity.com repository                          | Low               | Breach of the sponsor's instruction         | All work in `QC-simulator`; the site repository is opened read-only for reference; the ADR states the boundary                                   | Developer         |
+| Several future projects share the Axiom-verity.com domain and `/labs` section | Medium            | Naming or routing collisions at publication | Keep all code under `$lib/quantum` and all routes under one slug; the integration-readiness review proposes a slug that leaves room for siblings | Developer         |
+| SME reviewers unavailable in the review windows                               | Medium            | Launch slips                                | Book both windows at project start; allow asynchronous review via staging and a comments document                                                | Project lead      |
+| Canvas/SVG performance on low-end corporate laptops                           | Medium            | Degraded experience                         | Worker isolation, Canvas above 64 states, snapshot-per-stage for large circuits, nightly throttled tests                                         | Developer         |
+| Mathematical error in prose or maths layer                                    | Medium            | Credibility                                 | Specification numbers pinned in tests; every maths-layer formula cross-checked by SME; ADR records any deviation from the specification          | Developer and SME |
+| Scope growth in Lab mode                                                      | High              | Schedule                                    | Gate set frozen in design section 5.3; new gates go to v1.1 backlog                                                                              | Project lead      |
+| Resource estimates in module 7 go stale                                       | Certain over time | Credibility                                 | Single data file with review dates; quarterly review task in the runbook                                                                         | Content author    |
+| mdsvex diverges from the site's content pattern                               | Medium            | Conversion effort at publication            | Prose kept separable from components; dry-run conversion of one module in the readiness review quantifies the cost                               | Developer         |
 
 ---
 
