@@ -1,12 +1,19 @@
 <!--
 	A circuit drawn as a timeline: one horizontal wire per qubit, one column per
-	operation, grouped under stage headings. A gold playhead marks how far the
-	circuit has run; operations after it are faded. Drag the playhead, click the
-	diagram, or focus the playhead and use the keyboard:
+	operation, grouped under stage headings. Built to the gate glyph sheet
+	(visuals/specs/gate-glyphs.md): 40 px cells, 56 px register-block columns,
+	1.5 px navy strokes, IBM Plex Mono letters, and gold-bronze only for the
+	playhead, keyboard focus and the tint on the operation just applied.
+
+	The 72 px label gutter stays put while the wires scroll sideways beneath it,
+	and the circuit scrolls to keep the playhead in view.
+
+	Drag the playhead, click the diagram, or focus the playhead and use the keyboard:
 	  Left/Right  one operation      Home/End  start or end
 	  PageUp/Down previous or next stage boundary
 -->
 <script lang="ts">
+	import { prefersReducedMotion } from 'svelte/motion';
 	import { opQubits, type Circuit, type GateOp } from '../core/circuit';
 
 	type Props = {
@@ -16,21 +23,36 @@
 		/** Called with the new position when the visitor moves the playhead. */
 		onseek?: (afterOp: number) => void;
 		title?: string;
+		/** Shown over the first wire when the circuit has no operations. */
+		emptyText?: string;
 	};
 
-	let { circuit, afterOp, onseek, title = 'Circuit' }: Props = $props();
+	let { circuit, afterOp, onseek, title = 'Circuit', emptyText }: Props = $props();
 
-	const COL = 48;
-	const ROW = 34;
-	const LEFT = 86;
-	const TOP = 44;
+	const CELL = 40; // gate column and wire pitch
+	const BLOCK = 56; // register-block column
+	const GUTTER = 72;
+	const PAD = 8; // before the first column
+	const TOP = 32; // stage headings above the first wire
 
 	let n = $derived(circuit.ops.length);
-	let W = $derived(LEFT + n * COL + 20);
-	let H = $derived(TOP + circuit.qubits * ROW + 10);
-	let wire = (q: number): number => TOP + q * ROW + ROW / 2;
-	let centre = (i: number): number => LEFT + i * COL + COL / 2;
-	let boundary = (position: number): number => LEFT + (position + 1) * COL;
+	let wide = (o: GateOp): boolean =>
+		o.kind === 'permutation' ||
+		o.kind === 'identity' ||
+		o.kind === 'oracle' ||
+		o.kind === 'diffusion';
+	// Left edge of each column, plus the end of the last one.
+	let edges = $derived.by(() => {
+		const xs = [PAD];
+		for (const o of circuit.ops) xs.push(xs[xs.length - 1] + (wide(o) ? BLOCK : CELL));
+		return xs;
+	});
+	let W = $derived(edges[edges.length - 1] + 24);
+	let H = $derived(TOP + circuit.qubits * CELL + 14);
+	let wire = (q: number): number => TOP + q * CELL + CELL / 2;
+	let centre = (i: number): number => (edges[i] + edges[i + 1]) / 2;
+	/** The x of the playhead after `position` (-1 is before everything). */
+	let boundary = (position: number): number => edges[position + 1];
 
 	const SYMBOL: Record<string, string> = {
 		h: 'H',
@@ -65,8 +87,11 @@
 		return { top: wire(Math.min(...qs)), bottom: wire(Math.max(...qs)) };
 	}
 
+	/** The angle of a controlled phase, with a true minus sign; none for CZ (angle pi). */
 	function angleText(o: GateOp): string {
-		return o.label ? o.label.replace(/^P\((.*)\)$/, '$1') : '';
+		if (o.kind !== 'phase' || Math.abs(Math.abs(o.angle) - Math.PI) < 1e-12) return '';
+		const text = o.label ? o.label.replace(/^P\((.*)\)$/, '$1') : '';
+		return text.replace(/-/g, '−');
 	}
 
 	function clamp(position: number): number {
@@ -78,12 +103,15 @@
 		if (next !== afterOp) onseek?.(next);
 	}
 
-	let dragging = false;
+	let dragging = $state(false);
 	function positionFromPointer(event: PointerEvent): number {
 		const svg = event.currentTarget as SVGSVGElement;
-		const box = svg.getBoundingClientRect();
-		const x = ((event.clientX - box.left) / box.width) * W;
-		return Math.round((x - LEFT) / COL) - 1;
+		const x = event.clientX - svg.getBoundingClientRect().left;
+		let best = -1;
+		for (let p = -1; p < n; p++) {
+			if (Math.abs(boundary(p) - x) < Math.abs(boundary(best) - x)) best = p;
+		}
+		return best;
 	}
 
 	function onkeydown(event: KeyboardEvent): void {
@@ -106,6 +134,21 @@
 		seek(next);
 	}
 
+	// Keep the playhead in view: when it leaves the visible part, scroll it back
+	// to about a third of the width (300 ms, instant with reduced motion).
+	let scroller: HTMLDivElement | undefined = $state();
+	$effect(() => {
+		const x = boundary(afterOp);
+		if (!scroller) return;
+		const { scrollLeft, clientWidth } = scroller;
+		if (x < scrollLeft + 16 || x > scrollLeft + clientWidth - 16) {
+			scroller.scrollTo({
+				left: Math.max(0, x - clientWidth / 3),
+				behavior: prefersReducedMotion.current ? 'auto' : 'smooth'
+			});
+		}
+	});
+
 	let valueText = $derived(
 		afterOp < 0
 			? 'Before the first operation'
@@ -118,176 +161,218 @@
 		<span class="qte-circuit-title">{title}</span>
 		<span class="qte-circuit-status" aria-live="polite">{valueText}</span>
 	</figcaption>
-	<div class="qte-circuit-scroll">
-		<svg
-			viewBox="0 0 {W} {H}"
-			width={W}
-			height={H}
-			role="group"
-			aria-label="{title}: {circuit.qubits} qubits, {n} operations"
-			onpointerdown={(e) => {
-				dragging = true;
-				(e.currentTarget as SVGSVGElement).setPointerCapture(e.pointerId);
-				seek(positionFromPointer(e));
-			}}
-			onpointermove={(e) => dragging && seek(positionFromPointer(e))}
-			onpointerup={() => (dragging = false)}
-			onpointercancel={() => (dragging = false)}
-		>
-			<!-- Stage headings -->
-			{#each stages as s (s.first)}
-				{@const x0 = LEFT + s.first * COL + 4}
-				{@const x1 = LEFT + (s.last + 1) * COL - 4}
-				<line class="qte-stage-rule" x1={x0} x2={x1} y1="22" y2="22" />
-				<text class="qte-stage" x={(x0 + x1) / 2} y="15" text-anchor="middle"
-					>{(x1 - x0) / 6 >= s.title.length
-						? s.title
-						: s.id.charAt(0).toUpperCase() + s.id.slice(1)}</text
-				>
-			{/each}
-
-			<!-- Wires and labels -->
-			{#each Array.from({ length: circuit.qubits }, (_, q) => q) as q (q)}
-				<line class="qte-wire" x1={LEFT - 8} x2={W - 8} y1={wire(q)} y2={wire(q)} />
-				<text class="qte-qubit" x={LEFT - 14} y={wire(q) + 4} text-anchor="end">q{q}</text>
-			{/each}
+	<div class="qte-circuit-body">
+		<!-- The fixed label gutter: wire labels and horizontal register labels. -->
+		<svg class="qte-gutter" width={GUTTER} height={H} viewBox="0 0 {GUTTER} {H}" aria-hidden="true">
 			{#each circuit.registers as r (r.name)}
-				{@const y0 = wire(r.offset) - 10}
-				{@const y1 = wire(r.offset + r.size - 1) + 10}
-				<line class="qte-register" x1="40" x2="40" y1={y0} y2={y1} />
+				<text class="qte-register-name" x="0" y={wire(r.offset) - 14}>{r.name.toUpperCase()}</text>
+			{/each}
+			{#each Array.from({ length: circuit.qubits }, (_, q) => q) as q (q)}
+				<line class="qte-wire" x1={GUTTER - 4} x2={GUTTER} y1={wire(q)} y2={wire(q)} />
 				<text
-					class="qte-register-name"
-					transform="translate(30 {(y0 + y1) / 2}) rotate(-90)"
-					text-anchor="middle">{r.name}</text
+					class="qte-qubit"
+					x={GUTTER - 10}
+					y={wire(q)}
+					dominant-baseline="middle"
+					text-anchor="end">q{q}</text
 				>
 			{/each}
+		</svg>
+		<div class="qte-circuit-scroll" bind:this={scroller}>
+			<svg
+				viewBox="0 0 {W} {H}"
+				width={W}
+				height={H}
+				role="group"
+				aria-label="{title}: {circuit.qubits} qubits, {n} operations"
+				onpointerdown={(e) => {
+					dragging = true;
+					(e.currentTarget as SVGSVGElement).setPointerCapture(e.pointerId);
+					seek(positionFromPointer(e));
+				}}
+				onpointermove={(e) => dragging && seek(positionFromPointer(e))}
+				onpointerup={() => (dragging = false)}
+				onpointercancel={() => (dragging = false)}
+			>
+				<!-- Stage headings: Inter 12 muted over a hairline; the current stage
+				     in Inter 600 ink over a 2 px navy rule. -->
+				{#each stages.filter((s) => s.id !== '') as s (s.first)}
+					{@const x0 = edges[s.first] + 2}
+					{@const x1 = edges[s.last + 1] - 2}
+					{@const current = s === currentStage}
+					<line
+						class="qte-stage-rule"
+						class:qte-current={current}
+						x1={x0}
+						x2={x1}
+						y1="22"
+						y2="22"
+					/>
+					<text class="qte-stage" class:qte-current={current} x={x0} y="14"
+						>{(x1 - x0) / 7 >= s.title.length
+							? s.title
+							: (x1 - x0) / 7 >= s.id.length
+								? s.id.charAt(0).toUpperCase() + s.id.slice(1)
+								: ''}</text
+					>
+				{/each}
 
-			<!-- Operations -->
-			{#each circuit.ops as o, i (i)}
-				{@const x = centre(i)}
-				{@const { top, bottom } = span(o)}
-				<g class="qte-op" class:qte-future={i > afterOp} class:qte-identity={o.kind === 'identity'}>
-					<title>{o.label ?? o.kind}{o.kind === 'identity' ? ` (${o.reason})` : ''}</title>
-					{#if o.kind === 'oracle' || o.kind === 'diffusion'}
-						<rect
-							class="qte-box"
-							class:qte-oracle={o.kind === 'oracle'}
-							x={x - 20}
-							y={top - 12}
-							width="40"
-							height={bottom - top + 24}
-						/>
-						<text
-							class="qte-box-label qte-perm-label"
-							transform="translate({x + 3} {(top + bottom) / 2}) rotate(-90)"
-							text-anchor="middle">{o.label ?? (o.kind === 'oracle' ? 'Oracle' : 'Diffuse')}</text
-						>
-					{:else if o.kind === 'identity'}
-						<rect
-							class="qte-box qte-dashed"
-							x={x - 18}
-							y={top - 12}
-							width="36"
-							height={bottom - top + 24}
-						/>
-						<text class="qte-box-label" {x} y={(top + bottom) / 2 + 4} text-anchor="middle">×1</text
-						>
-					{:else if o.kind === 'permutation'}
-						{@const reg = {
-							top: wire(o.register.offset),
-							bottom: wire(o.register.offset + o.register.size - 1)
-						}}
-						{#each o.controls ?? [] as c (c)}
-							<line class="qte-link" x1={x} x2={x} y1={wire(c)} y2={reg.top - 12} />
-							<circle class="qte-dot" cx={x} cy={wire(c)} r="4" />
-						{/each}
-						<rect
-							class="qte-box"
-							x={x - 21}
-							y={reg.top - 12}
-							width="42"
-							height={reg.bottom - reg.top + 24}
-						/>
-						{#each (o.label ?? '').split(' mod ') as line, k (k)}
-							<text
-								class="qte-box-label qte-perm-label"
-								{x}
-								y={(reg.top + reg.bottom) / 2 + k * 12 - 2}
-								text-anchor="middle">{k === 0 ? line : `mod ${line}`}</text
-							>
-						{/each}
-					{:else if o.kind === 'swap'}
-						<line class="qte-link" x1={x} x2={x} y1={top} y2={bottom} />
-						{#each [o.a, o.b] as q (q)}
-							<path
-								class="qte-cross"
-								d="M{x - 5},{wire(q) - 5} L{x + 5},{wire(q) + 5} M{x + 5},{wire(q) - 5} L{x -
-									5},{wire(q) + 5}"
+				<!-- Wires -->
+				{#each Array.from({ length: circuit.qubits }, (_, q) => q) as q (q)}
+					<line class="qte-wire" x1="0" x2={W} y1={wire(q)} y2={wire(q)} />
+				{/each}
+				{#if n === 0 && emptyText}
+					<text class="qte-empty" x={PAD + 4} y={wire(0) - 10}>{emptyText}</text>
+				{/if}
+
+				<!-- Operations -->
+				{#each circuit.ops as o, i (i)}
+					{@const x = centre(i)}
+					{@const { top, bottom } = span(o)}
+					<g class="qte-op" class:qte-future={i > afterOp} class:qte-applied={i === afterOp}>
+						<title>{o.label ?? o.kind}{o.kind === 'identity' ? ` (${o.reason})` : ''}</title>
+						{#if o.kind === 'oracle' || o.kind === 'diffusion'}
+							<rect
+								class="qte-box"
+								x={x - 24}
+								y={top - 14}
+								width="48"
+								height={bottom - top + 28}
+								rx="2"
 							/>
-						{/each}
-					{:else if o.kind === 'phase' && o.controls?.length}
-						<line class="qte-link" x1={x} x2={x} y1={top} y2={bottom} />
-						{#each [...o.controls, o.target] as q (q)}
-							<circle class="qte-dot" cx={x} cy={wire(q)} r="4" />
-						{/each}
-						<text class="qte-angle" x={x + 6} y={bottom + 14} text-anchor="middle"
-							>{angleText(o)}</text
-						>
-					{:else if o.kind === 'single' && o.gate === 'x' && o.controls?.length}
-						<line class="qte-link" x1={x} x2={x} y1={top} y2={bottom} />
-						{#each o.controls as c (c)}
-							<circle class="qte-dot" cx={x} cy={wire(c)} r="4" />
-						{/each}
-						<circle class="qte-target" cx={x} cy={wire(o.target)} r="9" />
-						<path
-							class="qte-cross"
-							d="M{x - 9},{wire(o.target)} L{x + 9},{wire(o.target)} M{x},{wire(o.target) -
-								9} L{x},{wire(o.target) + 9}"
-						/>
-					{:else}
-						{@const t = o.kind === 'single' || o.kind === 'phase' ? o.target : 0}
-						{#if 'controls' in o && o.controls?.length}
+							<text class="qte-block-sub" {x} y={(top + bottom) / 2 + 4} text-anchor="middle"
+								>{o.label ?? (o.kind === 'oracle' ? 'Oracle' : 'Diffuse')}</text
+							>
+						{:else if o.kind === 'identity'}
+							{@const control = o.qubits.length > 1 ? o.qubits[0] : undefined}
+							{@const block = control === undefined ? o.qubits : o.qubits.slice(1)}
+							{@const bTop = wire(Math.min(...block)) - 14}
+							{@const bBottom = wire(Math.max(...block)) + 14}
+							{#if control !== undefined}
+								<line class="qte-link qte-dashed" x1={x} x2={x} y1={wire(control) + 4} y2={bTop} />
+								<circle class="qte-hollow" cx={x} cy={wire(control)} r="4" />
+							{/if}
+							<rect
+								class="qte-box qte-dashed"
+								x={x - 24}
+								y={bTop}
+								width="48"
+								height={bBottom - bTop}
+								rx="2"
+							/>
+							<text
+								class="qte-letter qte-muted"
+								{x}
+								y={(bTop + bBottom) / 2 + 5}
+								text-anchor="middle">×1</text
+							>
+						{:else if o.kind === 'permutation'}
+							{@const reg = {
+								top: wire(o.register.offset) - 14,
+								bottom: wire(o.register.offset + o.register.size - 1) + 14
+							}}
+							{@const parts = (o.label ?? '').split(' mod ')}
+							{#each o.controls ?? [] as c (c)}
+								<line class="qte-link" x1={x} x2={x} y1={wire(c)} y2={reg.top} />
+								<circle class="qte-dot" cx={x} cy={wire(c)} r="4" />
+							{/each}
+							<rect
+								class="qte-box"
+								x={x - 24}
+								y={reg.top}
+								width="48"
+								height={reg.bottom - reg.top}
+								rx="2"
+							/>
+							<text class="qte-letter" {x} y={(reg.top + reg.bottom) / 2 - 2} text-anchor="middle"
+								>{parts[0]}</text
+							>
+							{#if parts[1]}
+								<text
+									class="qte-block-sub"
+									{x}
+									y={(reg.top + reg.bottom) / 2 + 14}
+									text-anchor="middle">mod {parts[1]}</text
+								>
+							{/if}
+						{:else if o.kind === 'swap'}
+							<line class="qte-link" x1={x} x2={x} y1={top} y2={bottom} />
+							{#each [o.a, o.b] as q (q)}
+								<path
+									class="qte-cross"
+									d="M{x - 5},{wire(q) - 5} L{x + 5},{wire(q) + 5} M{x + 5},{wire(q) - 5} L{x -
+										5},{wire(q) + 5}"
+								/>
+							{/each}
+						{:else if o.kind === 'phase' && o.controls?.length}
+							<line class="qte-link" x1={x} x2={x} y1={top} y2={bottom} />
+							{#each [...o.controls, o.target] as q (q)}
+								<circle class="qte-dot" cx={x} cy={wire(q)} r="4" />
+							{/each}
+							{#if angleText(o)}
+								<text class="qte-angle" {x} y={bottom + 16} text-anchor="middle"
+									>{angleText(o)}</text
+								>
+							{/if}
+						{:else if o.kind === 'single' && o.gate === 'x' && o.controls?.length}
 							<line class="qte-link" x1={x} x2={x} y1={top} y2={bottom} />
 							{#each o.controls as c (c)}
 								<circle class="qte-dot" cx={x} cy={wire(c)} r="4" />
 							{/each}
+							<circle class="qte-target" cx={x} cy={wire(o.target)} r="9" />
+							<path
+								class="qte-cross"
+								d="M{x - 9},{wire(o.target)} L{x + 9},{wire(o.target)} M{x},{wire(o.target) -
+									9} L{x},{wire(o.target) + 9}"
+							/>
+						{:else}
+							{@const t = o.kind === 'single' || o.kind === 'phase' ? o.target : 0}
+							{#if 'controls' in o && o.controls?.length}
+								<line class="qte-link" x1={x} x2={x} y1={top} y2={bottom} />
+								{#each o.controls as c (c)}
+									<circle class="qte-dot" cx={x} cy={wire(c)} r="4" />
+								{/each}
+							{/if}
+							<rect class="qte-box" x={x - 14} y={wire(t) - 14} width="28" height="28" rx="2" />
+							<text class="qte-letter" {x} y={wire(t) + 5} text-anchor="middle"
+								>{o.kind === 'single' ? SYMBOL[o.gate] : 'P'}</text
+							>
 						{/if}
-						<rect class="qte-box" x={x - 13} y={wire(t) - 13} width="26" height="26" />
-						<text class="qte-box-label" {x} y={wire(t) + 4} text-anchor="middle"
-							>{o.kind === 'single' ? SYMBOL[o.gate] : 'P'}</text
-						>
-					{/if}
-				</g>
-			{/each}
+					</g>
+				{/each}
 
-			<!-- Playhead -->
-			<g
-				class="qte-playhead"
-				role="slider"
-				tabindex="0"
-				aria-label="Circuit position"
-				aria-valuemin={-1}
-				aria-valuemax={n - 1}
-				aria-valuenow={afterOp}
-				aria-valuetext={valueText}
-				{onkeydown}
-			>
-				<line x1={boundary(afterOp)} x2={boundary(afterOp)} y1="26" y2={H - 4} />
-				<rect class="qte-handle" x={boundary(afterOp) - 6} y="26" width="12" height="12" />
-			</g>
-		</svg>
+				<!-- Playhead: gold-bronze, 2 px, with a 10 x 10 handle on top. -->
+				<g
+					class="qte-playhead"
+					class:qte-dragging={dragging}
+					style:transform="translateX({boundary(afterOp)}px)"
+					role="slider"
+					tabindex="0"
+					aria-label="Circuit position"
+					aria-valuemin={-1}
+					aria-valuemax={n - 1}
+					aria-valuenow={afterOp}
+					aria-valuetext={valueText}
+					{onkeydown}
+				>
+					<line x1="0" x2="0" y1="26" y2={H - 6} />
+					<rect class="qte-handle" x="-5" y="24" width="10" height="10" rx="2" />
+					<rect class="qte-handle-focus" x="-9" y="20" width="18" height="18" rx="4" />
+				</g>
+			</svg>
+		</div>
 	</div>
 </figure>
 
 <style>
 	.qte-circuit {
 		display: grid;
-		gap: 0.5rem;
+		gap: 12px;
 		margin: 0;
-		padding: 1rem;
+		padding: 16px;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: var(--radius-md);
+		border-radius: 6px;
 		min-width: 0;
 	}
 
@@ -295,98 +380,171 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 0.25rem 1rem;
+		align-items: baseline;
+		gap: 4px 16px;
 	}
 
 	.qte-circuit-title {
 		font-family: var(--font-serif);
-		font-size: 1.15rem;
+		font-size: 18px;
+		line-height: 24px;
 		font-weight: 600;
+		color: var(--text);
 	}
 
 	.qte-circuit-status {
 		font-family: var(--font-mono);
-		font-size: 0.8rem;
+		font-size: 12px;
 		color: var(--muted);
 	}
 
+	.qte-circuit-body {
+		display: flex;
+		min-width: 0;
+	}
+
+	.qte-gutter {
+		flex: none;
+		display: block;
+	}
+
+	/* The wires scroll beneath the fixed gutter, with a 4 px inset track. */
 	.qte-circuit-scroll {
+		flex: 1;
+		min-width: 0;
 		overflow-x: auto;
+		padding-bottom: 8px;
+		scrollbar-width: thin;
+		scrollbar-color: var(--border-strong) var(--surface-inset);
+	}
+
+	.qte-circuit-scroll::-webkit-scrollbar {
+		height: 4px;
+	}
+
+	.qte-circuit-scroll::-webkit-scrollbar-track {
+		background: var(--surface-inset);
+	}
+
+	.qte-circuit-scroll::-webkit-scrollbar-thumb {
+		background: var(--border-strong);
 	}
 
 	svg {
 		display: block;
-		touch-action: none;
+		touch-action: pan-y;
 		user-select: none;
+	}
+
+	.qte-circuit-scroll svg {
 		cursor: ew-resize;
 	}
 
 	.qte-wire {
 		stroke: var(--border-strong);
+		stroke-width: 1;
 	}
 
-	.qte-qubit,
-	.qte-angle,
-	.qte-register-name {
+	.qte-qubit {
 		font-family: var(--font-mono);
-		font-size: 10px;
+		font-size: 11px;
 		fill: var(--muted);
 	}
 
-	.qte-register {
-		stroke: var(--border-strong);
+	.qte-register-name {
+		font-family: var(--font-mono);
+		font-size: 10px;
+		letter-spacing: 0.08em;
+		fill: var(--muted);
 	}
 
 	.qte-stage {
 		font-family: var(--font-sans);
-		font-size: 10px;
+		font-size: 12px;
+		fill: var(--muted);
+	}
+
+	.qte-stage.qte-current {
+		font-weight: 600;
 		fill: var(--text);
 	}
 
 	.qte-stage-rule {
-		stroke: var(--accent);
+		stroke: var(--border-strong);
+		stroke-width: 1;
+	}
+
+	.qte-stage-rule.qte-current {
+		stroke: var(--navy);
+		stroke-width: 2;
+	}
+
+	.qte-empty {
+		font-family: var(--font-sans);
+		font-size: 13px;
+		fill: var(--muted);
 	}
 
 	.qte-box {
 		fill: var(--surface);
 		stroke: var(--navy);
 		stroke-width: 1.5;
+		stroke-linejoin: round;
 	}
 
-	.qte-oracle {
-		fill: var(--accent-tint);
-	}
-
-	.qte-dashed {
+	.qte-box.qte-dashed {
+		fill: none;
 		stroke: var(--border-strong);
-		stroke-dasharray: 3 3;
+		stroke-dasharray: 4 3;
 	}
 
-	.qte-box-label {
+	.qte-letter {
+		font-family: var(--font-mono);
+		font-size: 14px;
+		font-weight: 700;
+		fill: var(--text);
+	}
+
+	.qte-letter.qte-muted {
+		fill: var(--muted);
+	}
+
+	.qte-block-sub,
+	.qte-angle {
 		font-family: var(--font-mono);
 		font-size: 11px;
-		font-weight: 700;
-		fill: var(--navy);
-	}
-
-	.qte-perm-label {
-		font-size: 9px;
-	}
-
-	.qte-identity .qte-box-label {
-		fill: var(--muted);
 		font-weight: 400;
+	}
+
+	.qte-block-sub {
+		fill: var(--text);
+	}
+
+	.qte-angle {
+		fill: var(--muted);
 	}
 
 	.qte-link,
 	.qte-cross {
 		stroke: var(--navy);
 		stroke-width: 1.5;
+		stroke-linecap: round;
 		fill: none;
+	}
+
+	.qte-link.qte-dashed {
+		stroke: var(--border-strong);
+		stroke-dasharray: 3 3;
 	}
 
 	.qte-dot {
 		fill: var(--navy);
+	}
+
+	.qte-hollow {
+		fill: var(--surface);
+		stroke: var(--border-strong);
+		stroke-width: 1.5;
 	}
 
 	.qte-target {
@@ -395,8 +553,18 @@
 		stroke-width: 1.5;
 	}
 
+	/* Hover, and the operation the playhead has just passed (gold tint). */
+	.qte-op:hover .qte-box:not(.qte-dashed) {
+		fill: var(--surface-inset);
+	}
+
+	.qte-applied .qte-box:not(.qte-dashed),
+	.qte-applied .qte-target {
+		fill: var(--accent-tint);
+	}
+
 	.qte-future {
-		opacity: 0.4;
+		opacity: 0.45;
 	}
 
 	.qte-playhead line {
@@ -408,18 +576,32 @@
 		fill: var(--accent);
 	}
 
+	.qte-handle-focus {
+		fill: none;
+		stroke: none;
+	}
+
 	.qte-playhead:focus {
 		outline: none;
 	}
 
-	.qte-playhead:focus-visible .qte-handle {
-		stroke: var(--navy);
+	.qte-playhead:focus-visible .qte-handle-focus {
+		stroke: var(--accent);
 		stroke-width: 2;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		.qte-op {
-			transition: opacity var(--qte-motion-fast, 300ms) ease;
+		/* The playhead steps between columns over 400 ms, cubic ease-out. */
+		.qte-playhead:not(.qte-dragging) {
+			transition: transform 400ms cubic-bezier(0.33, 1, 0.68, 1);
+		}
+
+		.qte-op,
+		.qte-box,
+		.qte-target {
+			transition:
+				opacity var(--qte-motion-fast, 300ms) ease-out,
+				fill var(--qte-motion-fast, 300ms) ease-out;
 		}
 	}
 </style>

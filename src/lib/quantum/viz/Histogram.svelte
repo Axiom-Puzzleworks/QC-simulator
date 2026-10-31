@@ -1,11 +1,13 @@
 <!--
 	Measurement histogram: navy bars for what the quantum state predicts, gold
-	markers for what repeated measurement has actually produced. Navy and
-	gold-bronze only: this chart shows outcomes, not phase.
+	lines for what repeated measurement has actually produced. Navy and
+	gold-bronze only: this chart shows outcomes, not phase. Built to the chart
+	style sheet (visuals/specs/chart-style-sheet.md).
 -->
 <script lang="ts">
+	import BandPlot, { type Tip } from './BandPlot.svelte';
 	import ChartFigure from './ChartFigure.svelte';
-	import { ket, percent, topIndices } from './format';
+	import { probabilityTick, probabilityTicks, percent, topIndices } from './format';
 
 	type Props = {
 		title: string;
@@ -15,14 +17,11 @@
 		counts?: ArrayLike<number>;
 		/** Bits per outcome, for labels. */
 		bits: number;
+		/** Add the "Phase x/2^bits" column (Shor's counting register). */
+		phaseColumn?: boolean;
 	};
 
-	let { title, distribution, counts, bits }: Props = $props();
-
-	const W = 640;
-	const H = 220;
-	const TOP = 18;
-	const BASE = 178;
+	let { title, distribution, counts, bits, phaseColumn = false }: Props = $props();
 
 	let n = $derived(distribution.length);
 	// Tallies that do not match the distribution (for example, left over from a
@@ -33,8 +32,18 @@
 		Array.from({ length: n }, (_, i) => (shots && tallies ? tallies[i] / shots : 0))
 	);
 	let top = $derived(Math.max(1e-9, ...Array.from(distribution), ...observed));
-	let slot = $derived(W / Math.max(1, n));
-	let y = (p: number): number => BASE - (p / top) * (BASE - TOP);
+	let ticks = $derived(probabilityTicks(top, false));
+	let bitsOf = (i: number): string => i.toString(2).padStart(bits, '0');
+	let leader = $derived(topIndices(distribution, 1)[0] ?? 0);
+
+	function tip(i: number): Tip {
+		const rows = [
+			{ label: 'Binary', value: bitsOf(i) },
+			{ label: 'Probability', value: probabilityTick(distribution[i]) }
+		];
+		if (shots) rows.push({ label: 'Observed', value: `${tallies![i]} of ${shots}` });
+		return { title: `Outcome ${i}`, rows };
+	}
 
 	let summary = $derived.by(() => {
 		const peaks = topIndices(distribution, 6)
@@ -50,61 +59,37 @@
 </script>
 
 <ChartFigure {title} {summary}>
-	{#snippet chart()}
-		<svg class="qte-histogram" viewBox="0 0 {W} {H}" role="img" aria-label={summary}>
-			<text class="qte-axis" x="0" y="11">{percent(top)}</text>
-			<line class="qte-grid" x1="0" x2={W} y1={TOP} y2={TOP} />
-			{#each Array.from({ length: n }, (_, i) => i) as i (i)}
-				<rect
-					class="qte-predicted"
-					x={i * slot + slot * 0.18}
-					y={y(distribution[i])}
-					width={slot * 0.64}
-					height={BASE - y(distribution[i])}
-				>
-					<title>{i} {ket(i, bits)}: predicted {percent(distribution[i])}</title>
-				</rect>
-				{#if shots && observed[i] > 0}
-					<line
-						class="qte-observed"
-						x1={i * slot + slot * 0.08}
-						x2={i * slot + slot * 0.92}
-						y1={y(observed[i])}
-						y2={y(observed[i])}
-					>
-						<title>{i}: observed {tallies![i]} of {shots}</title>
-					</line>
-				{/if}
-				{#if n <= 32}
-					<text class="qte-tick" x={i * slot + slot / 2} y={BASE + 14} text-anchor="middle"
-						>{i}</text
-					>
-					{#if n <= 16}
-						<text
-							class="qte-tick qte-bits"
-							x={i * slot + slot / 2}
-							y={BASE + 28}
-							text-anchor="middle">{i.toString(2).padStart(bits, '0')}</text
-						>
-					{/if}
-				{/if}
-			{/each}
-			<line class="qte-base" x1="0" x2={W} y1={BASE} y2={BASE} />
-		</svg>
+	{#snippet legend()}
+		<span class="qte-key"><i class="qte-key-predicted"></i>Predicted</span>
+		{#if shots}<span class="qte-key"
+				><i class="qte-key-observed"></i>Observed, {shots} measurement{shots === 1 ? '' : 's'}</span
+			>{/if}
 	{/snippet}
-	{#snippet footer()}
-		<p class="qte-legend">
-			<span class="qte-key qte-key-predicted"></span> Predicted
-			{#if shots}<span class="qte-key qte-key-observed"></span> Observed, {shots} measurements{/if}
-		</p>
+	{#snippet chart()}
+		<BandPlot
+			name={title}
+			{n}
+			values={distribution}
+			{top}
+			{ticks}
+			tickLabel={(t) => probabilityTick(t)}
+			fill={() => 'var(--navy)'}
+			possible={(i) => distribution[i] > 1e-9}
+			label={(i) => String(i)}
+			binary={bitsOf}
+			observed={shots ? observed : undefined}
+			{tip}
+			start={leader}
+		/>
 	{/snippet}
 	{#snippet table()}
 		<table>
 			<thead>
 				<tr>
-					<th scope="col">Outcome</th>
-					<th scope="col">Bits</th>
-					<th scope="col">Predicted</th>
+					<th scope="col">Measured</th>
+					<th scope="col">Binary</th>
+					<th scope="col">Probability</th>
+					{#if phaseColumn}<th scope="col">Phase x/{2 ** bits}</th>{/if}
 					{#if shots}<th scope="col">Observed</th>{/if}
 				</tr>
 			</thead>
@@ -112,8 +97,9 @@
 				{#each Array.from({ length: n }, (_, i) => i).filter((i) => distribution[i] > 1e-9 || observed[i] > 0) as i (i)}
 					<tr>
 						<td>{i}</td>
-						<td>{i.toString(2).padStart(bits, '0')}</td>
-						<td>{percent(distribution[i])}</td>
+						<td>{bitsOf(i)}</td>
+						<td>{probabilityTick(distribution[i])}</td>
+						{#if phaseColumn}<td>{i / 2 ** bits}</td>{/if}
 						{#if shots}<td>{tallies![i]}</td>{/if}
 					</tr>
 				{/each}
@@ -123,61 +109,25 @@
 </ChartFigure>
 
 <style>
-	.qte-histogram {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
-	.qte-predicted {
-		fill: var(--navy);
-	}
-
-	.qte-observed {
-		stroke: var(--accent);
-		stroke-width: 3;
-	}
-
-	.qte-axis,
-	.qte-tick {
-		font-family: var(--font-mono);
-		font-size: 10px;
-		fill: var(--muted);
-	}
-
-	.qte-bits {
-		font-size: 8px;
-	}
-
-	.qte-grid {
-		stroke: var(--border);
-		stroke-dasharray: 3 3;
-	}
-
-	.qte-base {
-		stroke: var(--border-strong);
-	}
-
-	.qte-legend {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.4rem 0.6rem;
-		color: var(--muted);
-		font-size: 0.8rem;
-	}
-
 	.qte-key {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.qte-key i {
 		display: inline-block;
-		width: 0.9rem;
-		height: 0.6rem;
 	}
 
 	.qte-key-predicted {
+		width: 10px;
+		height: 10px;
+		border-radius: 2px;
 		background: var(--navy);
 	}
 
 	.qte-key-observed {
+		width: 14px;
 		height: 3px;
 		background: var(--accent);
 	}

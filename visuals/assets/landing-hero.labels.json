@@ -1,0 +1,30 @@
+{
+	"width": 960,
+	"height": 400,
+	"labels": [
+		{
+			"text": "a locked message",
+			"x": 200,
+			"y": 348,
+			"align": "middle",
+			"style": "label",
+			"size": 16
+		},
+		{
+			"text": "a simulated quantum computer",
+			"x": 480,
+			"y": 348,
+			"align": "middle",
+			"style": "label",
+			"size": 16
+		},
+		{
+			"text": "the lock opened",
+			"x": 760,
+			"y": 348,
+			"align": "middle",
+			"style": "label",
+			"size": 16
+		}
+	]
+}

@@ -90,8 +90,8 @@
 				"A padlock or key motif",
 				"A suggestion of a quantum state (bars or a grid) without decoding detail"
 			],
-			"status": "placeholder",
-			"notes": "Context: see reference/page-landing.png."
+			"status": "draft-for-review",
+			"notes": "Context: see reference/page-landing.png. DRAFT FOR REVIEW 31 Oct 2026: assets/landing-hero.svg (960x400, 2.5 px stroke, navy and gold only) and .labels.json. One left-to-right story using the style-tile motifs: a closed padlock, then a 16 x 16 state grid with the after-inverse-QFT pattern in navy (no phase colour, no decoding detail), then the open padlock, whose shackle is the single accent. ALT TEXT: 'A closed padlock labelled a locked message, an arrow to a grid of squares labelled a simulated quantum computer, and an arrow to an open padlock labelled the lock opened.'"
 		},
 		{
 			"id": "module-thumbnails",
@@ -112,8 +112,8 @@
 				"6 haystack or bars",
 				"7 mountain"
 			],
-			"status": "placeholder",
-			"notes": "Context: see reference/page-landing.png."
+			"status": "draft-for-review",
+			"notes": "Context: see reference/page-landing.png. DRAFT FOR REVIEW 31 Oct 2026: assets/module-thumbnails-0.svg to -7.svg (160x96 each, 2 px stroke, 4 px corners, one gold-bronze accent each, no text, no labels). ALT TEXT (decorative beside the card title; use alt='' unless shown alone): 0 'A document on a timeline running to a future point'; 1 'Two circles feeding a machine that outputs one'; 2 'A clock face with fifteen hour marks'; 3 'A circle with an axis and a state arrow'; 4 'Three circuit wires with gates and a playhead'; 5 'An open padlock'; 6 'A row of short bars with one tall bar'; 7 'A curve rising steeply into a wall, with a marker at its foot'."
 		},
 		{
 			"id": "phase-colour-map",
@@ -148,7 +148,7 @@
 				"Tooltip showing amplitude, probability, phase in mono type"
 			],
 			"status": "approved",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-histogram.png, reference/m3-interference.png, reference/phase-wheel.png. DRAFT FOR REVIEW 31 Oct 2026: specs/chart-style-sheet.png (2880x3412) and .md. Refines the existing charts: ticks at 0 and max in a 44 px gutter instead of a floating max label, solid hairline gridlines, legend above the plot, binary under possible outcomes when bands are narrow, ink/muted outcome labels, a 375 px phone readout panel instead of a floating tooltip, and no text below 11 px. Shows amplitude bars with phase hue, a navy and gold histogram, a tooltip (amplitude, probability, phase in mono), lines, grid cells, the data table, and empty, loading and error states. Observed histogram values are deliberately unprinted (QUESTIONS.md)."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-histogram.png, reference/m3-interference.png, reference/phase-wheel.png. DRAFT FOR REVIEW 31 Oct 2026: specs/chart-style-sheet.png (2880x3412) and .md. Refines the existing charts: ticks at 0 and max in a 44 px gutter instead of a floating max label, solid hairline gridlines, legend above the plot, binary under possible outcomes when bands are narrow, ink/muted outcome labels, a 375 px phone readout panel instead of a floating tooltip, and no text below 11 px. Shows amplitude bars with phase hue, a navy and gold histogram, a tooltip (amplitude, probability, phase in mono), lines, grid cells, the data table, and empty, loading and error states. Observed histogram values are deliberately unprinted (QUESTIONS.md). APPLIED 31 Oct 2026 (developer): ChartFigure, BandPlot (amplitude bars and histogram), StateGrid, PhaseKey and PhaseWheel follow this sheet. Not yet built: the line chart, and the empty, loading and error states (no current chart needs them). Reference screenshots refreshed."
 		},
 		{
 			"id": "gate-glyphs",
@@ -169,7 +169,7 @@
 				"Greyed 'identity, nothing to do' variant"
 			],
 			"status": "approved",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-circuit.png, reference/m4-gate-playground.png. DRAFT FOR REVIEW 31 Oct 2026: specs/gate-glyphs.svg (1x sheet on the 40 grid, one <g id> per glyph, letters outlined so it previews in true type), gate-glyphs.png (2880x3764 annotated mockup) and .md. Refinements: 28 px boxes with Plex Mono 700 14 letters; gold-bronze only on the playhead (stage rules become neutral, current stage navy); the red x1 becomes muted dashed with a hollow control; horizontal register labels; U+2212 minus in angles; new measure meter; six gate states; 375 px horizontal-scroll layout. The -pi/2 example angle is not in section 6 (QUESTIONS.md)."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-circuit.png, reference/m4-gate-playground.png. DRAFT FOR REVIEW 31 Oct 2026: specs/gate-glyphs.svg (1x sheet on the 40 grid, one <g id> per glyph, letters outlined so it previews in true type), gate-glyphs.png (2880x3764 annotated mockup) and .md. Refinements: 28 px boxes with Plex Mono 700 14 letters; gold-bronze only on the playhead (stage rules become neutral, current stage navy); the red x1 becomes muted dashed with a hollow control; horizontal register labels; U+2212 minus in angles; new measure meter; six gate states; 375 px horizontal-scroll layout. The -pi/2 example angle is not in section 6 (QUESTIONS.md). APPLIED 31 Oct 2026 (developer): CircuitDiagram and the playground palette follow this sheet. No circuit in the explorer measures mid-circuit, so the measure glyph is not drawn yet. Reference screenshots refreshed."
 		},
 		{
 			"id": "m0-hndl-timeline",
@@ -398,8 +398,8 @@
 				"Factors",
 				"Private key"
 			],
-			"status": "placeholder",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-stage-strip.png, reference/mobile-m5-walkthrough.png."
+			"status": "approved",
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-stage-strip.png, reference/mobile-m5-walkthrough.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-stage-strip.png and .md. Refinement: progress rules (navy visited, gold current, hairline not reached); stages grouped 'On the quantum computer' (1-5) and 'On an ordinary computer' (6-8); content-sized segments; 'Stage n of 8' caption; phone step-through with prev/next and an 8-step bar."
 		},
 		{
 			"id": "m5-state-grid",
@@ -416,8 +416,8 @@
 				"Frame 3 modular exponentiation: staircase, counting x lit at target 7^x mod 15, cycling 1, 7, 4, 13",
 				"Frame 4 after inverse QFT: 16 lit cells, counting 0, 4, 8, 12 crossed with target 1, 4, 7, 13, each cell probability 1/16 (so each counting column totals 1/4), with the phases given in BRIEF.md section 5: column 0 all phase 0, column 8 alternating 0 and pi, columns 4 and 12 stepping through all four quarter turns"
 			],
-			"status": "placeholder",
-			"notes": "Numbers are fixed by the specification; see BRIEF.md 'Canonical numbers'. Do not invent values. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-state-grid-1-setup.png, reference/m5-state-grid-2-superposition.png, reference/m5-state-grid-3-modexp.png, reference/m5-state-grid-4-after-iqft.png, reference/mobile-m5-walkthrough.png."
+			"status": "approved",
+			"notes": "Numbers are fixed by the specification; see BRIEF.md 'Canonical numbers'. Do not invent values. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-state-grid-1-setup.png, reference/m5-state-grid-2-superposition.png, reference/m5-state-grid-3-modexp.png, reference/m5-state-grid-4-after-iqft.png, reference/mobile-m5-walkthrough.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-state-grid.png and .md. Four 560x560 frames exactly per section 6, with the frame 4 phases from the approved phase map. Horizontal axis names (no rotation); ink labels only on values holding probability; phase key in panel; hover and focus tooltip (probability, phase). Phone: 18 px pitch, labels never below 11 px (fixes the brief's named weakness), readout panel."
 		},
 		{
 			"id": "m5-circuit",
@@ -438,8 +438,8 @@
 				"Measure on q0-q3",
 				"Playhead"
 			],
-			"status": "placeholder",
-			"notes": "Use gate-glyphs for the individual symbols. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-circuit.png, reference/mobile-m5-walkthrough.png."
+			"status": "approved",
+			"notes": "Use gate-glyphs for the individual symbols. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-circuit.png, reference/mobile-m5-walkthrough.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-circuit.png and .md. All 21 operations in the existing order, drawn with the approved gate glyphs; inverse QFT angles -pi/2, -pi/4, -pi/8 (sponsor-approved). Stage rules neutral, current stage navy, gold only on the playhead and the just-applied tint; the status names the operation; playhead states (hover, focus, drag) as a slider; phone sideways scroll with Step back / Step forward."
 		},
 		{
 			"id": "m5-histogram",
@@ -456,8 +456,8 @@
 				"Accumulated tally overlay",
 				"Success / failure counter"
 			],
-			"status": "placeholder",
-			"notes": "Navy and gold-bronze only; no phase colour on this chart. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-histogram.png."
+			"status": "approved",
+			"notes": "Navy and gold-bronze only; no phase colour on this chart. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-histogram.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-histogram.png and .md. Navy and gold-bronze only. Frames before and after the sponsor-approved ideal run of 20 (5 each at 0, 4, 8, 12; 15 successes, 5 failures, 75%). Tally marks with counts in gold ink; new success/failure counter panel; ticks 0, 1/4, 1/2; legend above; phone counter row."
 		},
 		{
 			"id": "m5-continued-fractions",
@@ -474,8 +474,8 @@
 				"Measured 8 -> 8/16 = 1/2 -> r = 2 fails check, multiple 4 passes",
 				"Measured 0 -> no information, run fails"
 			],
-			"status": "placeholder",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-continued-fractions.png, reference/m5-factors.png."
+			"status": "approved",
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-continued-fractions.png, reference/m5-factors.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-continued-fractions.png and .md. All four measured cases as left-to-right rows (measured, x/16, fraction, candidate r, check, result), this run's row in gold tint, footer with the 75% / 50% success rates. Continued-fraction notation [0; 4] left to the existing worked-steps text (not in section 6). Phone: stacked cases, current expanded."
 		},
 		{
 			"id": "m5-padlock-open",
@@ -492,8 +492,8 @@
 				"d = 3",
 				"13 -> 7"
 			],
-			"status": "placeholder",
-			"notes": "No confetti, no fireworks. Restraint. Context: see reference/m5-private-key.png."
+			"status": "approved",
+			"notes": "No confetti, no fireworks. Restraint. Context: see reference/m5-private-key.png. DRAFT FOR REVIEW 31 Oct 2026: assets/m5-padlock-open.svg (640x320, 2.5 px stroke, style-tile motifs reused) and .labels.json. Open padlock with its shackle as the only accent; key and document motifs in navy. No celebration. ALT TEXT: 'An open padlock, its shackle lifted: p = 3, q = 5, the public modulus factored. Beside it, a key: d = 3, private key rebuilt; and a document: 13 → 7, message recovered.'"
 		},
 		{
 			"id": "m6-toy-cipher",

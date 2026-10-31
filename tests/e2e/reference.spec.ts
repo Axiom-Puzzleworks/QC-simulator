@@ -101,7 +101,7 @@ test.describe('desktop, 1280 wide', () => {
 		const gate = (label: string) =>
 			page
 				.locator('.qte-palette button')
-				.filter({ has: page.locator('.mono', { hasText: new RegExp(`^${label}$`) }) });
+				.filter({ has: page.locator('.visually-hidden', { hasText: new RegExp(`^${label}:`) }) });
 		await gate('H').click();
 		await page.locator('[data-wire="0"]').click();
 		await gate('CNOT').click();

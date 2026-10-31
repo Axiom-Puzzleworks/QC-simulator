@@ -3,10 +3,11 @@
 	quarter turns. Shown beside every chart that encodes phase as hue.
 -->
 <script lang="ts">
+	import Visual from '../visuals/Visual.svelte';
 	import { phaseToColour } from './colour';
 
 	type Props = { size?: number };
-	let { size = 112 }: Props = $props();
+	let { size = 96 }: Props = $props();
 
 	const SEGMENTS = 72;
 	const c = 60;
@@ -35,20 +36,31 @@
 </script>
 
 <figure class="qte-phase-wheel">
-	<svg
-		width={size}
-		height={size}
-		viewBox="0 0 120 120"
-		role="img"
-		aria-label="Phase colour key: colour shows the phase of each amplitude, from 0 through π/2, π and 3π/2 back to 0"
-	>
-		{#each segments as s, i (i)}
-			<path d={s.d} fill={s.fill} />
-		{/each}
-		{#each labels as l (l.text)}
-			<text x={l.x} y={l.y} text-anchor="middle">{l.text}</text>
-		{/each}
-	</svg>
+	<!-- The delivered, labelled phase key (phase-colour-map) once it exists;
+	     until then the ring drawn here from the same colour map. -->
+	<div class="qte-phase-art">
+		<Visual
+			id="phase-colour-map"
+			alt="Phase colour key: a ring that turns from navy at 0 (right) through teal at π/2 (top), olive-ochre at π (left) and brick at 3π/2 (bottom), back to navy."
+		>
+			{#snippet fallback()}
+				<svg
+					width={size}
+					height={size}
+					viewBox="0 0 120 120"
+					role="img"
+					aria-label="Phase colour key: colour shows the phase of each amplitude, from 0 through π/2, π and 3π/2 back to 0"
+				>
+					{#each segments as s, i (i)}
+						<path d={s.d} fill={s.fill} />
+					{/each}
+					{#each labels as l (l.text)}
+						<text x={l.x} y={l.y} text-anchor="middle">{l.text}</text>
+					{/each}
+				</svg>
+			{/snippet}
+		</Visual>
+	</div>
 	<figcaption>Colour shows phase</figcaption>
 </figure>
 
@@ -66,8 +78,12 @@
 		fill: var(--muted);
 	}
 
+	.qte-phase-art {
+		width: 96px;
+	}
+
 	figcaption {
-		font-size: 0.75rem;
+		font-size: 12px;
 		color: var(--muted);
 	}
 </style>

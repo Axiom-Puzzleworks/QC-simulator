@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import PhaseKey from './PhaseKey.svelte';
 
 	type Props = {
 		title: string;
@@ -13,11 +14,15 @@
 		summary: string;
 		chart: Snippet;
 		table: Snippet;
-		/** Extra content under the chart, such as a legend or readout. */
+		/** Extra content under the chart, such as controls or a readout. */
 		footer?: Snippet;
+		/** Legend entries, shown above the plot under the summary. */
+		legend?: Snippet;
+		/** Show the 40 px phase key at the top right (charts coloured by phase). */
+		phaseKey?: boolean;
 	};
 
-	let { title, summary, chart, table, footer }: Props = $props();
+	let { title, summary, chart, table, footer, legend, phaseKey = false }: Props = $props();
 
 	// $props.id() is identical on the server and in the browser, so hydration matches.
 	const uid = $props.id();
@@ -26,10 +31,12 @@
 </script>
 
 <figure class="qte-chart">
-	<figcaption>
+	<figcaption class:qte-with-key={phaseKey}>
 		<span class="qte-chart-title">{title}</span>
 		<span class="qte-chart-summary">{summary}</span>
 	</figcaption>
+	{#if phaseKey}<span class="qte-chart-key"><PhaseKey /></span>{/if}
+	{#if legend}<p class="qte-chart-legend">{@render legend()}</p>{/if}
 	{@render chart()}
 	{#if footer}{@render footer()}{/if}
 	<button
@@ -47,64 +54,124 @@
 </figure>
 
 <style>
+	/* Chart style sheet, section 2: the chart panel. */
 	.qte-chart {
 		display: grid;
-		gap: 0.6rem;
+		gap: 12px;
 		margin: 0;
-		padding: 1rem;
+		padding: 16px;
 		background: var(--surface);
 		border: 1px solid var(--border);
-		border-radius: var(--radius-md);
+		border-radius: 6px;
 		min-width: 0;
+	}
+
+	.qte-chart {
+		position: relative;
+	}
+
+	.qte-chart-key {
+		position: absolute;
+		top: 16px;
+		right: 16px;
+	}
+
+	figcaption.qte-with-key {
+		padding-right: 52px;
 	}
 
 	figcaption {
 		display: grid;
-		gap: 0.2rem;
+		gap: 4px;
 	}
 
 	.qte-chart-title {
 		font-family: var(--font-serif);
-		font-size: 1.15rem;
+		font-size: 18px;
+		line-height: 24px;
 		font-weight: 600;
+		color: var(--text);
 	}
 
 	.qte-chart-summary {
 		color: var(--muted);
-		font-size: var(--text-small);
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	.qte-chart-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+		margin: -4px 0 -4px;
+		color: var(--muted);
+		font-size: 12px;
 	}
 
 	.qte-chart-toggle {
 		justify-self: start;
-		padding: 0.3rem 0.6rem;
+		min-height: 36px;
+		padding: 0 12px;
 		background: var(--surface);
 		border: 1px solid var(--border-strong);
 		border-radius: var(--radius-xs);
 		color: var(--text);
 		font: inherit;
-		font-size: 0.8rem;
+		font-size: 14px;
+		font-weight: 600;
 		cursor: pointer;
+	}
+
+	.qte-chart-toggle:hover {
+		background: var(--surface-inset);
+	}
+
+	.qte-chart-toggle:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 480px) {
+		.qte-chart-toggle {
+			justify-self: stretch;
+		}
 	}
 
 	.qte-chart-table {
 		max-height: 20rem;
 		overflow: auto;
+		animation: qte-table-in var(--qte-motion-fast) ease-out;
 	}
 
+	@keyframes qte-table-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	/* Section 7: the data table. */
 	.qte-chart-table :global(table) {
 		border-collapse: collapse;
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-	}
-
-	.qte-chart-table :global(th),
-	.qte-chart-table :global(td) {
-		padding: 0.2rem 0.6rem;
-		border-bottom: 1px solid var(--border);
-		text-align: right;
 	}
 
 	.qte-chart-table :global(th) {
+		padding: 6px 12px;
 		background: var(--surface-inset);
+		border-bottom: 1px solid var(--border-strong);
+		font-family: var(--font-sans);
+		font-size: 11.5px;
+		font-weight: 600;
+		color: var(--text);
+		text-align: right;
+		vertical-align: bottom;
+	}
+
+	.qte-chart-table :global(td) {
+		height: 32px;
+		padding: 0 12px;
+		border-bottom: 1px solid var(--border);
+		font-family: var(--font-mono);
+		font-size: 12px;
+		text-align: right;
 	}
 </style>

@@ -94,7 +94,7 @@ test.describe('module 4: building circuits', () => {
 	const gate = (page: Page, label: string) =>
 		page
 			.locator('.qte-palette button')
-			.filter({ has: page.locator('.mono', { hasText: new RegExp(`^${label}$`) }) });
+			.filter({ has: page.locator('.visually-hidden', { hasText: new RegExp(`^${label}:`) }) });
 	const wire = (page: Page, w: number) => page.locator(`[data-wire="${w}"]`);
 	const solved = (page: Page) => page.locator('.qte-solved');
 

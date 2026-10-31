@@ -31,6 +31,8 @@
 	/** First wire chosen for a two-qubit gate, waiting for the second. */
 	let pendingControl: number | undefined = $state();
 	let position = $state(-1);
+	/** A refused placement, explained under the palette (never in red). */
+	let refusal = $state('');
 
 	let circuit = $derived(toCircuit(qubits, history.present));
 	let final = $derived(runCircuit(circuit).state);
@@ -50,6 +52,7 @@
 		selected = undefined;
 		pendingControl = undefined;
 		position = -1;
+		refusal = '';
 	}
 
 	function changed(): void {
@@ -57,6 +60,7 @@
 	}
 
 	function place(gate: PaletteGate, wire: number): void {
+		refusal = '';
 		if (entry(gate).wires === 1) {
 			history = add(history, { gate, wires: [wire] });
 			changed();
@@ -66,7 +70,10 @@
 			pendingControl = wire;
 			return;
 		}
-		if (pendingControl === wire) return;
+		if (pendingControl === wire) {
+			refusal = `${entry(gate).label} needs two different wires. Choose a wire other than q${wire}.`;
+			return;
+		}
 		history = add(history, { gate, wires: [pendingControl, wire] });
 		pendingControl = undefined;
 		changed();
@@ -75,6 +82,7 @@
 	function selectGate(gate: PaletteGate): void {
 		selected = selected === gate ? undefined : gate;
 		pendingControl = undefined;
+		refusal = '';
 	}
 
 	function onWire(wire: number): void {
@@ -150,7 +158,10 @@
 		{#each PALETTE as p (p.gate)}
 			<button
 				type="button"
-				draggable="true"
+				class="qte-glyph"
+				class:qte-glyph-wide={p.wires === 2}
+				draggable={p.wires === 1 || qubits > 1}
+				disabled={p.wires === 2 && qubits < 2}
 				aria-pressed={selected === p.gate}
 				title={p.description}
 				ondragstart={(e) => {
@@ -159,13 +170,42 @@
 				}}
 				onclick={() => selectGate(p.gate)}
 			>
-				<span class="mono">{p.label}</span>
-				<span class="visually-hidden">: {p.description}</span>
+				{#if p.gate === 'cnot'}
+					<svg viewBox="0 0 28 28" aria-hidden="true"
+						><line x1="14" y1="6" x2="14" y2="22" /><circle
+							class="qte-g-dot"
+							cx="14"
+							cy="6"
+							r="3"
+						/><circle class="qte-g-target" cx="14" cy="21" r="5.5" /><path
+							d="M8.5,21 H19.5 M14,15.5 V26.5"
+						/></svg
+					>
+				{:else if p.gate === 'cz'}
+					<svg viewBox="0 0 28 28" aria-hidden="true"
+						><line x1="14" y1="6" x2="14" y2="22" /><circle
+							class="qte-g-dot"
+							cx="14"
+							cy="6"
+							r="3"
+						/><circle class="qte-g-dot" cx="14" cy="22" r="3" /></svg
+					>
+				{:else if p.gate === 'swap'}
+					<svg viewBox="0 0 28 28" aria-hidden="true"
+						><line x1="14" y1="6" x2="14" y2="22" /><path
+							d="M10,2 L18,10 M18,2 L10,10 M10,18 L18,26 M18,18 L10,26"
+						/></svg
+					>
+				{:else}
+					<span class="mono" aria-hidden="true">{p.label}</span>
+				{/if}
+				<span class="visually-hidden">{p.label}: {p.description}</span>
 			</button>
 		{/each}
 	</div>
 
 	<p class="qte-prompt" aria-live="polite">{prompt}</p>
+	{#if refusal}<p class="qte-refusal" role="status">{refusal}</p>{/if}
 
 	<div class="qte-wires" role="group" aria-label="Wires">
 		{#each Array.from({ length: qubits }, (_, w) => w) as w (w)}
@@ -186,6 +226,7 @@
 
 	<CircuitDiagram
 		title="Your circuit"
+		emptyText="Choose a gate, then a wire."
 		{circuit}
 		afterOp={Math.min(position, history.present.length - 1)}
 		onseek={(p) => (position = p)}
@@ -291,21 +332,128 @@
 		color: var(--text);
 	}
 
-	.qte-palette button {
-		min-width: 3rem;
-		padding: 0.5rem 0.7rem;
-		border: 1.5px solid var(--navy);
-		border-radius: var(--radius-xs);
-		background: var(--surface);
-		color: var(--navy);
-		font: inherit;
-		font-weight: 700;
+	/* Palette gates drawn as the gate glyphs (visuals/specs/gate-glyphs.md):
+	   a 28 px box in a 40 px touch target, Plex Mono 700 14. */
+	.qte-palette {
+		gap: 4px;
+	}
+
+	.qte-glyph {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border: 0;
+		background: none;
 		cursor: grab;
 	}
 
-	.qte-palette button[aria-pressed='true'] {
+	.qte-glyph > .mono,
+	.qte-glyph > svg {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		box-sizing: border-box;
+		border: 1.5px solid var(--navy);
+		border-radius: 2px;
+		background: var(--surface);
+		color: var(--text);
+		font-family: var(--font-mono);
+		font-size: 14px;
+		font-weight: 700;
+		transition: background-color var(--qte-motion-fast) ease-out;
+	}
+
+	.qte-glyph > svg {
+		border-color: transparent;
+		background: none;
+		overflow: visible;
+	}
+
+	.qte-glyph svg line,
+	.qte-glyph svg path {
+		stroke: var(--navy);
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		fill: none;
+	}
+
+	.qte-g-dot {
+		fill: var(--navy);
+	}
+
+	.qte-g-target {
+		fill: var(--surface);
+		stroke: var(--navy);
+		stroke-width: 1.5;
+	}
+
+	.qte-glyph:hover:not(:disabled) > .mono {
+		background: var(--surface-inset);
+	}
+
+	.qte-glyph:focus-visible {
+		outline: none;
+	}
+
+	.qte-glyph:focus-visible > .mono,
+	.qte-glyph:focus-visible > svg {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
+
+	/* Selected: navy fill, white letter. */
+	.qte-glyph[aria-pressed='true'] > .mono,
+	.qte-glyph[aria-pressed='true'] > svg {
 		background: var(--navy);
+		border-color: var(--navy);
 		color: #ffffff;
+	}
+
+	.qte-glyph[aria-pressed='true'] svg line,
+	.qte-glyph[aria-pressed='true'] svg path {
+		stroke: #ffffff;
+	}
+
+	.qte-glyph[aria-pressed='true'] .qte-g-dot {
+		fill: #ffffff;
+	}
+
+	.qte-glyph[aria-pressed='true'] .qte-g-target {
+		fill: var(--navy);
+		stroke: #ffffff;
+	}
+
+	/* Unavailable: hairline strong outline, muted letter, no hover. */
+	.qte-glyph:disabled {
+		cursor: not-allowed;
+	}
+
+	.qte-glyph:disabled > .mono {
+		border-color: var(--border-strong);
+		color: var(--muted);
+	}
+
+	.qte-glyph:disabled svg line,
+	.qte-glyph:disabled svg path {
+		stroke: var(--border-strong);
+	}
+
+	.qte-glyph:disabled .qte-g-dot {
+		fill: var(--border-strong);
+	}
+
+	.qte-glyph:disabled .qte-g-target {
+		stroke: var(--border-strong);
+	}
+
+	.qte-refusal {
+		margin: 0;
+		font-size: 13px;
+		color: var(--text);
 	}
 
 	.qte-prompt {

@@ -70,11 +70,12 @@ test('moves the simulation into a Web Worker and scrubs stage by stage', async (
 
 test('dragging across the circuit moves the playhead', async ({ page }) => {
 	await openGallery(page);
-	const svg = page.locator('.qte-circuit svg');
-	const box = (await svg.boundingBox())!;
-	await page.mouse.move(box.x + 100, box.y + box.height / 2);
+	// The wires scroll beneath a fixed label gutter: drag within the visible part.
+	const box = (await page.locator('.qte-circuit-scroll').boundingBox())!;
+	await page.mouse.move(box.x + 30, box.y + box.height / 2);
 	await page.mouse.down();
-	await page.mouse.move(box.x + box.width - 10, box.y + box.height / 2, { steps: 8 });
+	// Past the right edge: the playhead clamps at the end, and the pointer is captured.
+	await page.mouse.move(box.x + box.width + 400, box.y + box.height / 2, { steps: 8 });
 	await page.mouse.up();
 	await expect(playhead(page)).toHaveAttribute('aria-valuenow', '20');
 	await expect(litCells(page)).toHaveCount(16);

@@ -40,13 +40,18 @@ describe('server-rendered components show the real state', () => {
 		expect(body).toContain('Target values: 1, 4, 7, 13.');
 	});
 
-	it('AmplitudeBars: 16 bars with ket labels and a summary', () => {
+	it('AmplitudeBars: one bar per possible outcome, labels, ticks and a summary', () => {
 		const { body } = render(AmplitudeBars, {
 			props: { title: 'Counting register', probabilities: session.finalDistribution, bits: 4 }
 		});
-		expect(count(body, '<rect')).toBe(16);
-		expect(body).toContain('|0100⟩');
+		// Bars only where there is probability: 0, 4, 8 and 12 (chart style sheet).
+		expect(count(body, '<path')).toBe(4);
+		expect(body).toContain('>0100</text>');
+		expect(body).toContain('>1/4</text>');
+		expect(body.match(/qte-outcome[^"]*qte-possible/g)).toHaveLength(4);
 		expect(body).toContain('16 basis states, 4 with any probability.');
+		// No phases given: navy bars, and so no phase key.
+		expect(body).not.toContain('qte-phase-key');
 	});
 
 	it('AmplitudeBars above 64 bars: no SVG bars, but the summary is still there', () => {
@@ -79,9 +84,10 @@ describe('server-rendered components show the real state', () => {
 		expect(body).toContain('mod 15');
 	});
 
-	it('PhaseWheel: a ring of 72 colour segments with labels', () => {
+	it('PhaseWheel: the delivered, labelled phase key', () => {
 		const { body } = render(PhaseWheel, { props: {} });
-		expect(count(body, '<path')).toBe(72);
+		expect(body).toContain('<img');
+		expect(body).toContain('Phase colour key');
 		expect(body).toContain('3π/2');
 	});
 });

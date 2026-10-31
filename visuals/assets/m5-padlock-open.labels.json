@@ -1,0 +1,50 @@
+{
+	"width": 640,
+	"height": 320,
+	"labels": [
+		{
+			"text": "p = 3, q = 5",
+			"x": 150,
+			"y": 258,
+			"align": "middle",
+			"style": "number",
+			"size": 18
+		},
+		{
+			"text": "the public modulus, factored",
+			"x": 150,
+			"y": 282,
+			"align": "middle",
+			"style": "label",
+			"size": 14
+		},
+		{
+			"text": "d = 3",
+			"x": 448,
+			"y": 108,
+			"style": "number",
+			"size": 20
+		},
+		{
+			"text": "private key rebuilt",
+			"x": 448,
+			"y": 132,
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "13 → 7",
+			"x": 448,
+			"y": 208,
+			"style": "number",
+			"size": 20
+		},
+		{
+			"text": "message recovered",
+			"x": 448,
+			"y": 232,
+			"style": "label",
+			"size": 15
+		}
+	]
+}

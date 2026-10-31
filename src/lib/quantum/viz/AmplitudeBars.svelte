@@ -8,9 +8,18 @@
 <script lang="ts">
 	import { cubicOut } from 'svelte/easing';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
+	import BandPlot, { type Tip } from './BandPlot.svelte';
 	import ChartFigure from './ChartFigure.svelte';
 	import { phaseLabel, phaseToColour } from './colour';
-	import { countAbove, ket, percent, topIndices } from './format';
+	import {
+		complexLabel,
+		countAbove,
+		ket,
+		percent,
+		probabilityTick,
+		probabilityTicks,
+		topIndices
+	} from './format';
 	import { interpolateFrames } from './interpolate';
 
 	type Props = {
@@ -27,9 +36,8 @@
 	let { title, probabilities, phases, bits, scale = 'auto' }: Props = $props();
 
 	const SVG_LIMIT = 64;
-	const W = 640;
 	const H = 200;
-	const TOP = 18;
+	const TOP = 8;
 	const BASE = 176;
 
 	let n = $derived(probabilities.length);
@@ -56,8 +64,33 @@
 	let top = $derived(
 		scale === 'unit' ? 1 : Math.max(1e-9, ...Array.from(probabilities.slice(0, 4096)))
 	);
-	let barWidth = $derived(W / Math.max(1, n));
+	let ticks = $derived(probabilityTicks(top, scale === 'unit'));
+	let tickLabel = $derived((t: number) =>
+		probabilityTick(t, scale === 'unit' ? 'percent' : 'fraction')
+	);
 	let colour = (i: number): string => (phases ? phaseToColour(shown.phases[i]) : 'var(--navy)');
+	// Up to two qubits the outcome is written as a ket; above that as a number,
+	// with its bits underneath (chart style sheet, section 3).
+	let label = (i: number): string => (width <= 2 ? ket(i, width) : String(i));
+	let binary = $derived(width <= 2 ? undefined : (i: number) => i.toString(2).padStart(width, '0'));
+	let leader = $derived(topIndices(probabilities, 1)[0] ?? 0);
+
+	function tip(i: number): Tip {
+		const p = probabilities[i];
+		const rows = [];
+		if (phases) {
+			const a = Math.sqrt(p);
+			rows.push({
+				label: 'Amplitude',
+				value: complexLabel(a * Math.cos(phases[i]), a * Math.sin(phases[i]))
+			});
+		}
+		rows.push({ label: 'Probability', value: percent(p) });
+		if (phases && p > 1e-12) {
+			rows.push({ label: 'Phase', value: phaseLabel(phases[i]), chip: phaseToColour(phases[i]) });
+		}
+		return { title: `Outcome ${ket(i, width)}`, rows };
+	}
 
 	let summary = $derived.by(() => {
 		const lit = countAbove(probabilities);
@@ -68,9 +101,13 @@
 	});
 
 	let canvas: HTMLCanvasElement | undefined = $state();
+	let canvasWidth = $state(640);
 
 	$effect(() => {
 		if (!canvas || n <= SVG_LIMIT) return;
+		const W = canvasWidth;
+		const gutter = W < 480 ? 36 : 44;
+		const plotW = W - gutter - 4;
 		const ratio = window.devicePixelRatio || 1;
 		canvas.width = W * ratio;
 		canvas.height = H * ratio;
@@ -78,55 +115,59 @@
 		if (!ctx) return;
 		ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 		ctx.clearRect(0, 0, W, H);
+		const y = (v: number) => BASE - (v / top) * (BASE - TOP);
+		ctx.font = '11px "IBM Plex Mono", Inter, monospace';
+		ctx.textAlign = 'right';
+		ctx.textBaseline = 'middle';
+		for (const t of ticks) {
+			ctx.fillStyle = '#4a5a72';
+			ctx.fillText(tickLabel(t), gutter - 8, y(t));
+			if (t > 0) {
+				ctx.fillStyle = '#dde2df';
+				ctx.fillRect(gutter, Math.round(y(t)), plotW, 1);
+			}
+		}
+		const band = plotW / n;
 		const { probabilities: p, phases: ph } = shown;
 		for (let i = 0; i < n; i++) {
 			if (p[i] <= 1e-12) continue;
 			const h = Math.max(1, (p[i] / top) * (BASE - TOP));
 			ctx.fillStyle = phases ? phaseToColour(ph[i]) : '#0e2a4a';
-			ctx.fillRect(i * barWidth, BASE - h, Math.max(barWidth, 0.5), h);
+			ctx.fillRect(gutter + i * band, BASE - h, Math.max(band, 0.5), h);
 		}
 		ctx.fillStyle = '#c4ccd3';
-		ctx.fillRect(0, BASE, W, 1);
+		ctx.fillRect(gutter, BASE, plotW, 1);
 	});
 </script>
 
-<ChartFigure {title} {summary}>
+<ChartFigure {title} {summary} phaseKey={!!phases}>
 	{#snippet chart()}
 		{#if n <= SVG_LIMIT}
-			<svg class="qte-bars" viewBox="0 0 {W} {H}" role="img" aria-label={summary}>
-				<text class="qte-axis" x="0" y="11">{percent(top)}</text>
-				<line class="qte-grid" x1="0" x2={W} y1={TOP} y2={TOP} />
-				{#each Array.from({ length: n }, (_, i) => i) as i (i)}
-					{@const h = (shown.probabilities[i] / top) * (BASE - TOP)}
-					<rect
-						x={i * barWidth + barWidth * 0.12}
-						y={BASE - h}
-						width={barWidth * 0.76}
-						height={Math.max(0, h)}
-						fill={colour(i)}
-					>
-						<title
-							>{ket(i, width)}: {percent(probabilities[i])}{phases
-								? `, phase ${phaseLabel(phases[i])}`
-								: ''}</title
-						>
-					</rect>
-					{#if n <= 16}
-						<text
-							class="qte-tick"
-							x={i * barWidth + barWidth / 2}
-							y={BASE + 16}
-							text-anchor="middle">{ket(i, width)}</text
-						>
-					{/if}
-				{/each}
-				<line class="qte-base" x1="0" x2={W} y1={BASE} y2={BASE} />
-			</svg>
+			<BandPlot
+				name={title}
+				{n}
+				values={shown.probabilities}
+				{top}
+				{ticks}
+				{tickLabel}
+				fill={colour}
+				possible={(i) => probabilities[i] > 1e-9}
+				{label}
+				{binary}
+				{tip}
+				start={leader}
+			/>
 		{:else}
 			<!-- A canvas has no accessible content of its own; the figure's summary and
 			     table carry the information, so the canvas is hidden from assistive tech. -->
-			<canvas bind:this={canvas} class="qte-bars" style:aspect-ratio="{W} / {H}" aria-hidden="true"
-			></canvas>
+			<div bind:clientWidth={canvasWidth}>
+				<canvas
+					bind:this={canvas}
+					class="qte-bars"
+					style:aspect-ratio="{canvasWidth} / {H}"
+					aria-hidden="true"
+				></canvas>
+			</div>
 		{/if}
 	{/snippet}
 	{#snippet table()}
@@ -134,6 +175,7 @@
 			<thead>
 				<tr>
 					<th scope="col">State</th>
+					{#if phases}<th scope="col">Amplitude</th>{/if}
 					<th scope="col">Probability</th>
 					{#if phases}<th scope="col">Phase</th>{/if}
 				</tr>
@@ -142,8 +184,22 @@
 				{#each topIndices(probabilities, 256) as i (i)}
 					<tr>
 						<td>{ket(i, width)}</td>
+						{#if phases}
+							<td
+								>{complexLabel(
+									Math.sqrt(probabilities[i]) * Math.cos(phases[i]),
+									Math.sqrt(probabilities[i]) * Math.sin(phases[i])
+								)}</td
+							>
+						{/if}
 						<td>{percent(probabilities[i])}</td>
-						{#if phases}<td>{phaseLabel(phases[i])}</td>{/if}
+						{#if phases}
+							<td
+								><i class="qte-chip" style:background={phaseToColour(phases[i])}></i>{phaseLabel(
+									phases[i]
+								)}</td
+							>
+						{/if}
 					</tr>
 				{/each}
 			</tbody>
@@ -158,19 +214,11 @@
 		height: auto;
 	}
 
-	.qte-axis,
-	.qte-tick {
-		font-family: var(--font-mono);
-		font-size: 10px;
-		fill: var(--muted);
-	}
-
-	.qte-grid {
-		stroke: var(--border);
-		stroke-dasharray: 3 3;
-	}
-
-	.qte-base {
-		stroke: var(--border-strong);
+	.qte-chip {
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		margin-right: 6px;
+		border-radius: 2px;
 	}
 </style>

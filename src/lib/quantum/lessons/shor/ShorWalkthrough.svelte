@@ -151,6 +151,7 @@
 			distribution={session.finalDistribution}
 			counts={tally}
 			bits={session.circuit.counting.size}
+			phaseColumn
 		/>
 		<div class="qte-measure" data-measurements={measurements}>
 			<button class="button" type="button" disabled={measuring} onclick={measure}>
