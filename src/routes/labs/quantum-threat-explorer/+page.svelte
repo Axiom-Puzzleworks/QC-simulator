@@ -1,18 +1,17 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { executiveMinutes, modules, totalMinutes } from '$lib/quantum/modules';
+	import SeoHead from '$lib/components/SeoHead.svelte';
+	import { EXPLORER_PATH, executiveMinutes, modules, totalMinutes } from '$lib/quantum/modules';
 	import Visual from '$lib/quantum/visuals/Visual.svelte';
 
 	const firstExecutive = modules.find((m) => m.executivePath)!;
 </script>
 
-<svelte:head>
-	<title>Quantum Threat Explorer</title>
-	<meta
-		name="description"
-		content="Watch a simulated quantum computer break a tiny RSA key and shrink a symmetric key search, step by step, in your browser."
-	/>
-</svelte:head>
+<SeoHead
+	title="Quantum Threat Explorer | Axiom Verity"
+	description="Watch a simulated quantum computer break a tiny RSA key and shrink a symmetric key search, step by step, in your browser."
+	path={EXPLORER_PATH}
+/>
 
 <article class="page">
 	<section class="hero">
@@ -22,11 +21,17 @@
 			factor a toy RSA key with Shor's algorithm, shrink a symmetric key search with Grover's
 			algorithm, and see why the same trick at full scale matters to every bank.
 		</p>
-		<div class="button-row">
-			<a class="button" href={resolve('/modules/[slug]', { slug: firstExecutive.slug })}>
+		<div class="qte-button-row">
+			<a
+				class="button"
+				href={resolve('/labs/quantum-threat-explorer/[module]', { module: firstExecutive.slug })}
+			>
 				Executive path, about {executiveMinutes} minutes
 			</a>
-			<a class="button-secondary" href={resolve('/modules/[slug]', { slug: modules[0].slug })}>
+			<a
+				class="button-secondary"
+				href={resolve('/labs/quantum-threat-explorer/[module]', { module: modules[0].slug })}
+			>
 				Full journey, about {totalMinutes} minutes
 			</a>
 		</div>
@@ -42,9 +47,12 @@
 		<ol class="card-grid module-list">
 			{#each modules as m (m.slug)}
 				<li>
-					<a class="card" href={resolve('/modules/[slug]', { slug: m.slug })}>
+					<a
+						class="card"
+						href={resolve('/labs/quantum-threat-explorer/[module]', { module: m.slug })}
+					>
 						<Visual id="module-thumbnails" file="module-thumbnails-{m.number}" />
-						<span class="label">
+						<span class="eyebrow">
 							Module {m.number} · {m.minutes} min{m.executivePath ? ' · executive path' : ''}
 						</span>
 						<h3>{m.title}</h3>
@@ -68,12 +76,12 @@
 	}
 
 	/* Thumbnails are small; keep their placeholders compact. */
-	.module-list :global(.visual-placeholder) {
+	.module-list :global(.qte-visual-placeholder) {
 		min-height: 5rem;
 	}
 
-	.module-list :global(.visual-placeholder .purpose),
-	.module-list :global(.visual-placeholder .meta) {
+	.module-list :global(.qte-visual-placeholder .qte-visual-purpose),
+	.module-list :global(.qte-visual-placeholder .qte-visual-meta) {
 		display: none;
 	}
 </style>

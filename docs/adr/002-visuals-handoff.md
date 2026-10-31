@@ -16,8 +16,8 @@ The sponsor will use a separate Claude Cowork session to create all the visual a
    - `assets/`: finished artwork that ships in the app (`delivery: "asset"`), named `<id>.<ext>` or `<id>-<part>.<ext>` for sets.
    - `specs/`: design mockups for interactive components the developer builds in code (`delivery: "spec"`), named the same way, each with a `<id>.md` note.
    - `drafts/`: work in progress; never read by the app.
-2. The app's `Visual` component looks for `visuals/assets/<id>.*` at build time. If it is present, the artwork renders. If not, a labelled placeholder renders, showing the spec mockup behind it when one exists. No code change is needed when artwork arrives.
-3. `npm run visuals:check` validates the manifest and flags any delivered file whose name matches no id. It runs in CI and in the pre-commit hook.
+2. `npm run visuals:sync` (run automatically before `npm run dev` and `npm run build`) copies `visuals/manifest.json` and `visuals/assets/*` into `src/lib/quantum/visuals/`, so the folder that is ported to the site is self-contained. The app's `Visual` component looks for a synced asset at build time. If it is present, the artwork renders. If not, a labelled placeholder renders, showing the spec mockup from `visuals/specs/` behind it when one exists; specs are read only from the hand-off folder and are never copied, so they cannot ship. No code change is needed when artwork arrives. (Amended 31 October 2026 in phase 2; the original version read assets straight from `visuals/` through a `$visuals` alias.)
+3. `npm run visuals:check` validates the manifest, flags any delivered file whose name matches no id, and fails if the synced copy is out of date. It runs in CI and in the pre-commit hook.
 4. Cowork changes only `status` and `notes` in the manifest. New ids, renamed ids and changed requirements go through this repository, because module code refers to the ids.
 
 ## Consequences

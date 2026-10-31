@@ -1,6 +1,14 @@
 // The eight-module learning journey (DESIGN.md section 3.1). Single source of
 // truth for the landing page, the progress rail and the module routes.
 
+/** Where the explorer lives, locally and on axiom-verity.com (docs/PORTING.md section 2). */
+export const EXPLORER_PATH = '/labs/quantum-threat-explorer';
+
+/** The path of one module's page. */
+export function modulePath(slug: string): string {
+	return `${EXPLORER_PATH}/${slug}`;
+}
+
 export type LearningOutcome = 'LO1' | 'LO2' | 'LO3' | 'LO4' | 'LO5' | 'LO6' | 'LO7' | 'LO8' | 'LO9';
 
 export type ModuleSummary = {

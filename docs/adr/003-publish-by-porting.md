@@ -16,7 +16,7 @@
 1. There is no hosted staging for this repository. Development, testing and review run locally (`npm run dev`, or `npm run build` then `npm run preview`). `render.yaml` is removed.
 2. GitHub Actions CI stays: it checks every push, but deploys nothing.
 3. Publishing means porting the explorer's code into the `axiomverity` repository and merging to its `main`, following [docs/PORTING.md](../PORTING.md).
-4. The explorer will live under a `/labs/<slug>` prefix on axiom-verity.com. The exact slug awaits the sponsor's choice (PORTING.md section 2).
+4. The explorer will live at `/labs/quantum-threat-explorer` on axiom-verity.com, with each module at `/labs/quantum-threat-explorer/<module-slug>` (sponsor decision, 31 October 2026; PORTING.md section 2). Local routes use the same path.
 5. URLs have no trailing slash, matching the site.
 
 ## Consequences

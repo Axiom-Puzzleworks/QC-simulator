@@ -1,25 +1,28 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import SeoHead from '$lib/components/SeoHead.svelte';
+	import { modulePath } from '$lib/quantum/modules';
 	import Visual from '$lib/quantum/visuals/Visual.svelte';
 
 	let { data } = $props();
 	let m = $derived(data.module);
 </script>
 
-<svelte:head>
-	<title>{m.title} · Quantum Threat Explorer</title>
-	<meta name="description" content={m.summary} />
-</svelte:head>
+<SeoHead
+	title="{m.title} | Quantum Threat Explorer | Axiom Verity"
+	description={m.summary}
+	path={modulePath(m.slug)}
+/>
 
 <article class="page">
 	<section class="hero">
-		<span class="label">Module {m.number} · about {m.minutes} minutes</span>
+		<span class="eyebrow">Module {m.number} · about {m.minutes} minutes</span>
 		<h1>{m.title}</h1>
 		<p class="hero-copy">{m.summary}</p>
 	</section>
 
 	<section class="section callout" aria-labelledby="board-summary">
-		<h2 id="board-summary" class="label">What this means for the board</h2>
+		<h2 id="board-summary" class="eyebrow">What this means for the board</h2>
 		<p>
 			Board summary to be written in phase 6. This module's core visual is
 			<strong>{m.coreVisual.toLowerCase()}</strong>, and it supports learning outcomes
@@ -40,14 +43,20 @@
 		</div>
 	</section>
 
-	<nav class="button-row module-nav" aria-label="Module navigation">
+	<nav class="qte-button-row module-nav" aria-label="Module navigation">
 		{#if data.previous}
-			<a class="button-secondary" href={resolve('/modules/[slug]', { slug: data.previous.slug })}>
+			<a
+				class="button-secondary"
+				href={resolve('/labs/quantum-threat-explorer/[module]', { module: data.previous.slug })}
+			>
 				Previous: {data.previous.title}
 			</a>
 		{/if}
 		{#if data.next}
-			<a class="button" href={resolve('/modules/[slug]', { slug: data.next.slug })}>
+			<a
+				class="button"
+				href={resolve('/labs/quantum-threat-explorer/[module]', { module: data.next.slug })}
+			>
 				Next: {data.next.title}
 			</a>
 		{/if}

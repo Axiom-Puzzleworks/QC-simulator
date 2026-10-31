@@ -1,0 +1,587 @@
+{
+	"$comment": "Single source of truth for every visual in Quantum Threat Explorer. Read visuals/BRIEF.md first. The app renders a placeholder for any id whose asset file is absent from visuals/assets/. Cowork updates 'status' and 'notes' only; do not rename ids.",
+	"version": 1,
+	"statusValues": ["placeholder", "in-progress", "draft-for-review", "approved"],
+	"visuals": [
+		{
+			"id": "brand-mark",
+			"title": "Quantum Threat Explorer wordmark",
+			"module": "global",
+			"kind": "identity",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "320x64",
+			"purpose": "Standalone identity for the simulator, used in the shell header. Must sit comfortably beside, but not imitate, the Axiom Verity wordmark.",
+			"mustShow": ["The name 'Quantum Threat Explorer'", "A small mark that reads at 24px tall"],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "favicon",
+			"title": "Favicon",
+			"module": "global",
+			"kind": "identity",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "32x32",
+			"purpose": "Browser tab icon, derived from the brand-mark's small mark.",
+			"mustShow": ["Legible at 16px"],
+			"status": "placeholder",
+			"notes": "Current placeholder is static/favicon.svg. Deliver the final as visuals/assets/favicon.svg; the developer copies it into static/."
+		},
+		{
+			"id": "og-image",
+			"title": "Social sharing image",
+			"module": "global",
+			"kind": "social",
+			"delivery": "asset",
+			"format": "png",
+			"size": "1200x630",
+			"purpose": "Link preview when the simulator URL is shared.",
+			"mustShow": [
+				"Title",
+				"One-line promise: 'Watch a quantum computer break a (tiny) RSA key'",
+				"A recognisable motif from module 5 (the four peaks)"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "landing-hero",
+			"title": "Landing page hero illustration",
+			"module": "landing",
+			"kind": "illustration",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "960x400",
+			"purpose": "Sets the tone on the landing page: calm, precise, regulator-publication register, not science fiction.",
+			"mustShow": [
+				"A padlock or key motif",
+				"A suggestion of a quantum state (bars or a grid) without decoding detail"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "module-thumbnails",
+			"title": "Module card thumbnails (set of 8)",
+			"module": "landing",
+			"kind": "icon-set",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "8 files, 160x96 each, named module-thumbnails-0.svg to module-thumbnails-7.svg",
+			"purpose": "One small line illustration per module for the landing page cards.",
+			"mustShow": [
+				"0 timeline",
+				"1 two primes into a machine",
+				"2 clock dial",
+				"3 sphere",
+				"4 circuit wires",
+				"5 open padlock",
+				"6 haystack or bars",
+				"7 mountain"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "phase-colour-map",
+			"title": "Phase colour map and legend wheel",
+			"module": "global",
+			"kind": "data-spec",
+			"delivery": "asset",
+			"format": "json + svg",
+			"size": "phase-colour-map.json (stops) and phase-colour-map.svg (legend wheel, 96x96)",
+			"purpose": "The single accepted exception to the one-accent rule: a perceptually uniform cyclic colour map for complex phase, used only inside chart marks.",
+			"mustShow": [
+				"At least 12 stops from 0 to 2*pi, cyclic (last stop blends into first)",
+				"Phase 0 and phase pi clearly distinct, since opposite phases cancel",
+				"Every colour at least 3:1 contrast against white (#ffffff)",
+				"Legend wheel labelled 0, pi/2, pi, 3pi/2 in IBM Plex Mono"
+			],
+			"status": "placeholder",
+			"notes": "JSON shape: { \"stops\": [{ \"radians\": 0, \"hex\": \"#rrggbb\" }, ...] }. Provisional six-stop values are in BRIEF.md section 3 and src/lib/quantum/viz/colour.ts."
+		},
+		{
+			"id": "chart-style-sheet",
+			"title": "Chart and data style sheet",
+			"module": "global",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "1440 wide",
+			"purpose": "One page defining how every chart looks: axes, gridlines, bar widths, label type, hover tooltip, data-table toggle, empty and loading states.",
+			"mustShow": [
+				"Amplitude bars with phase hue",
+				"Histogram in navy and gold-bronze only",
+				"Tooltip showing amplitude, probability, phase in mono type"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "gate-glyphs",
+			"title": "Quantum gate glyph set",
+			"module": "m4",
+			"kind": "icon-set",
+			"delivery": "spec",
+			"format": "svg sheet + md notes",
+			"size": "Each glyph on a 40x40 grid",
+			"purpose": "Defines how gates are drawn on circuit wires; the developer reproduces these in the SVG circuit component.",
+			"mustShow": [
+				"H, X, Z, S, T boxes",
+				"CNOT (dot and target)",
+				"Controlled-phase with angle label",
+				"SWAP (two crosses)",
+				"Measure (meter)",
+				"Controlled modular multiply 'x7 mod 15' block spanning 4 wires",
+				"Greyed 'identity, nothing to do' variant"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m0-hndl-timeline",
+			"title": "Harvest now, decrypt later timeline",
+			"module": "m0",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "1120x420",
+			"purpose": "Shows data captured today, stored, then decrypted when a capable quantum computer arrives. The visitor can drag their own data lifetime.",
+			"mustShow": [
+				"'Today' marker",
+				"Data lifetime band (draggable)",
+				"Migration time band",
+				"Quantum arrival as an uncertain range, not a date"
+			],
+			"status": "placeholder",
+			"notes": "No specific year for quantum arrival; show a shaded range labelled 'uncertain'."
+		},
+		{
+			"id": "m1-prime-machine",
+			"title": "Prime multiplication machine",
+			"module": "m1",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "960x360",
+			"purpose": "Two primes go in, their product comes out instantly. The reverse direction is a locked door.",
+			"mustShow": [
+				"Example 3 x 5 = 15",
+				"Forward arrow labelled 'easy'",
+				"Reverse arrow blocked, labelled 'hard'"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m1-padlock-keys",
+			"title": "Public padlock, private key",
+			"module": "m1",
+			"kind": "illustration",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "480x280",
+			"purpose": "The plain-English model of RSA: anyone can snap the padlock shut; only the private key opens it.",
+			"mustShow": ["An open padlock labelled 'public key'", "A key labelled 'private key'"],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m1-rsa-in-the-bank",
+			"title": "Where RSA lives in a bank",
+			"module": "m1",
+			"kind": "illustration",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "960x320",
+			"purpose": "Business tie-in: the places a retail bank relies on RSA today.",
+			"mustShow": [
+				"TLS (web and app)",
+				"Card authentication (EMV)",
+				"Code signing",
+				"HSM key wrapping",
+				"Staff identity / PKI"
+			],
+			"status": "placeholder",
+			"notes": "Generic iconography only; no real bank or vendor branding."
+		},
+		{
+			"id": "m2-clock-dial",
+			"title": "Clock with 15 hours",
+			"module": "m2",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "420x420",
+			"purpose": "Modular arithmetic as a clock: 7 cubed lands on 13; 13 cubed lands back on 7.",
+			"mustShow": [
+				"Positions 0 to 14",
+				"Highlight 7 and 13",
+				"Annotation 7^3 = 343 = 22 x 15 + 13"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m2-key-panel",
+			"title": "Toy RSA key panel",
+			"module": "m2",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "960x360",
+			"purpose": "Shows the whole toy key: p, q, N, phi, e, d, with public and private halves clearly separated.",
+			"mustShow": [
+				"p = 3, q = 5",
+				"N = 15, phi(N) = 8",
+				"e = 3 (public), d = 3 (private)",
+				"Note that e = d is a coincidence of the toy size"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m2-euclid-ladder",
+			"title": "Extended Euclid ladder",
+			"module": "m2",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "640x360",
+			"purpose": "Animated steps computing d as the inverse of e modulo phi(N).",
+			"mustShow": ["Steps for e = 3, phi = 8", "Result d = 3, check 3 x 3 = 9 = 1 mod 8"],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m3-bit-vs-qubit",
+			"title": "Bit versus qubit",
+			"module": "m3",
+			"kind": "illustration",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "720x300",
+			"purpose": "A light switch (bit: on or off) beside a dial (qubit: a weighted mix until measured).",
+			"mustShow": ["Switch labelled 0 / 1", "Qubit shown as two weighted probabilities"],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m3-bloch-sphere",
+			"title": "Bloch sphere visual style",
+			"module": "m3",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "480x480",
+			"purpose": "Defines the look of the draggable SVG Bloch sphere (no 3D engine): guides, arrow, poles, drag handle, and the probability bars beside it.",
+			"mustShow": [
+				"|0> at top, |1> at bottom",
+				"Equator and one meridian as hairlines",
+				"State arrow in navy with gold handle",
+				"P(0) and P(1) bars"
+			],
+			"status": "placeholder",
+			"notes": "Orthographic projection; must work as flat SVG."
+		},
+		{
+			"id": "m3-interference",
+			"title": "Interference see-saw",
+			"module": "m3",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "960x360",
+			"purpose": "Two paths to one outcome; adjusting one path's phase makes the result cancel or double.",
+			"mustShow": [
+				"Two waves",
+				"Combined result",
+				"Phase slider",
+				"Cancel state and reinforce state"
+			],
+			"status": "placeholder",
+			"notes": "This is the single most important idea for LO4. Clarity over decoration."
+		},
+		{
+			"id": "m3-entanglement",
+			"title": "Entangled pair",
+			"module": "m3",
+			"kind": "illustration",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "640x260",
+			"purpose": "Two qubits whose measurement results always agree.",
+			"mustShow": ["Two qubits linked", "Outcome pairs 00 and 11 only"],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m4-gate-playground",
+			"title": "Gate playground layout",
+			"module": "m4",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "1280x720",
+			"purpose": "Drag-and-drop circuit builder on up to 4 qubits with live amplitude bars.",
+			"mustShow": [
+				"Gate palette",
+				"4 wires",
+				"Live amplitude bars (16 states)",
+				"Task card: 'Make an entangled pair'",
+				"Undo, redo, reset"
+			],
+			"status": "placeholder",
+			"notes": "Must also work at 375px wide (palette becomes a tap-to-place sheet)."
+		},
+		{
+			"id": "m5-stage-strip",
+			"title": "Shor stage strip",
+			"module": "m5",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "1280x120",
+			"purpose": "Progress through the eight stages of the Shor walkthrough.",
+			"mustShow": [
+				"Setup",
+				"Superposition",
+				"Modular exponentiation",
+				"Inverse QFT",
+				"Measure",
+				"Continued fractions",
+				"Factors",
+				"Private key"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m5-state-grid",
+			"title": "16 x 16 state grid (four key frames)",
+			"module": "m5",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "4 frames, 560x560 each",
+			"purpose": "The centrepiece. Counting register value on one axis (0-15), target register value on the other (0-15). Cell brightness is probability, hue is phase.",
+			"mustShow": [
+				"Frame 1 setup: one lit cell at counting 0, target 1",
+				"Frame 2 superposition: counting 0-15 all lit at target 1, each probability 1/16",
+				"Frame 3 modular exponentiation: staircase, counting x lit at target 7^x mod 15, cycling 1, 7, 4, 13",
+				"Frame 4 after inverse QFT: 16 lit cells, counting 0, 4, 8, 12 crossed with target 1, 4, 7, 13, each cell probability 1/16 (so each counting column totals 1/4), with the phases given in BRIEF.md section 5: column 0 all phase 0, column 8 alternating 0 and pi, columns 4 and 12 stepping through all four quarter turns"
+			],
+			"status": "placeholder",
+			"notes": "Numbers are fixed by the specification; see BRIEF.md 'Canonical numbers'. Do not invent values."
+		},
+		{
+			"id": "m5-circuit",
+			"title": "Shor circuit diagram with playhead",
+			"module": "m5",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "1280x420",
+			"purpose": "The 8-qubit circuit for N = 15, a = 7, grouped into stages, with a draggable playhead.",
+			"mustShow": [
+				"Wires q0-q3 'counting', q4-q7 'target'",
+				"X on q4",
+				"H on q0-q3",
+				"Controlled x7 mod 15 from q0, x4 mod 15 from q1",
+				"Greyed identity blocks for q2, q3",
+				"Inverse QFT block: swaps, controlled phases, Hadamards",
+				"Measure on q0-q3",
+				"Playhead"
+			],
+			"status": "placeholder",
+			"notes": "Use gate-glyphs for the individual symbols."
+		},
+		{
+			"id": "m5-histogram",
+			"title": "Measurement histogram",
+			"module": "m5",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "960x360",
+			"purpose": "Shows the expected distribution and a tally of repeated measurements.",
+			"mustShow": [
+				"16 bins labelled 0-15 and 4-bit binary",
+				"Four peaks of 0.25 at 0, 4, 8, 12",
+				"Accumulated tally overlay",
+				"Success / failure counter"
+			],
+			"status": "placeholder",
+			"notes": "Navy and gold-bronze only; no phase colour on this chart."
+		},
+		{
+			"id": "m5-continued-fractions",
+			"title": "Continued fractions ladder",
+			"module": "m5",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "960x400",
+			"purpose": "Turns a measured value into a candidate period.",
+			"mustShow": [
+				"Measured 4 -> 4/16 = 1/4 -> r = 4",
+				"Measured 12 -> 12/16 = 3/4 -> r = 4",
+				"Measured 8 -> 8/16 = 1/2 -> r = 2 fails check, multiple 4 passes",
+				"Measured 0 -> no information, run fails"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m5-padlock-open",
+			"title": "Factor reveal and padlock opening",
+			"module": "m5",
+			"kind": "illustration",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "640x320",
+			"purpose": "The quiet payoff: p = 3, q = 5 found; private key d = 3 rebuilt; ciphertext 13 decrypts to 7.",
+			"mustShow": ["Padlock open", "p = 3, q = 5", "d = 3", "13 -> 7"],
+			"status": "placeholder",
+			"notes": "No confetti, no fireworks. Restraint."
+		},
+		{
+			"id": "m6-toy-cipher",
+			"title": "Toy-4 cipher diagram",
+			"module": "m6",
+			"kind": "illustration",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "720x300",
+			"purpose": "Explains the attacker's position: one known plaintext/ciphertext pair, an unknown key, and a 'checker' oracle.",
+			"mustShow": [
+				"Plaintext -> [Toy-4 with key ?] -> ciphertext",
+				"Label 'Toy-4 is not AES'",
+				"Checker answers yes or no for a candidate key"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m6-amplitude-bars",
+			"title": "Grover amplitude bars",
+			"module": "m6",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "1120x360",
+			"purpose": "2^n bars, all equal at the start; each Grover iteration pushes the correct key's bar up and the others down.",
+			"mustShow": [
+				"Frame at iteration 0 (all equal)",
+				"Frame at the optimal iteration (one tall bar)",
+				"Frame overshooting (tall bar falling)",
+				"Iteration slider"
+			],
+			"status": "placeholder",
+			"notes": "Use n = 6 (64 bars) for the mockup."
+		},
+		{
+			"id": "m6-rotation",
+			"title": "Grover rotation view",
+			"module": "m6",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "420x420",
+			"purpose": "Two-dimensional picture: the state rotates by a fixed angle towards the answer with each iteration.",
+			"mustShow": [
+				"Axis 'the answer'",
+				"Axis 'everything else'",
+				"State vector and its successive positions"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m6-effective-bits",
+			"title": "Effective bits gauge",
+			"module": "m6",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "640x240",
+			"purpose": "Shows a key's strength halving under Grover: n bits become n/2.",
+			"mustShow": [
+				"AES-128 -> 64 effective bits",
+				"AES-256 -> 128 effective bits",
+				"Caveat line: Grover does not parallelise cheaply"
+			],
+			"status": "placeholder",
+			"notes": ""
+		},
+		{
+			"id": "m7-memory-mountain",
+			"title": "Memory mountain",
+			"module": "m7",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "1120x560",
+			"purpose": "Log-scale chart of state-vector memory against key size, with horizon lines for physical limits.",
+			"mustShow": [
+				"N = 15: 8 qubits, 256 amplitudes, 4 KB",
+				"8-bit N: 24 qubits, 16.7 million amplitudes, 256 MB",
+				"16-bit N: 48 qubits, petabytes",
+				"RSA-512 and RSA-2048: beyond any physical memory",
+				"'You are here' marker at 8 qubits"
+			],
+			"status": "placeholder",
+			"notes": "Horizon lines use m7-horizon-icons."
+		},
+		{
+			"id": "m7-horizon-icons",
+			"title": "Horizon line icons",
+			"module": "m7",
+			"kind": "icon-set",
+			"delivery": "asset",
+			"format": "svg",
+			"size": "4 files, 48x48 each, named m7-horizon-icons-laptop.svg, -supercomputer.svg, -earth.svg, -universe.svg",
+			"purpose": "Markers on the memory mountain for 'your laptop', 'largest supercomputer', 'atoms in the Earth', 'the observable universe'.",
+			"mustShow": ["Laptop", "Supercomputer", "Earth", "Universe / galaxy"],
+			"status": "placeholder",
+			"notes": "Line icons, 1.5px stroke, navy."
+		},
+		{
+			"id": "m7-estimates-timeline",
+			"title": "Real-hardware estimates panel",
+			"module": "m7",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "1120x360",
+			"purpose": "Published resource estimates for breaking RSA-2048 shown as ranges with citations and a 'last reviewed' date.",
+			"mustShow": [
+				"Logical qubits: thousands (range)",
+				"Physical qubits with error correction: millions (range)",
+				"Citation markers",
+				"'Last reviewed' date stamp"
+			],
+			"status": "placeholder",
+			"notes": "Use placeholder ranges labelled 'TBC'; the content author supplies the cited figures."
+		},
+		{
+			"id": "m7-board-card",
+			"title": "Three actions for the board",
+			"module": "m7",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png or svg mockup + md notes",
+			"size": "960x400",
+			"purpose": "The closing takeaway card, designed to be screenshotted into a board paper.",
+			"mustShow": [
+				"1 Inventory your cryptography",
+				"2 Build crypto-agility",
+				"3 Migrate long-lived data first to NIST post-quantum standards (ML-KEM, ML-DSA)"
+			],
+			"status": "placeholder",
+			"notes": "Should also print well on A4."
+		}
+	]
+}

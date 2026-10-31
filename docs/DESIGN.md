@@ -223,7 +223,8 @@ quantum-threat-explorer/
       worker/
         sim.worker.ts            Comlink-exposed API: run, step, snapshot, measure, batch-run
         protocol.ts              Message types shared with the UI
-        client.svelte.ts         Runes-based client wrapper; constructs the worker in onMount only
+        engine.ts                The engine's message-friendly API, used in the worker and on the server
+        session.svelte.ts        ShorSession: runes wrapper; main-thread first frame, then hands over to the worker
       viz/                       Reusable visual components (Svelte 5)
         AmplitudeBars.svelte     Bars with phase hue, Canvas-backed above ~64 states
         StateGrid.svelte         16 x 16 (or r x c) joint-register grid
@@ -238,13 +239,18 @@ quantum-threat-explorer/
                                  SelfCheck, Cite, Interactive
       content/                   Glossary, citations.json (with "last reviewed" dates), quiz bank,
                                  estimates.json (resource estimates with review dates)
-      tokens.css                 Design tokens copied from the site's DESIGN.md frontmatter
+      tokens.css                 Design tokens copied from the site, scoped to the .qte root element
+      modules.ts                 The eight modules and the explorer's path
+    lib/components/SeoHead.svelte  Local stand-in for the site's component (not ported)
     routes/
-      +layout.svelte             Standalone shell (masthead stand-in, progress rail, footer)
-      +layout.ts                 export const prerender = true
-      +page.svelte               Landing page: full journey and executive path
-      modules/[slug]/            One route per module; prose in lessons/*.svx via mdsvex
-      lab/                       Lab mode: every simulator control without narration
+      +layout.svelte, +page.ts, +error.svelte, site-standin.css
+                                 Local stand-ins for the site's shell; / redirects (not ported)
+      labs/quantum-threat-explorer/
+        +layout.svelte           The explorer's shell: .qte root, progress rail (ported)
+        +page.svelte             Landing page: full journey and executive path (ported)
+        [module]/                One route per module; prose in lessons/*.svx via mdsvex (ported)
+        lab/                     Lab mode: every simulator control without narration (ported)
+      dev/gallery/               Component gallery (local only)
     lessons/
       00-why.svx 01-rsa.svx 02-toy-key.svx 03-qubit.svx 04-circuits.svx
       05-shor.svx 06-grover.svx 07-scale.svx

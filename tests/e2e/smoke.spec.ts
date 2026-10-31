@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { modules } from '../../src/lib/quantum/modules';
+import { EXPLORER_PATH, modulePath, modules } from '../../src/lib/quantum/modules';
 
-const paths = ['/', ...modules.map((m) => `/modules/${m.slug}`)];
+const paths = [EXPLORER_PATH, ...modules.map((m) => modulePath(m.slug))];
 
 for (const path of paths) {
 	test.describe(path, () => {
@@ -47,6 +47,28 @@ for (const path of paths) {
 		});
 	});
 }
+
+test('the local root redirects to the explorer, at the same path as on the live site', async ({
+	page
+}) => {
+	await page.goto('/');
+	await expect(page).toHaveURL(new RegExp(`${EXPLORER_PATH}$`));
+	await expect(page.locator('h1')).toContainText('RSA key');
+});
+
+test('explorer styles are scoped: nothing outside .qte picks up explorer tokens', async ({
+	page
+}) => {
+	await page.goto(EXPLORER_PATH);
+	const outside = await page.evaluate(() =>
+		getComputedStyle(document.body).getPropertyValue('--qte-motion-fast').trim()
+	);
+	const inside = await page.evaluate(() =>
+		getComputedStyle(document.querySelector('.qte')!).getPropertyValue('--qte-motion-fast').trim()
+	);
+	expect(outside).toBe('');
+	expect(inside).not.toBe('');
+});
 
 test('unknown paths return the 404 page', async ({ page }) => {
 	const response = await page.goto('/no-such-page');

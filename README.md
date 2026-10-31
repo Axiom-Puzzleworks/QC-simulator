@@ -13,7 +13,7 @@ This repository is the local build environment: everything is developed, tested 
 
 ## Status
 
-Phases 0 and 1 are complete. The SvelteKit shell, design tokens, placeholder pages for all eight modules, tests and CI are in place. The simulation engine and Shor's algorithm reproduce every number in the specification. Phase 2 connects the engine to the visual components.
+Phases 0, 1 and 2 are complete. The simulation engine and Shor's algorithm reproduce every number in the specification. The engine runs in a Web Worker and drives the first visual components: the circuit diagram with its playhead, the 16 x 16 state grid, amplitude bars, the measurement histogram and the phase colour key. Phase 3 builds the Shor module itself.
 
 ```sh
 npm run shor                 # break the specification's toy RSA key on the command line
@@ -26,8 +26,10 @@ Node 26.12.1 or later; `.nvmrc` pins 26.13.0, the current active LTS release, wh
 
 ```sh
 npm install
-npm run dev            # http://localhost:5173
+npm run dev            # then open http://localhost:5173
 ```
+
+The explorer lives at `/labs/quantum-threat-explorer`, the same path it will have on axiom-verity.com; `/` redirects there. The component gallery is at `/dev/gallery`.
 
 ## Check it
 
@@ -36,7 +38,10 @@ npm run check          # svelte-check type checking
 npm run lint           # prettier --check and eslint
 npm run visuals:check  # validate visuals/manifest.json and delivered files
 npm run test:unit      # Vitest
+npm run test:perf      # timing budgets, without coverage instrumentation
 npm run test:e2e       # Playwright against the production build (first run: npx playwright install chromium)
+npm run test:visual    # local-only screenshot comparison; add -- --update-snapshots=all after an intended change
+npm run visuals:sync   # copy delivered Cowork artwork into src/lib/quantum (also runs before dev and build)
 npm run format         # apply Prettier
 ```
 
@@ -64,11 +69,13 @@ This repository deploys nothing. GitHub Actions checks every push. Publishing is
 ## Layout
 
 ```
-src/lib/quantum/       everything the simulator needs (engine, visuals, content, tokens)
-src/routes/            local stand-in shell and one prerendered page per module
-visuals/               Cowork hand-off: brief, manifest, assets, specs, drafts
-tests/unit/            Vitest
-tests/e2e/             Playwright: prerender, isolation, console errors, accessibility
-scripts/               build-time helpers
-docs/                  design, plan, ADRs
+src/lib/quantum/          everything that is ported: engine, worker, components, content, tokens, synced visuals
+src/routes/labs/quantum-threat-explorer/   the explorer's pages, at their production path (ported)
+src/routes/               otherwise local stand-ins for the site's shell, plus dev/gallery (not ported)
+src/lib/components/       local stand-in for the site's SeoHead (not ported)
+visuals/                  Cowork hand-off: brief, manifest, assets, specs, drafts
+tests/unit/               Vitest, including server-render tests of every component
+tests/e2e/                Playwright: prerender, isolation, worker, keyboard, accessibility, visual (local)
+scripts/                  command-line Shor report and build-time helpers
+docs/                     design, plan, porting guide, ADRs
 ```

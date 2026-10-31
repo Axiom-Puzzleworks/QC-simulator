@@ -30,37 +30,37 @@
 </script>
 
 {#if !entry}
-	<p class="visual-missing" role="alert">Unknown visual id: <code>{id}</code></p>
+	<p class="qte-visual-missing" role="alert">Unknown visual id: <code>{id}</code></p>
 {:else if asset}
-	<img class="visual-asset" src={asset} alt={alt ?? entry.title} />
+	<img class="qte-visual-asset" src={asset} alt={alt ?? entry.title} />
 {:else if fallback}
 	{@render fallback()}
 {:else}
-	<figure class="visual-placeholder" style:aspect-ratio={ratio} data-visual-id={entry.id}>
+	<figure class="qte-visual-placeholder" style:aspect-ratio={ratio} data-visual-id={entry.id}>
 		{#if spec}
-			<img class="visual-spec" src={spec} alt="Design mockup for {entry.title}" />
+			<img class="qte-visual-spec" src={spec} alt="Design mockup for {entry.title}" />
 		{/if}
 		<figcaption>
-			<span class="label">
+			<span class="eyebrow">
 				{entry.delivery === 'spec' ? 'Interactive, to be built' : 'Artwork to come'} · design {statusText[
 					entry.status
 				] ?? entry.status}
 			</span>
 			<strong>{entry.title}</strong>
-			<span class="purpose">{entry.purpose}</span>
-			<span class="meta mono">{entry.id} · {entry.size}</span>
+			<span class="qte-visual-purpose">{entry.purpose}</span>
+			<span class="qte-visual-meta mono">{entry.id} · {entry.size}</span>
 		</figcaption>
 	</figure>
 {/if}
 
 <style>
-	.visual-asset {
+	.qte-visual-asset {
 		display: block;
 		width: 100%;
 		height: auto;
 	}
 
-	.visual-placeholder {
+	.qte-visual-placeholder {
 		position: relative;
 		display: grid;
 		align-content: end;
@@ -72,11 +72,11 @@
 		background: repeating-linear-gradient(
 			135deg,
 			var(--surface) 0 14px,
-			var(--qte-placeholder-stripe) 14px 28px
+			var(--qte-placeholder-stripe, rgba(14, 42, 74, 0.05)) 14px 28px
 		);
 	}
 
-	.visual-spec {
+	.qte-visual-spec {
 		position: absolute;
 		inset: 0;
 		width: 100%;
@@ -97,17 +97,17 @@
 		border-radius: var(--radius-xs);
 	}
 
-	.purpose {
+	.qte-visual-purpose {
 		color: var(--muted);
 		font-size: var(--text-small);
 	}
 
-	.meta {
+	.qte-visual-meta {
 		color: var(--muted);
 		font-size: 0.78rem;
 	}
 
-	.visual-missing {
+	.qte-visual-missing {
 		color: #8a1c1c;
 	}
 </style>

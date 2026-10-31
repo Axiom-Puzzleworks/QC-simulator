@@ -1,7 +1,12 @@
 /*
- * Base styles for the standalone shell. Class names follow the Axiom-verity.com
- * vocabulary (.page, .hero, .section, .panel, .callout, .button, .mono) so a
- * future move under the site needs little restyling.
+ * LOCAL STAND-IN for the Axiom-verity.com global stylesheet. NOT PORTED.
+ *
+ * On the live site, its own src/routes/layout.css provides the fonts, the
+ * :root palette, the page background and the shared layout classes (.page,
+ * .hero, .section, .panel, .callout, .card, .button, .eyebrow, .mono and so
+ * on). This file approximates those so the explorer looks the same locally as
+ * it will inside the site. Values copied from the site's DESIGN.md and
+ * layout.css on 31 October 2026. See docs/PORTING.md section 3.
  */
 
 @import '@fontsource/inter/400.css';
@@ -12,7 +17,31 @@
 @import '@fontsource/newsreader/400.css';
 @import '@fontsource/newsreader/600.css';
 @import '@fontsource/newsreader/700.css';
-@import './tokens.css';
+
+:root {
+	color-scheme: light;
+	--bg: #f7f7f5;
+	--bg-soft: #eef0ec;
+	--surface: #ffffff;
+	--surface-inset: #eef1ee;
+	--text: #10233a;
+	--muted: #4a5a72;
+	--navy: #0e2a4a;
+	--accent: #a8781f;
+	--accent-ink: #7a5a1a;
+	--accent-tint: #f2e6c8;
+	--border: #dde2df;
+	--border-strong: #c4ccd3;
+	--shadow: 0 1px 2px rgba(16, 35, 58, 0.06), 0 16px 32px rgba(16, 35, 58, 0.07);
+	--shadow-sm: 0 1px 2px rgba(16, 35, 58, 0.07);
+	--radius-lg: 0.55rem;
+	--radius-md: 0.35rem;
+	--content-width: 72rem;
+	--content-narrow: 48rem;
+	--font-sans: 'Inter', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+	--font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+	--font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
 
 *,
 *::before,
@@ -29,7 +58,7 @@ body {
 	background: var(--bg);
 	color: var(--text);
 	font-family: var(--font-sans);
-	font-size: var(--text-body);
+	font-size: 1rem;
 	line-height: 1.65;
 }
 
@@ -44,13 +73,13 @@ h4 {
 }
 
 h1 {
-	font-size: var(--text-display);
+	font-size: clamp(2.25rem, 4.6vw, 4.25rem);
 	line-height: 1.04;
 	letter-spacing: -0.01em;
 }
 
 h2 {
-	font-size: var(--text-title);
+	font-size: clamp(1.3rem, 2vw, 1.9rem);
 }
 
 p {
@@ -104,9 +133,10 @@ a:hover {
 	font-family: var(--font-mono);
 }
 
-.label {
+/* The site's functional label: small-caps mono in gold ink. Never decorative. */
+.eyebrow {
 	font-family: var(--font-mono);
-	font-size: var(--text-label);
+	font-size: 0.8rem;
 	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -189,7 +219,7 @@ a.card:hover {
 
 .card p {
 	color: var(--muted);
-	font-size: var(--text-small);
+	font-size: 0.9rem;
 }
 
 .button,
@@ -199,11 +229,11 @@ a.card:hover {
 	justify-content: center;
 	padding: 0.75rem 1.3rem;
 	border-radius: var(--radius-md);
+	font: inherit;
 	font-weight: 600;
 	text-decoration: none;
 	box-shadow: var(--shadow-sm);
 	cursor: pointer;
-	font: inherit;
 }
 
 .button {
@@ -214,7 +244,7 @@ a.card:hover {
 
 .button:hover,
 .button:focus-visible {
-	background: var(--navy-hover);
+	background: #163c66;
 	color: #ffffff;
 }
 
@@ -222,16 +252,4 @@ a.card:hover {
 	background: var(--surface);
 	color: var(--text);
 	border: 1px solid var(--border-strong);
-}
-
-.button-row {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-}
-
-@media (max-width: 560px) {
-	.button-row > * {
-		width: 100%;
-	}
 }

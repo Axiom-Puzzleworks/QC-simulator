@@ -18,5 +18,20 @@ export default defineConfig({
 		reuseExistingServer: !process.env.CI,
 		timeout: 180_000
 	},
-	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }]
+	projects: [
+		{
+			name: 'chromium',
+			testIgnore: /visual\.spec\.ts/,
+			use: { ...devices['Desktop Chrome'] }
+		},
+		{
+			// Screenshot comparison. Local only (npm run test:visual): font
+			// rendering differs between Windows and the Linux CI runner, so the
+			// committed baselines are for this machine. Reduced motion makes the
+			// charts settle instantly, so screenshots are stable.
+			name: 'visual',
+			testMatch: /visual\.spec\.ts/,
+			use: { ...devices['Desktop Chrome'], reducedMotion: 'reduce' }
+		}
+	]
 });

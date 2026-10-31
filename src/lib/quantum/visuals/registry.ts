@@ -1,14 +1,15 @@
-// Reads the Cowork hand-off folder (visuals/) at build time.
+// The visuals the explorer needs, resolved at build time. No network requests.
 //
-// - visuals/manifest.json lists every visual the simulator needs.
-// - visuals/assets/<id>.<ext> is a finished, shippable asset (delivery "asset").
-// - visuals/specs/<id>.<ext> is a design mockup for an interactive component the
-//   developer will build (delivery "spec"). It is shown inside the placeholder
-//   in the local build so the sponsor can see the intended design in place.
-//
-// Nothing here runs a network request: Vite resolves every file at build time.
+// - ./manifest.json lists every visual. It is a synced copy of the Cowork
+//   hand-off's visuals/manifest.json (scripts/sync-visuals.mjs).
+// - ./assets/<id>.<ext> is finished, shippable artwork, synced from
+//   visuals/assets/. Because both live in this folder, the ported folder
+//   (src/lib/quantum) is self-contained.
+// - /visuals/specs/<id>.<ext> is a design mockup for an interactive component,
+//   shown inside the placeholder in the local build only. After the port there
+//   is no visuals/ folder, so this glob simply matches nothing.
 
-import manifestJson from '$visuals/manifest.json';
+import manifestJson from './manifest.json';
 
 export type VisualStatus = 'placeholder' | 'in-progress' | 'draft-for-review' | 'approved';
 
@@ -30,7 +31,7 @@ type Manifest = { version: number; visuals: VisualEntry[] };
 
 const manifest = manifestJson as Manifest;
 
-const assetFiles = import.meta.glob('/visuals/assets/*.{svg,png,webp,jpg}', {
+const assetFiles = import.meta.glob('./assets/*.{svg,png,webp,jpg}', {
 	eager: true,
 	query: '?url',
 	import: 'default'

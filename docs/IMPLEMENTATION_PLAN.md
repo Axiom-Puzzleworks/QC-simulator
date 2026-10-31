@@ -95,11 +95,27 @@ Tasks:
 5. `viz/StateGrid.svelte`: joint-register grid (rows = target value, columns = counting value), Canvas-backed, hover tooltip with amplitude, probability and phase.
 6. `viz/CircuitDiagram.svelte`: SVG circuit from a `Circuit`, grouped by stage tags, draggable and keyboard-operable playhead, greyed "identity" ops.
 7. `viz/Histogram.svelte`: measurement histogram with expected distribution overlay and accumulating tally, in navy and gold-bronze only.
-8. A `/dev/gallery` route (excluded from the production build) showing each component with fixtures from the N = 15 run, in the site's `.page`/`.section` layout vocabulary.
+8. A `/dev/gallery` route, outside the ported path so it never reaches the site, showing each component driven by a live N = 15 run, in the site's `.page`/`.section` layout vocabulary.
 9. Visual regression baselines in Playwright for each component.
 10. **Port readiness** ([PORTING.md](PORTING.md) section 4): once the sponsor chooses the URL, move the routes under `src/routes/labs/<slug>/` so the local address matches production, with `/` redirecting there; scope every explorer style under a root class so nothing applies to `body` or bare headings; move delivered visual assets under `src/lib/quantum` so the `$visuals` alias is local-only.
 
 **Milestone M2:** gallery route shows the N = 15 circuit scrubbing from setup to the four-peak distribution, at 60 fps, with the worker doing the work.
+
+**Phase 2 status (31 October 2026): M2 met.** All ten tasks are done. Open the gallery with `npm run dev`, then `http://localhost:5173/dev/gallery`. Differences from the task list:
+
+- **Engine API.** `worker/engine.ts` is the API; `sim.worker.ts` exposes it through Comlink; `session.svelte.ts` (the `ShorSession` class) is the runes wrapper components use. The session runs the circuit on the main thread first, so prerendered pages contain the real opening frame, then hands over to the worker in the browser. The worker builds its own copy of the circuit rather than receiving one, so only frames cross the boundary.
+- **SVG and Canvas.** The state grid is SVG up to 1,024 cells (the N = 15 grid has 256), so it prerenders and has no Canvas fallback gap. Canvas takes over for the 32,768-cell N = 21 grid. Amplitude bars switch to Canvas above 64 bars.
+- **Accessibility.** Every chart sits in a shared figure with a summary sentence in the prerendered HTML and a "Show the numbers" table. The state grid is one keyboard stop with an arrow-key cursor and a spoken readout. The circuit playhead is a slider that supports Left, Right, Home, End, Page Up and Page Down.
+- **Phase colour map.** The provisional map is interpolated in OKLab, a perceptually even colour space. It is tested so that every colour has at least 3:1 contrast against white, neighbouring degrees blend smoothly, and phase 0 and phase π are clearly distinct. A delivered `phase-colour-map.json` replaces it with no code change.
+- **Visual regression is local only** (`npm run test:visual`). Baselines are rendered with this Windows machine's fonts and would not match the Linux CI runner.
+- **Port readiness (task 10)** is done: mirrored URL, scoped styles, synced assets, and a `SeoHead` stand-in. See PORTING.md section 4.
+
+| Check                                            | Result                                                                      |
+| ------------------------------------------------ | --------------------------------------------------------------------------- |
+| Unit tests                                       | 148, including server-render tests of every component                       |
+| Coverage of engine, algorithms and chart helpers | 99.8% of lines, 99.4% of branches                                           |
+| End-to-end tests                                 | 37, including worker, keyboard, drag, measurement, N = 21 and accessibility |
+| Visual baselines                                 | 9 screenshots, local                                                        |
 
 ### Phase 3 — Shor module vertical slice (weeks 6 to 7)
 

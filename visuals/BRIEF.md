@@ -59,8 +59,9 @@ Light mode only. There is no dark theme.
 - It appears only **inside chart marks** that show phase: state-grid cells and amplitude bars. It never appears on buttons, text, borders, backgrounds or icons.
 - It is **cyclic**: phase just below 2π is nearly the same colour as phase 0.
 - It is **perceptually even**, and phase 0 versus phase π, which cancel each other, must be the clearest contrast in the map.
+- **Every colour in it has at least 3:1 contrast against white** (`#ffffff`), the WCAG minimum for graphics, so the darkest and lightest stops stay in a middle band.
 
-You design this map (id `phase-colour-map`). A provisional six-stop ramp is in use until then: `#0e2a4a` at 0, `#2f6f8f` at π/3, `#6fa39a` at 2π/3, `#c9a54a` at π, `#b0603a` at 4π/3, `#6b3a5e` at 5π/3. Improve on it.
+You design this map (id `phase-colour-map`). A provisional six-stop ramp is in use until then, interpolated in OKLab and meeting all three conditions: `#0e2a4a` at 0, `#1f6f8b` at π/3, `#2f7a5c` at 2π/3, `#8a6a12` at π, `#a8481f` at 4π/3, `#6b3a5e` at 5π/3. Improve on it. The project's tests check any delivered map for the 3:1 contrast and for a clear 0 versus π difference.
 
 ### The core encoding
 

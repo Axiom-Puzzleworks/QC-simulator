@@ -2,10 +2,10 @@ import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageLoad } from './$types';
 import { modules, getModule } from '$lib/quantum/modules';
 
-export const entries: EntryGenerator = () => modules.map((m) => ({ slug: m.slug }));
+export const entries: EntryGenerator = () => modules.map((m) => ({ module: m.slug }));
 
 export const load: PageLoad = ({ params }) => {
-	const module = getModule(params.slug);
+	const module = getModule(params.module);
 	if (!module) error(404, 'Module not found');
 	const index = modules.indexOf(module);
 	return {

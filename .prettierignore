@@ -10,3 +10,6 @@ bun.lockb
 /visuals/assets/
 /visuals/drafts/
 *.docx
+/visuals/manifest.json
+/src/lib/quantum/visuals/manifest.json
+/src/lib/quantum/visuals/assets/
