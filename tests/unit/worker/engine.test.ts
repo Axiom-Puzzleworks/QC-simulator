@@ -4,7 +4,11 @@ import {
 	buildOrderFindingCircuit
 } from '../../../src/lib/quantum/algorithms/shor.ts';
 import { runCircuit } from '../../../src/lib/quantum/core/circuit.ts';
-import { SimulationEngine, marginalFrom } from '../../../src/lib/quantum/worker/engine.ts';
+import {
+	SimulationEngine,
+	marginalFrom,
+	stressTest
+} from '../../../src/lib/quantum/worker/engine.ts';
 
 const spec = SHOR_PRESETS.rsa15;
 
@@ -88,5 +92,21 @@ describe('SimulationEngine', () => {
 		expect(Array.from(marginal).map((p) => Math.round(p * 100) / 100)).toEqual([
 			0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0
 		]);
+	});
+});
+
+describe('stressTest (module 7 experiment)', () => {
+	it('puts every qubit into superposition and reports the memory used', () => {
+		let t = 0;
+		const r = stressTest(10, () => (t += 5));
+		expect(r.qubits).toBe(10);
+		expect(r.bytes).toBe(16 * 1024);
+		expect(r.milliseconds).toBe(5);
+		expect(r.totalProbability).toBeCloseTo(1, 12);
+		expect(r.eachProbability).toBeCloseTo(1 / 1024, 12);
+	});
+
+	it('times with performance.now by default', () => {
+		expect(stressTest(2).milliseconds).toBeGreaterThanOrEqual(0);
 	});
 });

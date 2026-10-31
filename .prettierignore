@@ -13,3 +13,7 @@ bun.lockb
 /visuals/manifest.json
 /src/lib/quantum/visuals/manifest.json
 /src/lib/quantum/visuals/assets/
+# Written by the Cowork visuals session, which does not run Prettier: checking
+# them would fail the build whenever it saves a draft.
+/visuals/specs/
+/visuals/QUESTIONS.md

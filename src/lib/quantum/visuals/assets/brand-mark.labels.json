@@ -1,0 +1,14 @@
+{
+	"width": 320,
+	"height": 64,
+	"labels": [
+		{
+			"text": "Quantum Threat Explorer",
+			"x": 56,
+			"y": 39,
+			"align": "start",
+			"style": "title",
+			"size": 21
+		}
+	]
+}

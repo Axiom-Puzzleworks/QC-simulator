@@ -26,8 +26,8 @@
 				"One artwork with a label sidecar, showing where the page will draw its text",
 				"One button in its default and keyboard-focus states"
 			],
-			"status": "in-progress",
-			"notes": "Do this first (BRIEF.md section 6). Stroke weights, fills and corner treatment shown here become the rule for every illustration and icon."
+			"status": "approved",
+			"notes": "Do this first (BRIEF.md section 7). Stroke weights, fills and corner treatment shown here become the rule for every illustration and icon. DRAFT FOR REVIEW 31 Oct 2026: specs/style-tile.png (2880x2200, 2x) and specs/style-tile.md. Covers every mustShow item, plus the key, document and process-arrow motifs (section 4 says to draw them once here). The phase strip, bars and wheel use a PROPOSED phase colour map (12 OKLab stops, navy at 0 to olive-ochre #857829 at pi, min 4.32:1 on white, even steps within 7%, 0 vs pi the widest pair); figures in drafts/style-tile/phase-map-proposal.json, formal delivery under phase-colour-map after approval. Motif SVGs and geometry in drafts/style-tile/. Four decisions requested in QUESTIONS.md: phase map preview, pi glyph fallback (Plex Mono has no Greek), numbers inside running text, button hover state. No alt text needed (spec mockup, not shipped artwork)."
 		},
 		{
 			"id": "brand-mark",
@@ -42,8 +42,8 @@
 				"The name 'Quantum Threat Explorer'",
 				"A small mark that reads at 24px tall"
 			],
-			"status": "placeholder",
-			"notes": "Context: see reference/site-masthead-live-axiom-verity.png, reference/site-masthead-local-stand-in.png."
+			"status": "approved",
+			"notes": "Context: see reference/site-masthead-live-axiom-verity.png, reference/site-masthead-local-stand-in.png. DRAFT FOR REVIEW 31 Oct 2026. assets/brand-mark.svg (320x64): mark only, a navy dial ring around a gold-bronze keyhole (the one accent), 36 px tall. The name is in brand-mark.labels.json as a 'title' label (Newsreader 600, ink, 21), per the no-text rule. Deliberately one colour (no ink/gold split, unlike the Axiom Verity wordmark), no tagline, and a ring rather than a triangle, so it sits beside the site masthead without imitating it. The mark uses solid fills, not 1.5 px lines, so it reads at 24 px and 16 px (QUESTIONS.md). ALT TEXT: 'Quantum Threat Explorer' (the mark is decorative beside the name)."
 		},
 		{
 			"id": "favicon",
@@ -57,8 +57,8 @@
 			"mustShow": [
 				"Legible at 16px"
 			],
-			"status": "placeholder",
-			"notes": "Current placeholder is static/favicon.svg. Deliver the final as visuals/assets/favicon.svg; the developer copies it into static/."
+			"status": "approved",
+			"notes": "Current placeholder is static/favicon.svg. Deliver the final as visuals/assets/favicon.svg; the developer copies it into static/. DRAFT FOR REVIEW 31 Oct 2026. assets/favicon.svg (32x32): the brand mark's ring and keyhole, with a white disc and 1 px white halo so it stays legible on dark tab bars. Checked at 16 px and 32 px on light and dark. Developer copies it to static/. ALT TEXT: not needed (browser tab icon)."
 		},
 		{
 			"id": "og-image",
@@ -130,8 +130,8 @@
 				"Every colour at least 3:1 contrast against white (#ffffff)",
 				"Legend wheel labelled 0, pi/2, pi, 3pi/2 in IBM Plex Mono"
 			],
-			"status": "placeholder",
-			"notes": "JSON shape: { \"stops\": [{ \"radians\": 0, \"hex\": \"#rrggbb\" }, ...] }. Provisional six-stop values are in BRIEF.md section 3 and src/lib/quantum/viz/colour.ts. Context: see reference/phase-wheel.png, reference/m5-state-grid-4-after-iqft.png."
+			"status": "approved",
+			"notes": "JSON shape: { \"stops\": [{ \"radians\": 0, \"hex\": \"#rrggbb\" }, ...] }. Provisional six-stop values are in BRIEF.md section 3 and src/lib/quantum/viz/colour.ts. Context: see reference/phase-wheel.png, reference/m5-state-grid-4-after-iqft.png. DRAFT FOR REVIEW 31 Oct 2026. assets/phase-colour-map.json: 24 stops every pi/12, OKLab interpolation, the approved style-tile map (navy #0e2a4a at 0, petrol teal #006763 at pi/2, olive-ochre #857829 at pi, brick #762e1c at 3pi/2). Every interpolated colour >= 4.33:1 on white; 0 vs pi is the widest pair; follows the designed curve within dE 0.011. Checks in drafts/style-tile/phase-map-proposal.json. assets/phase-colour-map.svg: 96x96 ring (phase 0 at 3 o'clock, anticlockwise) with labels in phase-colour-map.labels.json (IBM Plex Mono 11). ALT TEXT: 'Phase colour key: a ring that turns from navy at 0 (right) through teal at pi/2 (top), olive-ochre at pi (left) and brick at 3pi/2 (bottom), back to navy. Labelled 0, pi/2, pi and 3pi/2.'"
 		},
 		{
 			"id": "chart-style-sheet",
@@ -147,8 +147,8 @@
 				"Histogram in navy and gold-bronze only",
 				"Tooltip showing amplitude, probability, phase in mono type"
 			],
-			"status": "placeholder",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-histogram.png, reference/m3-interference.png, reference/phase-wheel.png."
+			"status": "approved",
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-histogram.png, reference/m3-interference.png, reference/phase-wheel.png. DRAFT FOR REVIEW 31 Oct 2026: specs/chart-style-sheet.png (2880x3412) and .md. Refines the existing charts: ticks at 0 and max in a 44 px gutter instead of a floating max label, solid hairline gridlines, legend above the plot, binary under possible outcomes when bands are narrow, ink/muted outcome labels, a 375 px phone readout panel instead of a floating tooltip, and no text below 11 px. Shows amplitude bars with phase hue, a navy and gold histogram, a tooltip (amplitude, probability, phase in mono), lines, grid cells, the data table, and empty, loading and error states. Observed histogram values are deliberately unprinted (QUESTIONS.md)."
 		},
 		{
 			"id": "gate-glyphs",
@@ -168,8 +168,8 @@
 				"Controlled modular multiply 'x7 mod 15' block spanning 4 wires",
 				"Greyed 'identity, nothing to do' variant"
 			],
-			"status": "placeholder",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-circuit.png, reference/m4-gate-playground.png."
+			"status": "approved",
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-circuit.png, reference/m4-gate-playground.png. DRAFT FOR REVIEW 31 Oct 2026: specs/gate-glyphs.svg (1x sheet on the 40 grid, one <g id> per glyph, letters outlined so it previews in true type), gate-glyphs.png (2880x3764 annotated mockup) and .md. Refinements: 28 px boxes with Plex Mono 700 14 letters; gold-bronze only on the playhead (stage rules become neutral, current stage navy); the red x1 becomes muted dashed with a hollow control; horizontal register labels; U+2212 minus in angles; new measure meter; six gate states; 375 px horizontal-scroll layout. The -pi/2 example angle is not in section 6 (QUESTIONS.md)."
 		},
 		{
 			"id": "m0-hndl-timeline",
@@ -187,7 +187,7 @@
 				"Quantum arrival as an uncertain range, not a date"
 			],
 			"status": "placeholder",
-			"notes": "No specific year for quantum arrival; show a shaded range labelled 'uncertain'."
+			"notes": "No specific year for quantum arrival; show a shaded range labelled 'uncertain'. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m0-hndl-timeline.png."
 		},
 		{
 			"id": "m1-prime-machine",
@@ -204,7 +204,7 @@
 				"Reverse arrow blocked, labelled 'hard'"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m1-prime-machine.png."
 		},
 		{
 			"id": "m1-padlock-keys",
@@ -256,7 +256,7 @@
 				"Annotation 7^3 = 343 = 22 x 15 + 13"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-clock-dial.png."
 		},
 		{
 			"id": "m2-key-panel",
@@ -274,7 +274,7 @@
 				"Note that e = d is a coincidence of the toy size"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-key-panel.png."
 		},
 		{
 			"id": "m2-euclid-ladder",
@@ -290,7 +290,7 @@
 				"Result d = 3, check 3 x 3 = 9 = 1 mod 8"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-euclid-ladder.png."
 		},
 		{
 			"id": "m3-bit-vs-qubit",
@@ -581,7 +581,7 @@
 				"'You are here' marker at 8 qubits"
 			],
 			"status": "placeholder",
-			"notes": "Horizon lines use m7-horizon-icons."
+			"notes": "Horizon lines use m7-horizon-icons. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-memory-mountain.png."
 		},
 		{
 			"id": "m7-horizon-icons",
@@ -617,7 +617,7 @@
 				"'Last reviewed' date stamp"
 			],
 			"status": "placeholder",
-			"notes": "Use placeholder ranges labelled 'TBC'; the content author supplies the cited figures."
+			"notes": "Use placeholder ranges labelled 'TBC'; the content author supplies the cited figures. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-estimates-timeline.png."
 		},
 		{
 			"id": "m7-board-card",
@@ -634,7 +634,7 @@
 				"3 Migrate long-lived data first to NIST post-quantum standards (ML-KEM, ML-DSA)"
 			],
 			"status": "placeholder",
-			"notes": "Should also print well on A4."
+			"notes": "Should also print well on A4. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-board-card.png."
 		}
 	]
 }

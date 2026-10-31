@@ -13,7 +13,7 @@ This repository is the local build environment: everything is developed, tested 
 
 ## Status
 
-Phases 0 to 5 are complete. The simulation engine reproduces every number in the specification and runs in a Web Worker. Four modules are built end to end: 3, "Meet the qubit"; 4, "Building circuits"; 5, "Breaking the key" (Shor's algorithm); and 6, "Shrinking the haystack" (Grover's algorithm against a toy cipher). Modules 0, 1, 2 and 7 show placeholders. Phase 6 builds them.
+Phases 0 to 6 are complete: all eight modules are built, from "Why you are here" to "The scale wall and what to do", and the simulation engine reproduces every number in the specification in a Web Worker. Before the content freeze, the sources and the real-hardware estimates still need verifying; until then the explorer marks them "to be verified" or "TBC". Phase 7 is review, hardening and the port rehearsal.
 
 ```sh
 npm run shor                 # break the specification's toy RSA key on the command line

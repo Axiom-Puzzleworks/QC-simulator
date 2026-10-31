@@ -33,8 +33,30 @@ test.describe('desktop, 1280 wide', () => {
 		await page.goto(EXPLORER);
 		await shot(page, 'page-landing');
 		await shot(page.locator('.standin-masthead'), 'site-masthead-local-stand-in');
+		await page.goto(`${EXPLORER}/why-you-are-here`);
+		await shot(page, 'page-module');
+	});
+
+	test('modules 0, 1 and 2 components', async ({ page }) => {
+		await page.goto(`${EXPLORER}/why-you-are-here`);
+		await shot(page.locator('.qte-hndl'), 'm0-hndl-timeline');
 		await page.goto(`${EXPLORER}/locks-made-of-numbers`);
-		await shot(page, 'page-module-with-placeholders');
+		await page.getByRole('button', { name: 'Now split 15 back into its primes' }).click();
+		await shot(page.locator('.qte-machine'), 'm1-prime-machine');
+		await page.goto(`${EXPLORER}/your-own-tiny-rsa-key`);
+		await shot(page.locator('.qte-key-panel'), 'm2-key-panel');
+		await shot(page.locator('.qte-ladder-wrap'), 'm2-euclid-ladder');
+		await shot(page.locator('.qte-dial').first(), 'm2-clock-dial');
+	});
+
+	test('module 7 components', async ({ page }) => {
+		await page.goto(`${EXPLORER}/the-scale-wall`);
+		await shot(
+			page.locator('.qte-chart', { hasText: 'The memory mountain' }),
+			'm7-memory-mountain'
+		);
+		await shot(page.locator('.qte-estimates'), 'm7-estimates-timeline');
+		await shot(page.locator('.qte-board-card'), 'm7-board-card');
 	});
 
 	test('module 5 components', async ({ page }) => {

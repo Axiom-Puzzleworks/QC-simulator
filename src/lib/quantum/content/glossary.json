@@ -1,0 +1,77 @@
+{
+	"$comment": "Hover definitions used by <Term>. siteSlug names the matching entry in the axiom-verity.com glossary, where one exists, so a future integration can link to it (DESIGN.md section 5.6); none of these terms is in the site glossary today.",
+	"terms": [
+		{
+			"id": "qubit",
+			"term": "Qubit",
+			"definition": "A quantum bit. It holds a weighted mix of 0 and 1 until it is measured, when it gives one of them.",
+			"siteSlug": null
+		},
+		{
+			"id": "amplitude",
+			"term": "Amplitude",
+			"definition": "The weight a quantum state gives each possible outcome. Its size squared is the chance of that outcome; its phase decides how it interferes.",
+			"siteSlug": null
+		},
+		{
+			"id": "superposition",
+			"term": "Superposition",
+			"definition": "A state that is a weighted mix of several outcomes at once, rather than one of them.",
+			"siteSlug": null
+		},
+		{
+			"id": "interference",
+			"term": "Interference",
+			"definition": "Amplitudes adding up or cancelling out, like waves. Quantum algorithms use it to make the useful answer likely.",
+			"siteSlug": null
+		},
+		{
+			"id": "modulus",
+			"term": "Modulus",
+			"definition": "In RSA, the public number N: the product of two secret primes. Arithmetic “mod N” keeps only the remainder after dividing by N.",
+			"siteSlug": null
+		},
+		{
+			"id": "period",
+			"term": "Period",
+			"definition": "The number of steps after which a repeating pattern starts again. Shor’s algorithm finds the period of powers of a number mod N, which reveals N’s factors.",
+			"siteSlug": null
+		},
+		{
+			"id": "oracle",
+			"term": "Oracle",
+			"definition": "A checker built into a quantum circuit. It marks the right answer by flipping its sign, without revealing it.",
+			"siteSlug": null
+		},
+		{
+			"id": "logical-qubit",
+			"term": "Logical qubit",
+			"definition": "A reliable qubit built from many error-prone physical qubits using error correction. Estimates for breaking RSA are given in logical qubits.",
+			"siteSlug": null
+		},
+		{
+			"id": "physical-qubit",
+			"term": "Physical qubit",
+			"definition": "One actual qubit in the hardware. Today’s physical qubits make errors, so many are combined into each logical qubit.",
+			"siteSlug": null
+		},
+		{
+			"id": "pqc",
+			"term": "Post-quantum cryptography",
+			"definition": "Public-key cryptography built on problems that no known quantum algorithm solves efficiently, such as the NIST standards ML-KEM and ML-DSA. It runs on today’s computers.",
+			"siteSlug": null
+		},
+		{
+			"id": "crypto-agility",
+			"term": "Crypto-agility",
+			"definition": "The ability to replace a cryptographic algorithm across systems quickly, by configuration rather than by rewriting each system.",
+			"siteSlug": null
+		},
+		{
+			"id": "hndl",
+			"term": "Harvest now, decrypt later",
+			"definition": "Recording encrypted data today in order to decrypt it once a capable quantum computer exists.",
+			"siteSlug": null
+		}
+	]
+}

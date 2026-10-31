@@ -1,19 +1,25 @@
 # Visuals brief for the Cowork session
 
 **Project:** Quantum Threat Explorer
-**Brief version:** 1.1, 31 October 2026
+**Brief version:** 1.2, 31 October 2026
 **Your working folder:** this `visuals/` folder
 **Your to-do list:** [`manifest.json`](manifest.json), 35 visuals
 **What the explorer looks like today:** [`reference/`](reference/), screenshots of everything already built
 
 This brief is self-contained. You should not need anything outside this folder. If the wider repository is available to you, `../docs/DESIGN.md` gives the full design, but this brief takes precedence on anything visual.
 
+### What changed since version 1.1
+
+1. **Eight more components are built**: `m0-hndl-timeline`, `m1-prime-machine`, `m2-clock-dial`, `m2-key-panel`, `m2-euclid-ladder`, `m7-memory-mountain`, `m7-estimates-timeline` and `m7-board-card`. Their screenshots are in `reference/`, and the same rule applies: refine, do not replace (section 5).
+2. **Memory sizes use binary units** throughout, so the 16-bit row reads 4 PB, which is about 4.5 × 10¹⁵ bytes (section 6).
+3. `page-module-with-placeholders.png` is replaced by `page-module.png`, since every module now has its content.
+
 ### What changed since version 1.0
 
 1. **No text inside artwork.** Words and numbers on a picture now go in a label sidecar file and are drawn by the page (section 5).
 2. **A style tile comes first** and must be approved before anything else (new manifest item `style-tile`, section 7).
 3. **Illustration and icon style** is now defined (section 4), with stroke weights tied to canvas size.
-4. **Thirteen components already exist** in working form. Their screenshots are in `reference/`, and your designs refine them rather than replace them (section 5).
+4. **Thirteen components already existed** in working form. Their screenshots are in `reference/`, and your designs refine them rather than replace them (section 5).
 5. **Canonical numbers added** for modules 1 to 4 and for Grover's iterations (section 6).
 6. **Spacing and motion tokens** added (section 3).
 7. **Context:** the explorer sits inside the Axiom-verity.com masthead and footer; screenshots of both are in `reference/`.
@@ -57,6 +63,7 @@ Light mode only. There is no dark theme.
 | Ink             | `#10233a` | Text and headings                                                                                            |
 | Muted ink       | `#4a5a72` | Secondary text, captions, axis labels                                                                        |
 | Navy            | `#0e2a4a` | Structure: primary fills, key lines, the main data series                                                    |
+| Navy hover      | `#163c66` | Primary button fill on hover and focus only (the site's own hover state)                                     |
 | Gold-bronze     | `#a8781f` | The single accent: rules, highlights, interactive handles, the one thing to look at. Not for text under 18px |
 | Gold ink        | `#7a5a1a` | Gold-coloured text of any size under 18px                                                                    |
 | Gold tint       | `#f2e6c8` | Soft highlight backgrounds                                                                                   |
@@ -89,7 +96,7 @@ All three are free Google Fonts under the SIL Open Font License; download them f
 
 - **Newsreader** (serif), weight 600: every heading and title. Never body text.
 - **Inter** (sans), weights 400 to 700: body text, interface labels, captions.
-- **IBM Plex Mono**, weights 400 and 700: every number, every bit string such as `0100`, axis ticks, code-like labels, and small all-caps labels with letter spacing 0.08em.
+- **IBM Plex Mono**, weights 400 and 700: every number, every bit string such as `0100`, axis ticks, code-like labels, and small all-caps labels with letter spacing 0.08em. IBM Plex Mono has no Greek letters, so the explorer's mono stack is `"IBM Plex Mono", Inter, monospace`: π, θ and ψ inside mono text are set in Inter.
 
 ### Spacing
 
@@ -180,7 +187,7 @@ The developer builds these in code against your design. Put them in `specs/`:
 - `specs/<id>.png`, at 2× the manifest size, rendered with the real fonts: the mockup. If several frames are needed, place them side by side in one image, labelled. Prefer PNG: an SVG mockup is previewed as an image, so its text would show in a fallback font.
 - `specs/<id>.md`: notes covering every state (default, hover, focus, active, disabled, empty, error), what changes on interaction, motion using the values in section 3, the 375 px phone layout, and exact colours, sizes and spacing where they matter.
 
-**Components that already exist.** Thirteen spec items have a working version in the explorer today: `chart-style-sheet`, `gate-glyphs`, `m3-bloch-sphere`, `m3-interference`, `m4-gate-playground`, `m5-stage-strip`, `m5-state-grid`, `m5-circuit`, `m5-histogram`, `m5-continued-fractions`, `m6-amplitude-bars`, `m6-rotation` and `m6-effective-bits`. Each manifest entry's `notes` names its screenshots in `reference/`. For these, design a refinement of what exists: keep its structure, controls and data, and improve hierarchy, spacing, legibility and finish. Say in `<id>.md` what you changed and why. A redesign from scratch would throw away tested behaviour; if you believe one is needed, ask in `QUESTIONS.md` first.
+**Components that already exist.** Twenty-one spec items have a working version in the explorer today: `chart-style-sheet`, `gate-glyphs`, `m0-hndl-timeline`, `m1-prime-machine`, `m2-clock-dial`, `m2-key-panel`, `m2-euclid-ladder`, `m3-bloch-sphere`, `m3-interference`, `m4-gate-playground`, `m5-stage-strip`, `m5-state-grid`, `m5-circuit`, `m5-histogram`, `m5-continued-fractions`, `m6-amplitude-bars`, `m6-rotation`, `m6-effective-bits`, `m7-memory-mountain`, `m7-estimates-timeline` and `m7-board-card`. Each manifest entry's `notes` names its screenshots in `reference/`. For these, design a refinement of what exists: keep its structure, controls and data, and improve hierarchy, spacing, legibility and finish. Say in `<id>.md` what you changed and why. A redesign from scratch would throw away tested behaviour; if you believe one is needed, ask in `QUESTIONS.md` first.
 
 **Your own standards are binding.** Once the sponsor approves `style-tile`, `chart-style-sheet` and `gate-glyphs`, every later item must follow them.
 
@@ -325,7 +332,7 @@ Iterations 7 and 8 show the overshoot: going past the peak makes the answer less
 | --------------- | --------------------- | ------------------ | ---------------------------------------------- |
 | 4 bits (N = 15) | 8                     | 256                | 4 KB                                           |
 | 8 bits          | 24                    | about 16.7 million | 256 MB                                         |
-| 16 bits         | 48                    | about 2.8 × 10¹⁴   | about 4.5 petabytes                            |
+| 16 bits         | 48                    | about 2.8 × 10¹⁴   | 4 PB (binary units; about 4.5 × 10¹⁵ bytes)    |
 | RSA-512         | about 1,536           | 2^1536             | more than the atoms in the observable universe |
 | RSA-2048        | about 6,144           | 2^6144             | more than the atoms in the observable universe |
 
@@ -379,7 +386,7 @@ Do the work in this order. It matches when the developer needs each design.
 | `site-masthead-live-axiom-verity.png`                                                          | The real Axiom-verity.com masthead the explorer sits under |
 | `site-masthead-local-stand-in.png`                                                             | The local stand-in for that masthead                       |
 | `page-landing.png`                                                                             | The explorer's landing page, with placeholders             |
-| `page-module-with-placeholders.png`                                                            | A module page before its content and artwork exist         |
+| `page-module.png`                                                                              | A module page with its lesson, before artwork arrives      |
 | `phase-wheel.png`                                                                              | The phase colour key with the provisional map              |
 | `m5-stage-strip.png`                                                                           | The eight-stage strip                                      |
 | `m5-state-grid-1-setup.png` to `-4-after-iqft.png`                                             | The state grid at the four key frames                      |
@@ -389,4 +396,8 @@ Do the work in this order. It matches when the developer needs each design.
 | `m3-bloch-sphere.png`, `m3-interference.png`, `m3-entanglement.png`                            | Module 3's demos                                           |
 | `m4-gate-playground.png`                                                                       | The gate playground with a solved task                     |
 | `m6-amplitude-bars.png`, `m6-rotation.png`, `m6-effective-bits.png`, `m6-toy-cipher-pairs.png` | Module 6 at the best iteration, and the known pairs        |
-| `mobile-m5-walkthrough.png`, `mobile-m4-playground.png`                                        | Both at 375 px wide                                        |
+| `m0-hndl-timeline.png`                                                                         | Module 0's harvest-now-decrypt-later timeline              |
+| `m1-prime-machine.png`                                                                         | The prime machine after splitting 15                       |
+| `m2-key-panel.png`, `m2-euclid-ladder.png`, `m2-clock-dial.png`                                | Module 2's key, ladder and clock for the default key       |
+| `m7-memory-mountain.png`, `m7-estimates-timeline.png`, `m7-board-card.png`                     | Module 7's chart, estimates panel and board card           |
+|                                                                                                | Both at 375 px wide                                        |

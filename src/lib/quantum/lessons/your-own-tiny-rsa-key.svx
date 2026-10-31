@@ -1,0 +1,75 @@
+<script>
+	import BoardSummary from './components/BoardSummary.svelte';
+	import Maths from './components/Maths.svelte';
+	import SelfCheck from './components/SelfCheck.svelte';
+	import Takeaway from './components/Takeaway.svelte';
+	import Term from './components/Term.svelte';
+	import KeyBuilder from './rsa/KeyBuilder.svelte';
+</script>
+
+<BoardSummary>
+
+This module builds a complete RSA key from the primes 3 and 5 and uses it to encrypt and decrypt a message. It is the same arithmetic a bank's systems perform, at a size small enough to follow by hand.
+
+The point to keep: the private key is calculated from the two primes. That is exactly what Shor's algorithm recovers in module 5.
+
+</BoardSummary>
+
+## A clock with 15 hours
+
+RSA arithmetic is clock arithmetic. On a clock with 15 hours, counting past 14 brings you back round to 0, so 16 o'clock is 1 o'clock. Multiplying works the same way: multiply, then keep only the position on the dial, the remainder after dividing by 15.
+
+Raising a number to a power is just repeated multiplication. Encrypting the message 7 with the public exponent 3 goes 7, then 7 × 7 = 49, which lands on 4, then 4 × 7 = 28, which lands on 13. The ciphertext is 13.
+
+## Build the key
+
+The panel below starts on the textbook key: p = 3, q = 5, so N = 15. Change the primes, the public exponent or the message and every number follows. The public half is shared; the private half is the secret.
+
+<KeyBuilder />
+
+Decryption runs the same dial with the private exponent. 13, then 13 × 13 = 169, which lands on 4, then 4 × 13 = 52, which lands on 7. The message is back.
+
+## What makes it secure, and what does not
+
+Everything on the public side, N and e, is published. Finding d needed \(\varphi(N) = 8\), and that needed the primes 3 and 5. For N = 15 anyone can find them in their head. For a 617-digit N, nobody can, and that gap is the whole of RSA's security.
+
+A quantum computer attacks exactly this step. It does not search for d; it finds the <Term id="period">period</Term> of the dial, which gives the primes, which give d.
+
+<Maths>
+
+**Finding d.** The extended Euclidean algorithm solves \(e\,x + \varphi(N)\,y = 1\). For \(e = 3\), \(\varphi = 8\) it takes four divisions and gives \(3 \times 3 - 1 \times 8 = 1\), so \(d = 3\).
+
+**Encryption and decryption.**
+
+\[ C = M^e \bmod N, \qquad M = C^d \bmod N. \]
+
+For \(M = 7\): \(7^3 = 343 = 22 \times 15 + 13\), so \(C = 13\); and \(13^3 = 2197 = 146 \times 15 + 7\).
+
+**Real keys.** Practice uses \(e = 65537\), primes of about 1,024 bits each, and padding schemes (OAEP for encryption, PSS for signatures) that this toy omits. Exponentiation uses repeated squaring, not repeated multiplication, so it takes about 2,000 steps rather than an astronomical number.
+
+</Maths>
+
+<SelfCheck
+	question="In your toy key, which numbers must stay secret?"
+	options={[
+		{
+			label: 'N and e.',
+			explanation: 'No. N and e are the public key; they are published so that anyone can encrypt.'
+		},
+		{
+			label: 'p, q and d, and anything that reveals them, such as φ(N).',
+			correct: true,
+			explanation: 'Yes. d decrypts, and p and q are enough to calculate d.'
+		},
+		{
+			label: 'Only the message.',
+			explanation: 'Not quite. If p, q or d leaks, every message sent with this key can be read.'
+		}
+	]}
+/>
+
+<Takeaway>
+
+An RSA private key is not a separate secret: it is derived from the two primes inside the public modulus. Anything that can factor the modulus can rebuild the key. Next, modules 3 and 4 introduce the quantum computer that can.
+
+</Takeaway>

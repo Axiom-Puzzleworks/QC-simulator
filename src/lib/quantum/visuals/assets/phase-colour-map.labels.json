@@ -1,0 +1,38 @@
+{
+	"width": 96,
+	"height": 96,
+	"labels": [
+		{
+			"text": "π/2",
+			"x": 48,
+			"y": 14,
+			"align": "middle",
+			"style": "number",
+			"size": 11
+		},
+		{
+			"text": "0",
+			"x": 80,
+			"y": 52,
+			"align": "start",
+			"style": "number",
+			"size": 11
+		},
+		{
+			"text": "π",
+			"x": 16,
+			"y": 52,
+			"align": "end",
+			"style": "number",
+			"size": 11
+		},
+		{
+			"text": "3π/2",
+			"x": 48,
+			"y": 90,
+			"align": "middle",
+			"style": "number",
+			"size": 11
+		}
+	]
+}

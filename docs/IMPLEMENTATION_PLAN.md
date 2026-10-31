@@ -224,6 +224,18 @@ Tasks:
 
 **Milestone M6:** feature-complete. Content freeze for review.
 
+**Phase 6 status (31 October 2026): feature-complete; the content freeze waits on sourced figures.** All eight modules now have lessons. Differences from the task list:
+
+- **Pure logic first.** Every number modules 0, 1, 2 and 7 show comes from `lessons/logic.ts` (trial division, digit counts, the clock path, exposure, the scaling table, the final check) and is unit-tested against the specification.
+- **Module 1** pairs the prime machine with a trial-division readout and a growth table (617 digits for RSA-2048). The bank tie-in is written as places to check, with the `m1-rsa-in-the-bank` artwork shown once delivered.
+- **Module 2** defaults to the specification's key and shows the full working, 343 = 22 × 15 + 13, with two clock dials and a hand-encryption exercise checked in the page.
+- **Module 0 and module 7** share one harvest-now-decrypt-later timeline. Quantum arrival is the visitor's assumption, drawn as an uncertain range, never a date. Module 7 adds example data lifetimes, labelled as illustrations.
+- **Try 24 qubits** runs in a worker of its own that is terminated afterwards, behind a confirmation and a check of the browser's reported memory. It takes about 1.3 seconds and 256 MB on the development machine.
+- **Estimates and horizon lines** stay TBC. `content/estimates.json` holds no figure, and the content check fails any figure without a verified citation. The supercomputer and Earth horizon lines are named as TBC rather than drawn at invented heights.
+- **Glossary**: twelve terms in `content/glossary.json`, shown by `<Term>` on hover, focus or tap; the content check fails an unknown term. None matches an existing site glossary entry today.
+
+Still needed for the content freeze: the content author verifies the sources in `citations.json`, supplies cited estimates, and confirms the two remaining horizon lines. `npm run content:check -- --frozen` must then pass.
+
 ### Phase 7 — Review, hardening and launch (weeks 14 to 16)
 
 **Goal:** a version 1.0 that meets the design document's success criteria.

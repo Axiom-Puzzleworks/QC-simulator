@@ -1,0 +1,56 @@
+<script>
+	import BoardSummary from './components/BoardSummary.svelte';
+	import SelfCheck from './components/SelfCheck.svelte';
+	import Takeaway from './components/Takeaway.svelte';
+	import Term from './components/Term.svelte';
+	import HndlTimeline from './scale/HndlTimeline.svelte';
+</script>
+
+<BoardSummary>
+
+Most of the public-key cryptography protecting a bank today, RSA and elliptic curves, would be broken by a large enough quantum computer. No such machine exists yet, and nobody knows when one will.
+
+The risk starts before it arrives. Encrypted data recorded today can be stored and decrypted later. So the question for the board is not "when will it arrive?" but "how long must our data stay secret, and how long will it take us to change?"
+
+</BoardSummary>
+
+## Harvest now, decrypt later
+
+An attacker does not need a quantum computer to start. They can record encrypted traffic today, at no great cost, and keep it until a machine exists that can read it. This is called <Term id="hndl">harvest now, decrypt later</Term>.
+
+Whether that matters depends on three numbers, which the timeline below lets you set:
+
+- **How long the data must stay secret.** A one-time passcode is worthless within minutes. A mortgage file or a customer's identity documents stay sensitive for decades.
+- **How long migration takes.** Until a system moves to <Term id="pqc">post-quantum cryptography</Term>, it keeps producing data protected the old way.
+- **When a capable quantum computer could exist.** This one is your assumption. The explorer never supplies a date.
+
+If the first two add up to more than the third, some of today's data will still be sensitive when it becomes readable. This rule of thumb is often called Mosca's inequality.
+
+<HndlTimeline />
+
+Try a short shelf life, then a long one. Then lengthen the migration. Data with a long shelf life is exposed even if the quantum computer arrives late, because the clock started when the data was recorded.
+
+<SelfCheck
+	question="Why can a quantum computer that does not exist yet be a risk today?"
+	options={[
+		{
+			label: 'Because data encrypted today can be recorded now and decrypted once the machine exists.',
+			correct: true,
+			explanation: 'The harm lands later, but the recording happens now. Data that must stay secret for longer than the time to a capable machine is already exposed.'
+		},
+		{
+			label: 'Because quantum computers can already break RSA in secret.',
+			explanation: 'There is no public evidence of that. The risk is to recorded data, which does not depend on when the machine arrives.'
+		},
+		{
+			label: 'It cannot; there is nothing to do until the machine is built.',
+			explanation: 'Not quite. Migration takes years, and data recorded before it finishes stays readable for as long as it is stored.'
+		}
+	]}
+/>
+
+<Takeaway>
+
+What to take into the next modules: the threat is to public-key cryptography, the exposure depends on how long data must stay secret, and change takes years. Modules 1 and 2 show what RSA is; module 5 breaks a tiny RSA key with a simulated quantum computer; module 7 sets out what to do.
+
+</Takeaway>

@@ -1,0 +1,92 @@
+<script>
+	import BoardSummary from './components/BoardSummary.svelte';
+	import Maths from './components/Maths.svelte';
+	import SelfCheck from './components/SelfCheck.svelte';
+	import Takeaway from './components/Takeaway.svelte';
+	import Term from './components/Term.svelte';
+	import PrimeMachine from './rsa/PrimeMachine.svelte';
+	import Visual from '../visuals/Visual.svelte';
+</script>
+
+<BoardSummary>
+
+RSA rests on one asymmetry: multiplying two large prime numbers is quick, but recovering the primes from their product is, for ordinary computers, practically impossible at the sizes in use.
+
+The public key contains that product. Anyone who can split it rebuilds the private key. A large quantum computer can split it; that is the whole of the RSA threat.
+
+</BoardSummary>
+
+## A padlock anyone can close
+
+Think of an RSA public key as an open padlock that you hand out freely. Anyone can snap it shut on a message. Only you hold the key that opens it: the private key.
+
+<Visual id="m1-padlock-keys">
+	{#snippet fallback()}{/snippet}
+</Visual>
+
+The padlock is made of a number. You pick two secret primes, multiply them, and publish the product as the <Term id="modulus">modulus</Term> N. The private key is worked out from the two primes. Publishing N is safe only because nobody can work backwards from N to the primes.
+
+## Easy one way, hard the other
+
+Choose two primes below. Multiplying them takes one step. Then ask the machine to split the product back, the way an attacker without the primes must: by trying divisors one by one.
+
+<PrimeMachine />
+
+For a two-digit number, trying divisors takes a handful of steps. Each extra digit makes the search about three times longer, so a 617-digit RSA-2048 modulus is out of reach for every ordinary computer, even with far cleverer methods than trial division.
+
+## Where RSA lives in a bank
+
+RSA and its sibling, elliptic-curve cryptography, sit underneath much of a bank's estate. These are the places to check first:
+
+<Visual id="m1-rsa-in-the-bank">
+	{#snippet fallback()}{/snippet}
+</Visual>
+
+- **Web and app traffic.** The certificates and key exchange behind TLS, for online banking and APIs.
+- **Card authentication.** EMV chip cards and the systems that issue and check them.
+- **Code signing.** The signatures that tell devices and servers a software update is genuine.
+- **Key wrapping in hardware security modules.** Keys that protect other keys.
+- **Staff identity.** Smart cards, VPNs and internal certificate authorities.
+
+For each, the question from module 0 applies: how long must what it protects stay secret or trustworthy?
+
+<Maths>
+
+**The key.** Choose primes \(p\) and \(q\), and let \(N = pq\) and \(\varphi(N) = (p-1)(q-1)\). Pick a public exponent \(e\) with \(\gcd(e, \varphi(N)) = 1\), and find the private exponent \(d\) with \(ed \equiv 1 \pmod{\varphi(N)}\).
+
+**Why it works.** Euler's theorem says \(M^{\varphi(N)} \equiv 1 \pmod N\) for any \(M\) sharing no factor with \(N\). Since \(ed = 1 + k\varphi(N)\) for some whole number \(k\),
+
+\[ (M^e)^d = M \cdot \big(M^{\varphi(N)}\big)^k \equiv M \pmod N. \]
+
+(It also holds for the few messages that do share a factor with \(N\), by the Chinese remainder theorem.)
+
+**Why \(\gcd(e, \varphi(N)) = 1\).** Without it, \(e\) has no inverse modulo \(\varphi(N)\), so no \(d\) exists.
+
+**Why knowing \(p\) and \(q\) is enough.** They give \(\varphi(N)\) at once, and the extended Euclidean algorithm then gives \(d\) in a few steps. Factoring \(N\) is therefore as good as stealing the private key.
+
+</Maths>
+
+<SelfCheck
+	question="What would an attacker need to rebuild an RSA private key from the public key?"
+	options={[
+		{
+			label: 'The two prime factors of the public modulus N.',
+			correct: true,
+			explanation: 'With p and q, the private exponent follows in a few steps. Keeping them secret is the only thing protecting the key.'
+		},
+		{
+			label: 'A copy of the encryption software.',
+			explanation: 'No. RSA is public and openly specified; its security does not depend on secrecy of the method.'
+		},
+		{
+			label: 'Many encrypted messages to compare.',
+			explanation: 'Not quite. The weakness that matters is factoring N, which needs only the public key.'
+		}
+	]}
+/>
+
+<Takeaway>
+
+RSA is only as strong as the difficulty of factoring its public modulus. Every system that relies on RSA or elliptic curves inherits that single assumption, which is why one algorithm, Shor's, threatens them all at once.
+
+</Takeaway>

@@ -1,0 +1,79 @@
+<script>
+	import BoardSummary from './components/BoardSummary.svelte';
+	import SelfCheck from './components/SelfCheck.svelte';
+	import Takeaway from './components/Takeaway.svelte';
+	import Term from './components/Term.svelte';
+	import BoardActions from './scale/BoardActions.svelte';
+	import EstimatesPanel from './scale/EstimatesPanel.svelte';
+	import FinalQuiz from './scale/FinalQuiz.svelte';
+	import HndlTimeline from './scale/HndlTimeline.svelte';
+	import MemoryMountain from './scale/MemoryMountain.svelte';
+	import StressTest from './scale/StressTest.svelte';
+</script>
+
+<BoardSummary>
+
+This explorer broke a 4-bit RSA key. It could never break a real one: simulating a quantum computer on ordinary hardware needs memory that doubles with every qubit, and RSA-2048 would need more than the universe could hold.
+
+A real quantum computer is not bound by that wall. Its limit is building enough reliable qubits, and the date that happens is uncertain. Because data recorded today can be read later, the prudent response starts now: inventory, agility, and migrating long-lived data first.
+
+</BoardSummary>
+
+## Why this simulator stops at 8 qubits
+
+To simulate a <Term id="qubit">qubit</Term> register, an ordinary computer stores one <Term id="amplitude">amplitude</Term> for every possible outcome. Each extra qubit doubles the number of outcomes, and so doubles the memory.
+
+<MemoryMountain />
+
+Breaking the toy key took 8 qubits and 4 KB. An 8-bit key takes 24 qubits and 256 MB. A 16-bit key takes petabytes. RSA-2048, at about 6,144 qubits in this layout, is so far off the chart that the number of bytes has 1,851 digits.
+
+<StressTest />
+
+## What a real machine would need
+
+A quantum computer holds those amplitudes physically rather than writing them down, so it does not hit the memory wall. Its problem is noise: today's <Term id="physical-qubit">physical qubits</Term> make errors, and error correction must combine many of them into each <Term id="logical-qubit">logical qubit</Term>.
+
+<EstimatesPanel />
+
+## How long must your data stay secret?
+
+Return to the timeline from module 0 with some examples. The figures are illustrations to try, not policy: use your own.
+
+<HndlTimeline presets={[
+	{ label: 'Card details', years: 3 },
+	{ label: 'Mortgage records', years: 25 },
+	{ label: 'Customer identity', years: 40 }
+]} />
+
+## What to do
+
+<BoardActions />
+
+This will not be the last change, which is why <Term id="crypto-agility">crypto-agility</Term> matters. The post-quantum standards are new, and some deployments combine them with today's algorithms during the transition, so that a connection stays secure if either one holds.
+
+<SelfCheck
+	question="Why does the memory wall not protect RSA-2048 from a real quantum computer?"
+	options={[
+		{
+			label: 'Because a quantum computer does not store the amplitudes; it holds them physically in its qubits.',
+			correct: true,
+			explanation: 'The wall is a limit on simulating a quantum computer, not on building one. A real machine needs thousands of reliable logical qubits instead.'
+		},
+		{
+			label: 'Because quantum computers have more memory than ordinary ones.',
+			explanation: 'Not quite. They do not need memory for the amplitudes at all; the challenge is building enough reliable qubits.'
+		},
+		{
+			label: 'It does: RSA-2048 can never be broken.',
+			explanation: 'No. Shor’s algorithm needs only thousands of logical qubits, which is a matter of engineering, not of the memory wall.'
+		}
+	]}
+/>
+
+<FinalQuiz />
+
+<Takeaway>
+
+The quantum threat to public-key cryptography is real, its timing is uncertain, and its reach extends to data recorded before it arrives. Three actions carry most of the value: inventory your cryptography, build crypto-agility, and move long-lived data to the NIST post-quantum standards first.
+
+</Takeaway>

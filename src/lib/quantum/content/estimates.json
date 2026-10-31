@@ -1,0 +1,27 @@
+{
+	"$comment": "Published resource estimates for breaking RSA-2048 on a real, error-corrected quantum computer. Every figure stays null until the content author has read a source, recorded it as verified in citations.json and cited it here. scripts/check-content.mjs fails if a figure has no verified citation. Review quarterly (DESIGN.md risk register).",
+	"lastReviewed": null,
+	"estimates": [
+		{
+			"id": "logical-qubits",
+			"label": "Logical (error-corrected) qubits",
+			"expected": "thousands",
+			"range": null,
+			"citation": null
+		},
+		{
+			"id": "physical-qubits",
+			"label": "Physical qubits, with surface-code error correction",
+			"expected": "millions",
+			"range": null,
+			"citation": null
+		},
+		{
+			"id": "runtime",
+			"label": "Running time for one factorisation",
+			"expected": "to be confirmed",
+			"range": null,
+			"citation": null
+		}
+	]
+}

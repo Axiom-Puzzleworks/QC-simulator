@@ -5,7 +5,8 @@
 
 import { runCircuit, type Circuit, type Snapshot } from '../core/circuit.ts';
 import { createRng, sampleCounts, sampleIndex } from '../core/measure.ts';
-import { readRegister, type Register } from '../core/state-vector.ts';
+import { applyGate } from '../core/gates.ts';
+import { StateVector, readRegister, type Register } from '../core/state-vector.ts';
 import {
 	buildOrderFindingCircuit,
 	postProcess,
@@ -52,6 +53,42 @@ export function marginalFrom(probabilities: ArrayLike<number>, reg: Register): F
 	const out = new Float64Array(2 ** reg.size);
 	for (let i = 0; i < probabilities.length; i++) out[readRegister(i, reg)] += probabilities[i];
 	return out;
+}
+
+export type StressResult = {
+	qubits: number;
+	/** Bytes held by the state vector: 16 per amplitude (two Float64 values). */
+	bytes: number;
+	/** Wall-clock time to put every qubit into superposition. */
+	milliseconds: number;
+	/** Sum of all probabilities: 1 if the simulation stayed exact. */
+	totalProbability: number;
+	/** Probability of any single outcome: 1 / 2^qubits. */
+	eachProbability: number;
+};
+
+/**
+ * The module 7 experiment: allocate a register of `qubits` qubits and apply a
+ * Hadamard to every qubit, so all 2^qubits outcomes are equally likely. The
+ * point is the memory and time it takes, not the result.
+ */
+export function stressTest(
+	qubits: number,
+	now: () => number = () => performance.now()
+): StressResult {
+	const start = now();
+	const sv = new StateVector(qubits);
+	for (let q = 0; q < qubits; q++) applyGate(sv, 'h', q);
+	const milliseconds = now() - start;
+	let total = 0;
+	for (let i = 0; i < sv.dimension; i++) total += sv.re[i] * sv.re[i] + sv.im[i] * sv.im[i];
+	return {
+		qubits,
+		bytes: sv.dimension * 16,
+		milliseconds,
+		totalProbability: total,
+		eachProbability: sv.re[0] * sv.re[0] + sv.im[0] * sv.im[0]
+	};
 }
 
 export class SimulationEngine {

@@ -42,7 +42,9 @@
 	/* Typography (the fonts themselves are loaded by the site) */
 	--font-sans: 'Inter', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
 	--font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-	--font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+	/* IBM Plex Mono has no Greek, so π, θ and ψ come from Inter (whose Greek
+	   subset the site already loads) rather than a system font. */
+	--font-mono: 'IBM Plex Mono', Inter, ui-monospace, 'SFMono-Regular', monospace;
 	--text-small: 0.9rem;
 	--text-label: 0.8rem;
 

@@ -3,7 +3,7 @@
 // transferred (moved, not copied) back to the page.
 
 import { expose, transfer } from 'comlink';
-import { SimulationEngine, type SnapshotMode } from './engine.ts';
+import { SimulationEngine, stressTest, type SnapshotMode } from './engine.ts';
 import type { PostProcessOptions, ShorParameters } from '../algorithms/shor.ts';
 import type { Register } from '../core/state-vector.ts';
 
@@ -19,6 +19,7 @@ const api = {
 		const counts = engine.sample(index, reg, shots, seed);
 		return transfer(counts, [counts.buffer]);
 	},
+	stressTest: (qubits: number) => stressTest(qubits),
 	shorBatch: (
 		params: ShorParameters,
 		runs: number,
