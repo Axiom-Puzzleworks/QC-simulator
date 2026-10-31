@@ -43,6 +43,9 @@ jobs:
       - name: Unit tests with the 95% engine coverage gate
         run: npm run test:coverage
 
+      - name: Performance budgets (uninstrumented)
+        run: npm run test:perf
+
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 

@@ -253,12 +253,6 @@ describe('the N = 21 preset (t = 2m = 10)', () => {
 		}
 		expect(successes).toBeGreaterThan(25);
 	});
-
-	it('runs in well under a second', () => {
-		const start = performance.now();
-		runOrderFinding(params);
-		expect(performance.now() - start).toBeLessThan(1000);
-	});
 });
 
 describe('parameter validation', () => {
@@ -278,18 +272,5 @@ describe('parameter validation', () => {
 		]);
 		expect(() => modularMultiplicationTable(7, 17, 4)).toThrow(/does not fit/);
 		expect(() => modularMultiplicationTable(5, 15, 4)).toThrow(/no inverse/);
-	});
-});
-
-describe('performance', () => {
-	it('a 16-qubit Hadamard layer plus 50 controlled phases takes under 100 ms', async () => {
-		const { StateVector } = await import('../../../src/lib/quantum/core/state-vector.ts');
-		const { applyGate, applyPhase } = await import('../../../src/lib/quantum/core/gates.ts');
-		const sv = new StateVector(16);
-		const start = performance.now();
-		for (let q = 0; q < 16; q++) applyGate(sv, 'h', q);
-		for (let k = 0; k < 50; k++) applyPhase(sv, k % 16, 0.1 * k, [(k + 1) % 16]);
-		expect(performance.now() - start).toBeLessThan(100);
-		expect(Math.abs(sv.norm() - 1)).toBeLessThan(1e-12);
 	});
 });
