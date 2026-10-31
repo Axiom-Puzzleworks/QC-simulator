@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { modules } from '../../src/lib/quantum/modules';
 
-const paths = ['/', ...modules.map((m) => `/modules/${m.slug}/`)];
+const paths = ['/', ...modules.map((m) => `/modules/${m.slug}`)];
 
 for (const path of paths) {
 	test.describe(path, () => {
@@ -49,6 +49,6 @@ for (const path of paths) {
 }
 
 test('unknown paths return the 404 page', async ({ page }) => {
-	const response = await page.goto('/no-such-page/');
+	const response = await page.goto('/no-such-page');
 	expect(response?.status()).toBe(404);
 });

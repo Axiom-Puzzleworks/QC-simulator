@@ -116,7 +116,7 @@ The developer builds these in code against your design. Put them in `specs/`:
 - `specs/<id>.png` (at 2× the manifest size) or `specs/<id>.svg`: the mockup. If several frames are needed, place them side by side in one image, labelled.
 - `specs/<id>.md`: notes covering every state (default, hover, focus, active, disabled, empty, error), what changes on interaction, motion and its duration, the 375px mobile layout, and exact colours, sizes and spacing where they matter.
 
-The app shows your spec mockup inside the placeholder on the staging site, so reviewers see your design in context even before it is built.
+The app shows your spec mockup inside the placeholder when the sponsor runs the explorer locally, so your design can be seen in context even before it is built.
 
 ## 5. Canonical numbers
 
@@ -240,7 +240,7 @@ Do the work in this order. It matches when the developer needs each design.
 1. Before starting an item, set its `status` to `"in-progress"` in `manifest.json`.
 2. Work in `drafts/`. Nothing there is used by the app.
 3. When a draft is ready, move it to `assets/` or `specs/`, named by id, and set `status` to `"draft-for-review"`. Add alternative text and anything a reviewer should know to `notes`.
-4. The sponsor reviews drafts on the staging site, where they appear in place. Only the sponsor sets `"approved"`.
+4. The sponsor reviews drafts by running the explorer locally, where they appear in place. Only the sponsor sets `"approved"`.
 5. Record questions, assumptions and requirement problems in `QUESTIONS.md`, one heading per id.
 
 ## 8. Checklist for every deliverable

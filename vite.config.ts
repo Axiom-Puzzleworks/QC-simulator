@@ -20,7 +20,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// Standalone build: fully prerendered static files for a Render Static Site.
+			// Local build: fully prerendered static files, served by `npm run preview`.
 			// On a future move into the site repository this becomes the site's
 			// adapter-node, and the routes prerender under its sitewide default.
 			adapter: adapter({
@@ -34,7 +34,8 @@ export default defineConfig({
 			// Content security policy as a <meta> tag on every prerendered page, with a
 			// hash for SvelteKit's one inline bootstrap script, so no other inline
 			// script can run. Inline styles stay allowed for Svelte's style: directives.
-			// frame-ancestors cannot be set by <meta>; render.yaml sends it as a header.
+			// This protects the local build only; after the port the site sets its own
+			// headers (docs/PORTING.md section 3).
 			csp: {
 				mode: 'hash',
 				directives: {

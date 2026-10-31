@@ -1,6 +1,6 @@
-# ADR 001: Build standalone, in the Axiom-verity.com stack, on a Render static staging site
+# ADR 001: Build standalone in the Axiom-verity.com stack
 
-**Status:** Accepted
+**Status:** Accepted; decisions 3 and 4, and the Render header in decision 8, superseded by [ADR 003](003-publish-by-porting.md)
 **Date:** 2026-10-31
 **Deciders:** Sponsor (Bambleweenyltd), with Claude as implementer
 
@@ -20,21 +20,19 @@
 
 1. Build in this repository as a standalone SvelteKit project using the site's framework, versions and formatting conventions. All SvelteKit options live in `vite.config.ts`, as on the site.
 2. Use `@sveltejs/adapter-static` (3.x, the line compatible with SvelteKit 2) and prerender every page. On a future move into the site, this becomes the site's adapter-node with no route changes.
-3. Use trailing-slash URLs (`trailingSlash = 'always'`), so every page builds as `path/index.html` and any static host serves it without rewrite rules.
-4. Stage on a **Render Static Site** at Render's default URL, defined by `render.yaml`. No sub-domain.
+3. ~~Use trailing-slash URLs.~~ Superseded by ADR 003: no trailing slash, matching the site.
+4. ~~Stage on a Render Static Site.~~ Superseded by ADR 003: no hosted staging; publish by porting into the site repository.
 5. Copy the site's design tokens into `src/lib/quantum/tokens.css` rather than importing them, so this repository never depends on the site repository.
 6. Keep every piece of simulator code under `src/lib/quantum`, so a future move is one folder plus a few route files.
 7. Make no network request after page load and use no database, server or secret. The end-to-end tests fail if any page contacts another host.
-8. Use a hash-based content security policy written by SvelteKit as a `<meta>` tag, plus `frame-ancestors 'none'` as a Render header.
+8. Use a hash-based content security policy written by SvelteKit as a `<meta>` tag in the local build. (The Render header part is superseded by ADR 003; after the port the site applies its own headers.)
 
 ## Consequences
 
-- A future publication is a route copy into the site's `/labs` section, not a port or an iframe. The integration-readiness review in phase 7 checks this.
+- A future publication copies folders into the site's `/labs` section: no rewrite and no iframe. The port rehearsal in phase 7 checks this ([PORTING.md](../PORTING.md)).
 - The simulator's Svelte, SvelteKit and Vite versions must be re-checked against the site's before any move.
 - The site has no test runner; this repository keeps its own Vitest and Playwright suites, which would not move with the code.
-- Trailing-slash URLs differ from the site's default. On a move, the routes adopt the site's setting; nothing else depends on it.
-- Node.js: `.nvmrc` pins 26.13.0 (active LTS, released 28 October 2026), used by local development, CI and Render; `engines` sets a floor of 26.12.1, the first Node 26 release with the 20-21 October 2026 security fixes. The site's `package.json` declares only Node 20 or later, so before any move into the site, its Render service's Node version must be checked against the current security release.
-- To verify at first deploy: that Render serves `404.html` for unknown paths, and that `autoDeployTrigger: checksPass` waits for the GitHub CI workflow.
+- Node.js: `.nvmrc` pins 26.13.0 (active LTS, released 28 October 2026), used by local development and CI; `engines` sets a floor of 26.12.1, the first Node 26 release with the 20-21 October 2026 security fixes. The site's `package.json` declares only Node 20 or later, so before any move into the site, its Render service's Node version must be checked against the current security release.
 
 ## Alternatives considered
 

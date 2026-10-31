@@ -22,9 +22,9 @@ The sponsor will use a separate Claude Cowork session to create all the visual a
 
 ## Consequences
 
-- Placeholders appear on staging until artwork arrives, so reviewers always see the full layout.
+- Placeholders appear in the local build until artwork arrives, so the full layout is always visible.
 - Interactive visuals (the state grid, histogram, circuit, Bloch sphere and so on) are designed by Cowork but built by the developer in Svelte. The mockups are the design reference, not the shipped component.
-- Spec mockups in `visuals/specs/` are bundled into the staging build so reviewers can see them. Before any publication they should be excluded; the phase 7 integration-readiness review checks this.
+- Spec mockups in `visuals/specs/` are bundled into the local build so they can be reviewed in place. They are never ported to the site (docs/PORTING.md section 3).
 
 ## Alternatives considered
 

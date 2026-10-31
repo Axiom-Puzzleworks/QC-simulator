@@ -1,4 +1,4 @@
-# Staging build of Quantum Threat Explorer. Not for indexing until published
-# under Axiom-verity.com.
+# Local build of Quantum Threat Explorer. Not ported to Axiom-verity.com,
+# which has its own robots.txt (docs/PORTING.md section 3).
 User-agent: *
 Disallow: /

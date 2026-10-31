@@ -4,7 +4,7 @@
 // - visuals/assets/<id>.<ext> is a finished, shippable asset (delivery "asset").
 // - visuals/specs/<id>.<ext> is a design mockup for an interactive component the
 //   developer will build (delivery "spec"). It is shown inside the placeholder
-//   on staging so reviewers can see the intended design.
+//   in the local build so the sponsor can see the intended design in place.
 //
 // Nothing here runs a network request: Vite resolves every file at build time.
 

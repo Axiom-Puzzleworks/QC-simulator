@@ -50,7 +50,7 @@
 			Quantum Threat Explorer is a learning aid. It runs a classical simulation of a small,
 			noise-free quantum computer in your browser and sends nothing anywhere.
 		</p>
-		<p class="mono">Staging build · not yet published on Axiom-verity.com</p>
+		<p class="mono">Local build · not yet published on Axiom-verity.com</p>
 	</div>
 </footer>
 
