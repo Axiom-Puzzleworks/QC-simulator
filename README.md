@@ -46,7 +46,7 @@ npm run content:check  # lesson rules: no {@html}, known citations, board summar
 npm run format         # apply Prettier
 ```
 
-The pre-commit hook runs lint, the visuals check and the unit tests.
+The pre-commit hook runs lint, the visuals and content checks, and the unit tests. The pre-push hook runs `npm run verify`: everything CI would run, including the end-to-end tests.
 
 ## Build and publish
 
@@ -55,7 +55,7 @@ npm run build          # production build in build/
 npm run preview        # serve that build locally, exactly as it would be served
 ```
 
-This repository deploys nothing. GitHub Actions checks every push. Publishing is a port of the code into the `axiomverity` repository, described in [docs/PORTING.md](docs/PORTING.md) and decided in [ADR 003](docs/adr/003-publish-by-porting.md). There is no server, database or secret.
+This repository deploys nothing. To save paid GitHub Actions minutes, CI does not run on push: the pre-push hook runs the same checks locally. CI runs only on pull requests that change code, or by hand (`gh workflow run CI`). Publishing is a port of the code into the `axiomverity` repository, described in [docs/PORTING.md](docs/PORTING.md) and decided in [ADR 003](docs/adr/003-publish-by-porting.md). There is no server, database or secret.
 
 ## Project rules
 

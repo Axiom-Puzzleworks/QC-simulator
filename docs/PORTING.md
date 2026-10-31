@@ -9,7 +9,7 @@ There are two repositories and one deployment pipeline.
 
 | Repository                | Role                                                                                 | Deploys?                                                                                      |
 | ------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `QC-simulator` (this one) | The build environment. All development, testing and review happen here, run locally. | No. CI checks every push; nothing is hosted.                                                  |
+| `QC-simulator` (this one) | The build environment. All development, testing and review happen here, run locally. | No. Every push is verified locally first; nothing is hosted.                                  |
 | `axiomverity`             | The live site.                                                                       | Yes. A push to its `main` is built and published to axiom-verity.com automatically by Render. |
 
 So publishing the explorer means one thing: **porting its code into the `axiomverity` repository and merging to `main`.** No separate hosting, staging service, database or Render configuration is needed. The site's existing Render service, which already prerenders static pages, serves the explorer's pages like any other page.

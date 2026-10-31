@@ -1,9 +1,18 @@
 name: CI
 
+# GitHub Actions minutes are paid for on this private repository, so CI does
+# not run on every push. The same checks run locally before every push
+# (.husky/pre-push runs `npm run verify`), so main is always verified. This
+# workflow runs only:
+#   - on a pull request that changes code (documentation-only changes skip it);
+#   - by hand, from the Actions tab or `gh workflow run CI`.
 on:
   pull_request:
-  push:
-    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'visuals/**'
+      - '**/*.md'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -49,8 +58,22 @@ jobs:
       - name: Performance budgets (uninstrumented)
         run: npm run test:perf
 
+      # Cache the browser download between runs; only the system libraries are
+      # installed each time.
+      - name: Cache Playwright browser
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
       - name: Install Playwright browser
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
+
+      - name: Install Playwright system libraries
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
 
       - name: End-to-end, prerender, isolation and accessibility tests
         run: npm run test:e2e
@@ -61,11 +84,4 @@ jobs:
         with:
           name: playwright-report
           path: playwright-report
-          retention-days: 7
-
-      - name: Upload static build
-        uses: actions/upload-artifact@v7
-        with:
-          name: static-build
-          path: build
           retention-days: 7

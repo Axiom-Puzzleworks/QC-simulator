@@ -19,6 +19,7 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"test": "npm run test:unit && npm run test:e2e",
+		"verify": "npm run check && npm run lint && npm run visuals:check && npm run content:check && npm run test:coverage && npm run test:perf && npm run test:e2e",
 		"test:unit": "vitest run",
 		"test:unit:watch": "vitest",
 		"test:e2e": "playwright test --project=chromium",

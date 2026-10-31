@@ -1,7 +1,7 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { mdsvex } from 'mdsvex';
-import { mathsPreprocessor } from './src/lib/quantum/build/maths';
+import { mathsPreprocessor } from './src/lib/quantum/build/maths.ts';
 import { defineConfig } from 'vitest/config';
 
 // All SvelteKit configuration lives here, as in the Axiom-verity.com site:
