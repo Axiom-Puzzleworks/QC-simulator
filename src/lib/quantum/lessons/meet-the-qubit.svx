@@ -1,0 +1,98 @@
+<script>
+	import BoardSummary from './components/BoardSummary.svelte';
+	import Maths from './components/Maths.svelte';
+	import SelfCheck from './components/SelfCheck.svelte';
+	import Takeaway from './components/Takeaway.svelte';
+	import BlochSphere from '../viz/BlochSphere.svelte';
+	import InterferenceDemo from './qubit/InterferenceDemo.svelte';
+	import EntanglementDemo from './qubit/EntanglementDemo.svelte';
+</script>
+
+<BoardSummary>
+
+A quantum computer is not a faster ordinary computer. Its bits, called qubits, hold a weighted mix of 0 and 1, and the weights can cancel each other out. That cancelling, called interference, is the only reason a quantum computer can do anything an ordinary one cannot.
+
+Remember one sentence from this module: a quantum algorithm arranges for wrong answers to cancel and right answers to reinforce.
+
+</BoardSummary>
+
+## A bit is a switch; a qubit is a direction
+
+An ordinary bit is 0 or 1, like a light switch. A qubit is described by a direction: an arrow from the centre of a sphere to its surface. Straight up is 0. Straight down is 1. Everything in between is a mix of the two, and the arrow's angle around the sphere is its phase, which matters later.
+
+Drag the gold handle, use the arrow keys, or pick a named state. The bars show how likely each result is.
+
+<BlochSphere />
+
+## Measuring gives one answer, at random
+
+Press Measure. You get 0 or 1, never anything in between, and the arrow snaps to that pole: measuring destroyed the mix. The weights only tell you the odds. To see them, you need many identical qubits, which is what "Measure 100 copies" does.
+
+This is why a quantum computer cannot simply read out every answer it holds. One measurement gives one answer.
+
+## Interference: the trick that matters
+
+Here a qubit is split into two paths, one path is delayed, and the paths are recombined. When the two paths are in step they reinforce, and the outcome is always 0. Move the slider to "Opposite" and they cancel: outcome 0 becomes impossible, although each path on its own could produce it.
+
+<InterferenceDemo />
+
+No ordinary coin can do that: probabilities only ever add up. Amplitudes can cancel. Shor's algorithm, in module 5, is a carefully built interference pattern that leaves the factors of a number as the only loud note.
+
+## Entanglement: two qubits, one answer
+
+Two qubits can be linked so that each is a fair coin on its own, yet they always agree. Measure the entangled pair a hundred times, then switch to two independent coins and compare.
+
+<EntanglementDemo />
+
+Entanglement is what lets a register of qubits hold patterns across all of its bits at once, like the paired columns of the Shor grid in module 5.
+
+<Maths>
+
+**Amplitudes.** A qubit's state is \(|\psi\rangle = \alpha|0\rangle + \beta|1\rangle\) with complex amplitudes \(\alpha, \beta\) and \(|\alpha|^2 + |\beta|^2 = 1\). On the Bloch sphere, \(\alpha = \cos\frac{\theta}{2}\) and \(\beta = e^{i\varphi}\sin\frac{\theta}{2}\): \(\theta\) is the angle from \(|0\rangle\), \(\varphi\) the phase.
+
+**The Born rule.** Measuring gives 0 with probability \(|\alpha|^2\) and 1 with probability \(|\beta|^2\), and leaves the qubit in the state it reported.
+
+**The Hadamard gate** makes the even mix and, applied twice, undoes it:
+
+\[ H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \qquad H|0\rangle = \frac{|0\rangle + |1\rangle}{\sqrt{2}}. \]
+
+**Interference.** The demo runs \(H\), then the phase gate \(P(\varphi) = \mathrm{diag}(1, e^{i\varphi})\), then \(H\). The amplitude of outcome 0 is \(\frac{1 + e^{i\varphi}}{2}\), so
+
+\[ P(0) = \cos^2\frac{\varphi}{2}, \]
+
+which is 1 when \(\varphi = 0\) and exactly 0 when \(\varphi = \pi\): the two contributions cancel.
+
+**Entanglement.** \(H\) on qubit 0 followed by CNOT gives the Bell state
+
+\[ \frac{|00\rangle + |11\rangle}{\sqrt{2}}, \]
+
+which cannot be written as one qubit's state times the other's. Labels such as \(|10\rangle\) list qubit 1 first, then qubit 0.
+
+</Maths>
+
+<SelfCheck
+	question="What gives a quantum computer its advantage, for the problems where it has one?"
+	options={[
+		{
+			label: 'It tries every possible answer at once and reads them all out.',
+			explanation: 'It can hold many possibilities at once, but a measurement returns only one, at random. Holding them is not the advantage.'
+		},
+		{
+			label: 'Interference: wrong answers cancel, right answers reinforce.',
+			correct: true,
+			explanation: 'Amplitudes can cancel, which probabilities never can. A quantum algorithm is a way of arranging that cancellation so the useful answer is the likely one.'
+		},
+		{
+			label: 'Its processor runs at a much higher clock speed.',
+			explanation: 'Quantum gates are, if anything, slower than ordinary logic. The advantage comes from what a gate can do, not how fast it runs.'
+		}
+	]}
+/>
+
+<Takeaway>
+
+Be wary of any claim that a quantum computer "tries every answer at once". It holds many possibilities at once, but it can only report one. The power comes from interference, which only works for problems with a special structure, such as the hidden rhythm behind RSA.
+
+That is why quantum computers threaten some cryptography badly and leave most ordinary computing untouched.
+
+</Takeaway>

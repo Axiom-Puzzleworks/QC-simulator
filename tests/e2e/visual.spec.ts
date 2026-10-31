@@ -49,3 +49,10 @@ test('phase wheel, bars and histogram', async ({ page }) => {
 	const histogram = page.locator('.qte-chart', { hasText: 'Measuring the counting register' });
 	await expect(histogram).toHaveScreenshot('histogram-predicted.png', options);
 });
+
+test('Bloch sphere, default state', async ({ page }) => {
+	const bloch = page.locator('.qte-bloch');
+	await bloch.scrollIntoViewIfNeeded();
+	await expect(bloch.locator('#qte-bloch-readout')).toContainText('θ = 60°');
+	await expect(bloch).toHaveScreenshot('bloch-default.png', options);
+});

@@ -108,7 +108,7 @@ test('the grid reads out cells from the keyboard', async ({ page }) => {
 	await openGallery(page);
 	await playhead(page).focus();
 	await page.keyboard.press('End');
-	await page.getByRole('application').focus();
+	await page.getByRole('application', { name: /Joint state/ }).focus();
 	for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
 	await page.keyboard.press('ArrowDown');
 	await expect(page.locator('.qte-readout')).toHaveText(

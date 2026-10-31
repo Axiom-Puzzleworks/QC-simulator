@@ -44,7 +44,13 @@
 	// On the server (prerendering) draw the data itself: animation is a browser
 	// concern, and the prerendered HTML must show the real state.
 	const onServer = typeof window === 'undefined';
-	let shown = $derived(onServer ? { probabilities, phases } : tween.current);
+	// While the tween catches up with a change of size (a different number of
+	// qubits), draw the new data directly rather than index past the old arrays.
+	let shown = $derived(
+		onServer || tween.current.probabilities.length !== probabilities.length
+			? { probabilities, phases: phases }
+			: tween.current
+	);
 	let peak = $derived(Math.max(1e-12, ...Array.from(probabilities.slice(0, 1 << 16))));
 	let strength = (p: number): number => Math.sqrt(Math.min(1, p / peak));
 

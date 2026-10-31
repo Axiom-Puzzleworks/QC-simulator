@@ -13,7 +13,7 @@ This repository is the local build environment: everything is developed, tested 
 
 ## Status
 
-Phases 0 to 3 are complete. The simulation engine reproduces every number in the specification and runs in a Web Worker. Module 5, "Breaking the key", is built end to end: an eight-stage walkthrough of Shor's algorithm from superposition to decrypting the intercepted message, with honest failures, a choice of base, a 100-run batch and an N = 21 option. The other modules show placeholders. Phase 4 builds the qubit and circuit modules.
+Phases 0 to 4 are complete. The simulation engine reproduces every number in the specification and runs in a Web Worker. Three modules are built end to end: module 3, "Meet the qubit" (Bloch sphere, measurement, interference, entanglement), module 4, "Building circuits" (a gate playground with three checked tasks), and module 5, "Breaking the key" (Shor's algorithm from superposition to decrypting the message). The other modules show placeholders. Phase 5 builds the Grover module.
 
 ```sh
 npm run shor                 # break the specification's toy RSA key on the command line

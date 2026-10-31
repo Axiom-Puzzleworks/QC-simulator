@@ -165,6 +165,20 @@ Tasks:
 
 **Milestone M4:** modules 3 to 5 complete.
 
+**Phase 4 status (31 October 2026): M4 met.** Modules 3, 4 and 5 are complete apart from final prose review and Cowork artwork. Differences from the task list:
+
+- **Bloch sphere.** An orthographic projection in the textbook orientation, with tested geometry: projection and its exact inverse for dragging live in `viz/bloch.ts`. It can be dragged, moved with the arrow keys, or set from five named states. "Measure" visibly collapses the state, with a Restore button; "Measure 100 copies" shows the probabilities emerging.
+- **Interference.** The demo runs H, then P(φ), then H in the simulator, alongside two waves and their sum. At "Opposite" the outcome-0 probability is exactly 0.
+- **Entanglement.** The Bell pair is compared with two independent coins. 100 measured pairs agree 100 times, against about half for the coins.
+- **Gate playground.** Gates are placed by drag-and-drop, or by choosing a gate then a wire, which also covers touch and keyboard. Two-qubit gates (CNOT, CZ, SWAP) ask for control then target. There are undo, redo and clear, a list of steps with remove buttons, a playhead to inspect earlier states, free play on 1 to 4 qubits, and three tasks checked against the final state. The logic is a pure model (`lessons/playground/model.ts`) tested on its own, including near misses for each task. The measure gate was left out: measurement is covered in modules 3 and 5.
+- **A real bug found by the tests:** when the number of qubits changed, the animated charts briefly drew the new number of bars from the old data, producing invalid values. Both animated charts now draw new data directly while the animation catches up.
+
+| Check            | Result                                                                                                                                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests       | 15 new: Bloch geometry, playground model and tasks, and server rendering of every new component and both lessons                                                                                                                   |
+| End-to-end tests | 9 new: presets, keys, a real mouse drag on the sphere, measurement and restore, the interference slider, entanglement, all three tasks by click and by drag-and-drop, free play with the playhead, and accessibility on both pages |
+| Visual baselines | the Bloch sphere added (local only)                                                                                                                                                                                                |
+
 ### Phase 5 — Grover module (weeks 10 to 11)
 
 **Goal:** module 6.

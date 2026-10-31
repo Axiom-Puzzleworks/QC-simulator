@@ -1,0 +1,70 @@
+<script>
+	import BoardSummary from './components/BoardSummary.svelte';
+	import Maths from './components/Maths.svelte';
+	import SelfCheck from './components/SelfCheck.svelte';
+	import Takeaway from './components/Takeaway.svelte';
+	import GatePlayground from './playground/GatePlayground.svelte';
+</script>
+
+<BoardSummary>
+
+Every quantum program is a circuit: qubits as horizontal wires, operations called gates placed along them, and a measurement at the end. A handful of gate types is enough to build anything, including Shor's algorithm.
+
+This module lets you build small circuits yourself. It takes three minutes, and it makes the circuit in module 5 readable.
+
+</BoardSummary>
+
+## Wires, gates and time
+
+Read a circuit from left to right. Each wire is one qubit, starting at 0. Each box is a gate acting on that qubit. A dot joined by a line to another gate means "only if this qubit is 1": a controlled gate, which is how qubits affect each other and become entangled.
+
+Try the three tasks. Choose a gate, then the wire to put it on, or drag a gate onto a wire. Two-qubit gates ask for the control wire first, then the target. The bars show the state after your circuit; drag the gold playhead to see it at any earlier point.
+
+<GatePlayground />
+
+## What the tasks show
+
+The fair coin is one Hadamard gate: the even mix from module 3. The entangled pair is a Hadamard followed by a controlled NOT: the coin decides whether the second qubit is flipped, so the two always agree. Measuring 11 every time needs no quantum effect at all: two NOT gates, exactly as on an ordinary computer.
+
+Real quantum programs are the same thing at scale. Shor's circuit in module 5 uses these gates, plus one large block that multiplies numbers.
+
+<Maths>
+
+**Gates are matrices.** A single-qubit gate is a \(2 \times 2\) unitary matrix. For example
+
+\[ X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \quad S = \begin{pmatrix} 1 & 0 \\ 0 & i \end{pmatrix}, \quad T = \begin{pmatrix} 1 & 0 \\ 0 & e^{i\pi/4} \end{pmatrix}. \]
+
+**Many qubits.** \(n\) qubits are described by \(2^n\) amplitudes, one per pattern of bits. This simulator numbers the patterns so that qubit \(k\) counts \(2^k\). A gate on qubit \(k\) never builds a \(2^n \times 2^n\) matrix: it updates each pair of amplitudes whose patterns differ only in bit \(k\),
+
+\[ \begin{pmatrix} a'_{j} \\ a'_{j + 2^k} \end{pmatrix} = \begin{pmatrix} u_{00} & u_{01} \\ u_{10} & u_{11} \end{pmatrix} \begin{pmatrix} a_{j} \\ a_{j + 2^k} \end{pmatrix} \]
+
+for every \(j\) with bit \(k\) clear. A controlled gate does the same, only for patterns where the control bit is 1.
+
+**Why circuits cannot be undone by looking.** Every gate is unitary, so it can be reversed by running its inverse. Measurement is the one irreversible step.
+
+</Maths>
+
+<SelfCheck
+	question="Which circuit makes two qubits that always give the same measurement, although each one alone is a fair coin?"
+	options={[
+		{
+			label: 'A Hadamard on each qubit.',
+			explanation: 'That makes two independent coins: they agree only about half the time.'
+		},
+		{
+			label: 'A Hadamard on one qubit, then a controlled NOT onto the other.',
+			correct: true,
+			explanation: 'The first qubit is a fair coin and decides whether the second is flipped, so the two always match. That is entanglement.'
+		},
+		{
+			label: 'A NOT gate on each qubit.',
+			explanation: 'That makes both qubits 1 every time: they agree, but neither is a coin.'
+		}
+	]}
+/>
+
+<Takeaway>
+
+A quantum program is not magic: it is a list of gates, each a precise mathematical operation that a specialist can check. When a vendor or researcher makes a claim about a quantum algorithm, the circuit is the evidence to ask for.
+
+</Takeaway>

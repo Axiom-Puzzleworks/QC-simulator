@@ -12,6 +12,7 @@
 	import { randomSeed } from '$lib/quantum/core/measure';
 	import { StateVector } from '$lib/quantum/core/state-vector';
 	import AmplitudeBars from '$lib/quantum/viz/AmplitudeBars.svelte';
+	import BlochSphere from '$lib/quantum/viz/BlochSphere.svelte';
 	import CircuitDiagram from '$lib/quantum/viz/CircuitDiagram.svelte';
 	import Histogram from '$lib/quantum/viz/Histogram.svelte';
 	import PhaseWheel from '$lib/quantum/viz/PhaseWheel.svelte';
@@ -173,6 +174,10 @@
 				>Clear</button
 			>
 		</div>
+
+		<section class="panel" aria-label="Bloch sphere">
+			<BlochSphere />
+		</section>
 
 		<AmplitudeBars
 			title="Canvas path: a random 10-qubit state (1,024 amplitudes)"

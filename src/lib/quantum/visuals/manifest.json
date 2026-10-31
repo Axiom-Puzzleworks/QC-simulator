@@ -303,7 +303,7 @@
 				"P(0) and P(1) bars"
 			],
 			"status": "placeholder",
-			"notes": "Orthographic projection; must work as flat SVG."
+			"notes": "Orthographic projection; must work as flat SVG. A first working version is built (phase 4): see modules 3 and 4 when running locally. Your design refines it; keep what it must show."
 		},
 		{
 			"id": "m3-interference",
@@ -321,7 +321,7 @@
 				"Cancel state and reinforce state"
 			],
 			"status": "placeholder",
-			"notes": "This is the single most important idea for LO4. Clarity over decoration."
+			"notes": "This is the single most important idea for LO4. Clarity over decoration. A first working version is built (phase 4): see modules 3 and 4 when running locally. Your design refines it; keep what it must show."
 		},
 		{
 			"id": "m3-entanglement",
@@ -356,7 +356,7 @@
 				"Undo, redo, reset"
 			],
 			"status": "placeholder",
-			"notes": "Must also work at 375px wide (palette becomes a tap-to-place sheet)."
+			"notes": "Must also work at 375px wide (palette becomes a tap-to-place sheet). A first working version is built (phase 4): see modules 3 and 4 when running locally. Your design refines it; keep what it must show."
 		},
 		{
 			"id": "m5-stage-strip",

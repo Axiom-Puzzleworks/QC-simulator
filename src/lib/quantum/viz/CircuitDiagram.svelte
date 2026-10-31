@@ -124,7 +124,7 @@
 	let valueText = $derived(
 		afterOp < 0
 			? 'Before the first operation'
-			: `After operation ${afterOp + 1} of ${n}${currentStage ? `, in ${currentStage.title}` : ''}`
+			: `After operation ${afterOp + 1} of ${n}${currentStage?.title ? `, in ${currentStage.title}` : ''}`
 	);
 </script>
 
