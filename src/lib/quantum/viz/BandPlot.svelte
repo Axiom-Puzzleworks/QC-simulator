@@ -36,6 +36,12 @@
 		observed?: ArrayLike<number>;
 		/** Text above each observed line, such as its count. */
 		observedLabel?: (i: number) => string;
+		/** A caret and label under one band, such as "the right key". */
+		marker?: { index: number; text: string };
+		/** A bracket with a label across the plot, such as "every key equal". */
+		bracket?: string;
+		/** Label every k-th band, instead of as many as fit. */
+		labelEvery?: number;
 		tip: (i: number) => Tip;
 		/** Where the phone readout starts: the most likely mark. */
 		start: number;
@@ -54,6 +60,9 @@
 		binary,
 		observed,
 		observedLabel,
+		marker,
+		bracket,
+		labelEvery,
 		tip,
 		start
 	}: Props = $props();
@@ -76,6 +85,7 @@
 	// Outcome labels: every k-th band, the smallest power of two that fits;
 	// at least every 4th on a phone (the style sheet's 0, 4, 8, 12).
 	let labelStep = $derived.by(() => {
+		if (labelEvery && band * labelEvery >= 24) return labelEvery;
 		const widest = Math.max(...Array.from({ length: Math.min(n, 64) }, (_, i) => label(i).length));
 		let k = phone && n > 4 ? 4 : 1;
 		while (k < n && band * k < widest * MONO_12 + 6) k *= 2;
@@ -91,7 +101,7 @@
 		return gap * band >= w && lit.length > 0 ? possible : () => false;
 	});
 	let anyBinary = $derived(Array.from({ length: n }, (_, i) => binaryShown(i)).some(Boolean));
-	let H = $derived(BASE + (anyBinary ? 42 : 26));
+	let H = $derived(BASE + (anyBinary ? 42 : 26) + (marker ? 30 : 0));
 
 	let active: number | undefined = $state();
 	let shownIndex = $derived(active ?? (phone ? start : undefined));
@@ -101,7 +111,8 @@
 		const v = values[i];
 		if (!(v > 0)) return '';
 		const x = cx(i) - barW / 2;
-		const yTop = y(v);
+		// Any bar with probability above 0 is at least 1 px high (chart style sheet).
+		const yTop = Math.min(y(v), BASE - 1);
 		const h = BASE - yTop;
 		const r = Math.min(2, barW / 4, h);
 		return `M${x},${BASE}V${yTop + r}Q${x},${yTop} ${x + r},${yTop}H${x + barW - r}Q${x + barW},${yTop} ${x + barW},${yTop + r}V${BASE}Z`;
@@ -221,6 +232,21 @@
 				{/if}
 			{/each}
 			<line class="qte-baseline" x1={gutter} x2={gutter + plotW} y1={BASE} y2={BASE} />
+			{#if bracket}
+				{@const by = Math.min(...Array.from({ length: n }, (_, i) => y(values[i] ?? 0))) - 14}
+				{@const mid = gutter + plotW / 2}
+				<path
+					class="qte-bracket"
+					d="M{gutter + 4},{by + 5} V{by} H{mid - 60} M{mid + 60},{by} H{gutter + plotW - 4} V{by +
+						5}"
+				/>
+				<text class="qte-bracket-label" x={mid} y={by + 4}>{bracket}</text>
+			{/if}
+			{#if marker}
+				{@const my = BASE + (anyBinary ? 42 : 26)}
+				<path class="qte-marker" d="M{cx(marker.index)},{my - 6} l4,6 h-8 Z" />
+				<text class="qte-marker-label" x={cx(marker.index)} y={my + 12}>{marker.text}</text>
+			{/if}
 		</svg>
 		{#if current && !phone}
 			<div class="qte-tip" style={tipStyle} aria-hidden="true">
@@ -325,6 +351,24 @@
 		paint-order: stroke;
 		stroke: var(--surface);
 		stroke-width: 3px;
+	}
+
+	.qte-bracket {
+		fill: none;
+		stroke: var(--navy);
+		stroke-width: 1;
+	}
+
+	.qte-bracket-label,
+	.qte-marker-label {
+		font-family: var(--font-sans);
+		font-size: 12px;
+		fill: var(--text);
+		text-anchor: middle;
+	}
+
+	.qte-marker {
+		fill: var(--text);
 	}
 
 	.qte-hover {

@@ -18,7 +18,7 @@ test('prerendered HTML has each lesson and its default numbers', async ({ reques
 	expect(await html('locks-made-of-numbers')).toContain('617');
 	const m2 = await html('your-own-tiny-rsa-key');
 	expect(m2).toContain('343 = 22 × 15 + 13');
-	expect(m2).toContain('d = 3');
+	expect(m2).toContain('3 × 3 = 9 = 1 mod 8');
 	const m7 = await html('the-scale-wall');
 	expect(m7).toContain('256 MB');
 	expect(m7).toContain('You are here: 4 KB');
@@ -38,7 +38,7 @@ test('module 1: splitting the product by trial division', async ({ page }) => {
 	await page.getByLabel('First prime').selectOption('11');
 	await page.getByLabel('Second prime').selectOption('13');
 	await expect(page.locator('.qte-product')).toHaveText('143');
-	await page.getByRole('button', { name: 'Now split 143 back into its primes' }).click();
+	await page.getByRole('button', { name: 'Now split 143 back' }).click();
 	await expect(page.locator('.qte-reverse')).toContainText(
 		'Found after 10 divisions: 143 = 11 × 13.'
 	);
@@ -48,7 +48,7 @@ test('module 2: build a key, then encrypt 2 by hand', async ({ page }) => {
 	const errors: string[] = [];
 	page.on('pageerror', (e) => errors.push(e.message));
 	await page.goto(`${EXPLORER}/your-own-tiny-rsa-key`);
-	await expect(page.locator('.qte-key-panel')).toContainText('d = 3');
+	await expect(page.locator('.qte-key-panel')).toContainText('3 × 3 = 9 = 1 mod 8');
 	const answer = page.getByLabel(/What is C\?/);
 	await answer.fill('5');
 	await page.getByRole('button', { name: 'Check' }).click();
@@ -60,8 +60,9 @@ test('module 2: build a key, then encrypt 2 by hand', async ({ page }) => {
 	// A different key: p = 5, q = 11 gives N = 55, phi = 40, and e = 3 gives d = 27.
 	await page.getByLabel('Prime p').selectOption('5');
 	await page.getByLabel('Prime q').selectOption('11');
-	await expect(page.locator('.qte-key-panel')).toContainText('N = 5 × 11 = 55');
-	await expect(page.locator('.qte-key-panel')).toContainText('d = 27');
+	await expect(page.locator('.qte-key-panel')).toContainText('N = 5 × 11');
+	await expect(page.locator('.qte-key-panel')).toContainText('55');
+	await expect(page.locator('.qte-key-panel')).toContainText('3 × 27 = 81 = 1 mod 40');
 	expect(errors).toEqual([]);
 });
 

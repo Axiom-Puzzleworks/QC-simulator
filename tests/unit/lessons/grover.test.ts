@@ -21,30 +21,33 @@ describe('module 6 on the server', () => {
 		expect(body).toContain('0000 → 0001');
 		expect(body).toContain('1001 → 0000');
 		expect(body).toContain('Toy-4 is a teaching cipher with a 4-bit block. It is not AES.');
-		expect(body).toContain('Grover iterations: 0 of a best 6');
+		expect(body).toContain('0 of 13 · the peak is at 6');
 		expect(body).toContain('1.56%');
-		expect(body).toContain('64 basis states, 64 with any probability');
+		expect(body).toContain('64 keys, all equal: each has probability 1/64 (1.56%).');
+		expect(body).toContain('every key equal');
+		expect(body).toContain('the right key');
+		expect(body).toContain('32 tries on average');
 	});
 
-	it('the rotation view after 6 of 64: 93.3 degrees, 14.4 per iteration', () => {
+	it('the rotation view at the peak and past it, with no angles printed', () => {
 		const body = text(render(GroverRotation, { props: { N: 64, iterations: 6 } }).body);
-		expect(body).toContain('93.3°');
-		expect(body).toContain('14.4°');
-		// Six is the best count: within half a step of 90 degrees, so not "past" it.
-		expect(body).not.toContain('past the answer');
+		expect(body).toContain('Right key 99.7%');
+		expect(body).toContain('At iteration 6 it is almost straight up.');
+		expect(body).toContain('the answer');
+		expect(body).toContain('everything else');
+		expect(body).not.toContain('°');
 		const after = text(render(GroverRotation, { props: { N: 64, iterations: 8 } }).body);
-		expect(after).toContain('122.');
-		expect(after).toContain('It has now turned past the answer.');
+		expect(after).toContain(
+			'2 steps further it has passed the answer, and the chance falls back to 71.8%.'
+		);
 	});
 
-	it('effective strength: the toy key, AES-128 and AES-256', () => {
-		const body = text(render(EffectiveBits, { props: { keyBits: 6 } }).body);
-		expect(body).toContain('6 → 3 bits');
+	it('effective strength: AES-128 and AES-256 on one scale, with the caveat', () => {
+		const body = text(render(EffectiveBits, { props: {} }).body);
 		expect(body).toContain('128 → 64 bits');
 		expect(body).toContain('256 → 128 bits');
-		expect(body).toContain('2^127');
-		expect(body).toContain('about 2^128');
-		expect(body).toContain('585 years');
+		expect(body).toContain('still considered safe');
+		expect(body).toContain('Grover does not parallelise cheaply.');
 	});
 
 	it('the lesson has its board summary, maths, self-check and takeaway', () => {

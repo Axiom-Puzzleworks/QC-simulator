@@ -13,6 +13,7 @@
 	  PageUp/Down previous or next stage boundary
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { opQubits, type Circuit, type GateOp } from '../core/circuit';
 
@@ -27,9 +28,33 @@
 		emptyText?: string;
 		/** Qubits measured at the end, drawn as meters in a final column. */
 		measure?: readonly number[];
+		/** Buttons beside the title, such as Undo, Redo and Reset. */
+		tools?: Snippet;
+		/**
+		 * Drop targets in the next column on every wire (the gate playground):
+		 * click, Enter or a dropped gate places there. `pending` is a wire already
+		 * chosen as a control, previewed as a navy dot.
+		 */
+		targets?: {
+			pending?: number;
+			onwire: (wire: number) => void;
+			ondrop: (event: DragEvent, wire: number) => void;
+		};
+		/** Makes placed gates focusable; Delete or Backspace removes the focused one. */
+		onremove?: (index: number) => void;
 	};
 
-	let { circuit, afterOp, onseek, title = 'Circuit', emptyText, measure }: Props = $props();
+	let {
+		circuit,
+		afterOp,
+		onseek,
+		title = 'Circuit',
+		emptyText,
+		measure,
+		tools,
+		targets,
+		onremove
+	}: Props = $props();
 
 	const CELL = 40; // gate column and wire pitch
 	const BLOCK = 56; // register-block column
@@ -59,7 +84,15 @@
 	});
 	/** The measurement column, after the last operation. */
 	let measureX = $derived(measure?.length ? columns.end + (n ? STAGE_GAP : 0) : undefined);
-	let W = $derived((measureX === undefined ? columns.end : measureX + CELL) + 24);
+	/** Centre of the drop-target column, after the last operation. */
+	let targetX = $derived((n ? columns.end + 8 : PAD) + CELL / 2);
+	let W = $derived(
+		Math.max(
+			(measureX === undefined ? columns.end : measureX + CELL) + 24,
+			targets ? targetX + CELL : 0
+		)
+	);
+	let overWire: number | undefined = $state();
 	let H = $derived(TOP + circuit.qubits * CELL + 14);
 	let wire = (q: number): number => TOP + q * CELL + CELL / 2;
 	let centre = (i: number): number => (columns.starts[i] + columns.ends[i]) / 2;
@@ -204,6 +237,7 @@
 <figure class="qte-circuit" bind:clientWidth={figureWidth}>
 	<figcaption>
 		<span class="qte-circuit-title">{title}</span>
+		{#if tools}<span class="qte-circuit-tools">{@render tools()}</span>{/if}
 		<span class="qte-circuit-status" aria-live="polite">{valueText}</span>
 	</figcaption>
 	<div class="qte-circuit-body">
@@ -231,6 +265,8 @@
 				role="group"
 				aria-label="{title}: {circuit.qubits} qubits, {n} operations"
 				onpointerdown={(e) => {
+					// Drop targets and removable gates handle their own clicks.
+					if ((e.target as Element).closest('[data-wire], .qte-removable')) return;
 					dragging = true;
 					(e.currentTarget as SVGSVGElement).setPointerCapture(e.pointerId);
 					seek(positionFromPointer(e));
@@ -268,14 +304,45 @@
 					<line class="qte-wire" x1="0" x2={W} y1={wire(q)} y2={wire(q)} />
 				{/each}
 				{#if n === 0 && emptyText}
-					<text class="qte-empty" x={PAD + 4} y={wire(0) - 10}>{emptyText}</text>
+					<text
+						class="qte-empty"
+						x={targets ? targetX + 22 : PAD + 4}
+						y={targets ? wire(0) + 5 : wire(0) - 10}>{emptyText}</text
+					>
 				{/if}
 
 				<!-- Operations -->
 				{#each circuit.ops as o, i (i)}
 					{@const x = centre(i)}
 					{@const { top, bottom } = span(o)}
-					<g class="qte-op" class:qte-future={i > afterOp} class:qte-applied={i === afterOp}>
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+					<g
+						class="qte-op"
+						class:qte-future={i > afterOp}
+						class:qte-applied={i === afterOp}
+						class:qte-removable={!!onremove}
+						tabindex={onremove ? 0 : undefined}
+						role={onremove ? 'button' : undefined}
+						aria-label={onremove ? `${opName(o)}. Press Delete to remove.` : undefined}
+						onkeydown={onremove
+							? (e: KeyboardEvent) => {
+									if (e.key === 'Delete' || e.key === 'Backspace') {
+										e.preventDefault();
+										onremove(i);
+									}
+								}
+							: undefined}
+					>
+						{#if onremove}
+							<rect
+								class="qte-op-ring"
+								x={columns.starts[i] + 2}
+								y={top - 18}
+								width={columns.ends[i] - columns.starts[i] - 4}
+								height={bottom - top + 36}
+								rx="4"
+							/>
+						{/if}
 						<title>{o.kind === 'identity' ? `${o.label ?? '×1'}: ${o.reason}` : opName(o)}</title>
 						{#if o.kind === 'oracle' || o.kind === 'diffusion'}
 							<rect
@@ -423,6 +490,36 @@
 					<rect class="qte-handle-focus" x="-9" y="20" width="18" height="18" rx="4" />
 				</g>
 			</svg>
+			<!-- Drop targets: a dashed box with "+" in the next column on every wire,
+			     as real buttons over the drawing (click, Enter, or drop a gate). -->
+			{#if targets}
+				{#each Array.from({ length: circuit.qubits }, (_, q) => q) as q (q)}
+					<button
+						type="button"
+						class="qte-drop"
+						class:qte-over={overWire === q}
+						style:left="{targetX - 14}px"
+						style:top="{wire(q) - 14}px"
+						data-wire={q}
+						aria-label={targets.pending === q ? `q${q}, chosen as the control` : `Place on q${q}`}
+						onclick={() => targets.onwire(q)}
+						ondragenter={(e) => e.preventDefault()}
+						ondragover={(e) => {
+							e.preventDefault();
+							overWire = q;
+						}}
+						ondragleave={() => (overWire = undefined)}
+						ondrop={(e) => {
+							overWire = undefined;
+							targets.ondrop(e, q);
+						}}
+					>
+						{#if targets.pending === q}<span class="qte-drop-dot"></span>{:else}<span
+								class="qte-drop-plus">+</span
+							>{/if}
+					</button>
+				{/each}
+			{/if}
 		</div>
 	</div>
 	{#if onseek && figureWidth < 560}
@@ -462,6 +559,85 @@
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 4px 16px;
+	}
+
+	.qte-circuit-tools {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-left: auto;
+	}
+
+	.qte-circuit-tools :global(button) {
+		white-space: nowrap;
+	}
+
+	.qte-circuit-tools + .qte-circuit-status {
+		flex-basis: 100%;
+	}
+
+	.qte-circuit-scroll {
+		position: relative;
+	}
+
+	.qte-drop {
+		position: absolute;
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border: 1px dashed var(--border-strong);
+		border-radius: 2px;
+		background: var(--surface);
+		cursor: pointer;
+		transition: background-color var(--qte-motion-fast) ease-out;
+	}
+
+	.qte-drop.qte-over,
+	.qte-drop:hover {
+		background: var(--surface-inset);
+	}
+
+	.qte-drop:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	.qte-drop-plus {
+		font-family: var(--font-mono);
+		font-size: 14px;
+		line-height: 1;
+		color: var(--muted);
+	}
+
+	.qte-drop-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--navy);
+	}
+
+	.qte-removable:focus {
+		outline: none;
+	}
+
+	.qte-op-ring {
+		fill: none;
+		stroke: none;
+	}
+
+	.qte-removable {
+		cursor: pointer;
+	}
+
+	.qte-removable:hover .qte-box:not(.qte-dashed) {
+		fill: var(--surface-inset);
+	}
+
+	.qte-removable:focus-visible .qte-op-ring {
+		stroke: var(--accent);
+		stroke-width: 2;
 	}
 
 	.qte-circuit-title {

@@ -30,7 +30,7 @@ test.describe('module 3: meet the qubit', () => {
 		expect(html).toContain('What this means for the board');
 		expect(html.split('<math').length - 1).toBeGreaterThanOrEqual(15);
 		expect(html).toContain('P(0) = 75.0%, P(1) = 25.0%');
-		expect(html).toContain('In step: the two paths reinforce');
+		expect(html).toContain('In step: the paths add up');
 	});
 
 	test('the Bloch sphere responds to presets, keys, dragging and measurement', async ({ page }) => {
@@ -42,7 +42,8 @@ test.describe('module 3: meet the qubit', () => {
 		await expect(readout).toContainText('P(0) = 0%, P(1) = 100%');
 
 		await page.getByRole('application', { name: /Qubit state/ }).focus();
-		for (let i = 0; i < 18; i++) await page.keyboard.press('ArrowUp');
+		// Up turns theta 15 degrees at a time: six presses from |1> reach the equator.
+		for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowUp');
 		await expect(readout).toContainText('θ = 90°');
 
 		// Drag the handle up to the top of the sphere: towards |0>.
@@ -69,9 +70,9 @@ test.describe('module 3: meet the qubit', () => {
 	test('interference: opposite phases cancel outcome 0 completely', async ({ page }) => {
 		await page.goto(QUBIT);
 		await page.getByRole('slider', { name: /Delay one path/ }).fill('180');
-		await expect(page.locator('.qte-verdict')).toContainText('cancel completely');
+		await expect(page.locator('.qte-verdict')).toContainText('the two paths cancel');
 		await page.getByRole('button', { name: 'In step' }).click();
-		await expect(page.locator('.qte-verdict')).toContainText('always 0');
+		await expect(page.locator('.qte-verdict')).toContainText('every time');
 	});
 
 	test('entanglement: the pair always agrees; independent coins do not', async ({ page }) => {
@@ -115,7 +116,7 @@ test.describe('module 4: building circuits', () => {
 		await expect(page.locator('.qte-prompt')).toContainText('now choose the target wire');
 		await wire(page, 1).click();
 		await expect(solved(page)).toBeVisible();
-		await expect(page.getByRole('list', { name: 'Steps' })).toContainText('CNOT on q0 → q1');
+		await expect(page.getByRole('list', { name: 'Steps' })).toContainText('CNOT from q0 to q1');
 
 		await page.getByRole('button', { name: 'Undo' }).click();
 		await expect(solved(page)).toHaveCount(0);
@@ -125,10 +126,14 @@ test.describe('module 4: building circuits', () => {
 	});
 
 	test('dragging gates onto wires', async ({ page }) => {
+		// A native drag cannot scroll the page, so palette and wires must both be on screen.
+		await page.setViewportSize({ width: 1280, height: 1100 });
 		await page.goto(CIRCUITS);
 		await page.getByRole('button', { name: 'Always measure 11' }).click();
+		await page.locator('.qte-palette').evaluate((el) => el.scrollIntoView({ block: 'start' }));
 		await gate(page, 'X').dragTo(wire(page, 0));
 		await expect(page.getByRole('list', { name: 'Steps' })).toContainText('X on q0');
+		await page.locator('.qte-palette').evaluate((el) => el.scrollIntoView({ block: 'start' }));
 		await gate(page, 'X').dragTo(wire(page, 1));
 		await expect(solved(page)).toBeVisible();
 	});
@@ -136,7 +141,8 @@ test.describe('module 4: building circuits', () => {
 	test('free play on four qubits, scrubbing back through the circuit', async ({ page }) => {
 		await page.goto(CIRCUITS);
 		await page.getByRole('button', { name: 'Free play' }).click();
-		await page.locator('.qte-qubits select').selectOption('4');
+		await page.getByRole('button', { name: 'More qubits' }).click();
+		await expect(page.locator('.qte-qubits')).toContainText('4 qubits');
 		await gate(page, 'X').click();
 		await wire(page, 3).click();
 		await gate(page, 'H').click();

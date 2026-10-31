@@ -9,7 +9,7 @@ test('prerendered HTML has the lesson and the starting state', async ({ request 
 	const html = await (await request.get(MODULE)).text();
 	expect(html).toContain('What this means for the board');
 	expect(html.split('<math').length - 1).toBeGreaterThanOrEqual(20);
-	expect(html).toContain('Grover iterations:');
+	expect(html).toContain('the peak is at 6');
 	expect(html).toContain('It is not AES.');
 });
 
@@ -25,7 +25,7 @@ test('iterating to the best point, measuring the key, then overshooting', async 
 	await expect(readouts).toContainText('13.5%');
 	await page.getByRole('button', { name: 'Jump to the best' }).click();
 	await expect(readouts).toContainText('99.7%');
-	await expect(page.locator('.qte-rotation figcaption')).toContainText('93.3°');
+	await expect(page.locator('.qte-rotation')).toContainText('almost straight up');
 
 	// 99.7% per run: a wrong key would need astronomically bad luck twice over.
 	for (let i = 0; i < 3 && !(await page.locator('.qte-found').count()); i++) {

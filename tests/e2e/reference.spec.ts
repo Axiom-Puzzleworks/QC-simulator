@@ -41,7 +41,7 @@ test.describe('desktop, 1280 wide', () => {
 		await page.goto(`${EXPLORER}/why-you-are-here`);
 		await shot(page.locator('.qte-hndl'), 'm0-hndl-timeline');
 		await page.goto(`${EXPLORER}/locks-made-of-numbers`);
-		await page.getByRole('button', { name: 'Now split 15 back into its primes' }).click();
+		await page.getByRole('button', { name: 'Now split 15 back' }).click();
 		await shot(page.locator('.qte-machine'), 'm1-prime-machine');
 		await page.goto(`${EXPLORER}/your-own-tiny-rsa-key`);
 		await shot(page.locator('.qte-key-panel'), 'm2-key-panel');
@@ -153,5 +153,12 @@ test.describe('phone, 375 wide', () => {
 		await page.goto(`${EXPLORER}/building-circuits`);
 		await page.locator('.qte-playground').scrollIntoViewIfNeeded();
 		await shot(page, 'mobile-m4-playground');
+		await page.goto(`${EXPLORER}/why-you-are-here`);
+		await shot(page.locator('.qte-hndl'), 'mobile-m0-hndl-timeline');
+		await page.goto(`${EXPLORER}/the-scale-wall`);
+		await shot(
+			page.locator('.qte-chart', { hasText: 'The memory mountain' }),
+			'mobile-m7-memory-mountain'
+		);
 	});
 });

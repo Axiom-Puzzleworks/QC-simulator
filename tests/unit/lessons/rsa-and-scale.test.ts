@@ -23,18 +23,25 @@ describe('module 1 and 2 components', () => {
 
 	it('the Euclid ladder for e = 3, phi = 8 has four rungs and gives d = 3', () => {
 		const { body } = render(EuclidLadder, { props: { e: 3, phi: 8 } });
-		expect(body.match(/<tr>/g)).toHaveLength(5);
-		expect(body).toContain('3 × 3 − 8 × 1 = 1');
-		expect(body).toContain('d = 3');
+		// Four rungs, stepped through from the first.
+		expect(body.match(/<li/g)).toHaveLength(4);
+		expect(body).toContain('Step 1 of 4');
+		expect(body).toContain('quotient 2');
+		expect(body).toContain('Next step');
 	});
 
 	it('the key builder shows the brief’s key and working', () => {
 		const { body } = render(KeyBuilder);
-		expect(body).toContain('N = 3 × 5 = 15');
-		expect(body).toContain('φ(N) = (3 − 1) × (5 − 1) = 8');
-		expect(body).toContain('343 = 22 × 15 + 13');
-		expect(body).toContain('e and d happen to be equal');
-		expect(body).toContain('4 × 7 = 28 → 13');
+		// The public half shows only N and e; the factors are in the private half.
+		const pub = body.slice(body.indexOf('Public key'), body.indexOf('Private key'));
+		expect(pub).toContain('>15</dd>');
+		expect(pub).not.toContain('3 × 5');
+		expect(body).toContain('N = 3 × 5');
+		expect(body).toContain('(p − 1)(q − 1) = 2 × 4');
+		expect(body).toContain('3 × 3 = 9 = 1 mod 8');
+		expect(body).toContain('That is a coincidence of the toy');
+		expect(body).toContain('7³ = 343 = 22 × 15 + 13');
+		expect(body).toContain('4 × 7 = 28 = 13');
 	});
 });
 
@@ -58,7 +65,10 @@ describe('module 0 and 7 components', () => {
 		for (const text of ['4 KB', '256 MB', '4 PB', 'You are here: 4 KB', '6,144 qubits']) {
 			expect(body).toContain(text);
 		}
-		expect(body).toContain('1,851 digits long');
+		expect(body).toContain('beyond any');
+		expect(body).toContain('physical memory');
+		expect(body).toContain('30-qubit simulation');
+		expect(body).toContain('Largest supercomputer');
 	});
 
 	it('estimates show TBC until they are cited, and the board card names the standards', () => {

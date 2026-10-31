@@ -34,7 +34,8 @@ describe('module 3 demos on the server', () => {
 
 	it('interference starts in step: outcome 0 is certain', () => {
 		const body = text(render(InterferenceDemo, { props: {} }).body);
-		expect(body).toContain('In step: the two paths reinforce, and the outcome is always 0.');
+		expect(body).toContain('In step: the paths add up. Outcome 0 every time.');
+		expect(body).toContain('P(0) = 100% · the paths reinforce');
 		expect(body).toContain('|0⟩ 100%');
 	});
 
@@ -50,7 +51,7 @@ describe('module 4 playground on the server', () => {
 		const body = text(render(GatePlayground, { props: {} }).body);
 		expect(body).toContain('Make a fair coin.');
 		expect(body).toContain('Choose a gate, then a wire.');
-		expect(body).toContain('Add to q0');
+		expect(body).toContain('Your circuit');
 		expect(body).toContain('Largest: |0⟩ 100%');
 	});
 

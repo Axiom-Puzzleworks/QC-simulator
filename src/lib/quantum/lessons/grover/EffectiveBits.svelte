@@ -1,136 +1,211 @@
 <!--
-	What Grover's algorithm does to a key's strength: an n-bit key needs about
-	2^(n-1) classical guesses but only about 2^(n/2) quantum iterations, so it
-	behaves like an n/2-bit key. Shown for the toy key in use, then for AES.
-	Every figure here is arithmetic, not an estimate of real hardware.
+	What Grover's algorithm does to a key's strength, built to
+	visuals/specs/m6-effective-bits.md: an n-bit key behaves like an n/2-bit
+	key. Both AES rows sit on one 256-bit scale, the outline for the key's
+	length and the navy fill for its strength against Grover, so AES-256's
+	remaining 128 bits are visibly the same as AES-128's full length.
 -->
 <script lang="ts">
-	import { effectiveBits, optimalIterations } from '../../algorithms/grover';
+	import { effectiveBits } from '../../algorithms/grover';
 
-	type Props = { keyBits: number };
-	let { keyBits }: Props = $props();
-
-	const rows = $derived([
-		{ name: `This toy key (${keyBits} bits)`, bits: keyBits },
-		{ name: 'AES-128', bits: 128 },
-		{ name: 'AES-256', bits: 256 }
-	]);
-
-	const fmt = (bits: number): string =>
-		bits <= 20 ? (2 ** bits).toLocaleString('en-GB') : `2^${bits}`;
-	let toyIterations = $derived(optimalIterations(2 ** keyBits));
+	const rows = [
+		{ name: 'AES-128', bits: 128, safe: false },
+		{ name: 'AES-256', bits: 256, safe: true }
+	];
+	const pct = (bits: number) => `${(bits / 256) * 100}%`;
 </script>
 
 <div class="qte-bits">
+	<p class="qte-bits-legend" aria-hidden="true">
+		<span><i class="qte-key-length"></i>Key length</span>
+		<span><i class="qte-key-effective"></i>Effective strength against Grover (n/2)</span>
+	</p>
 	<table>
 		<caption class="visually-hidden">Key strength before and after Grover's algorithm</caption>
-		<thead>
+		<thead class="visually-hidden">
 			<tr>
 				<th scope="col">Key</th>
-				<th scope="col">Classical guesses, on average</th>
-				<th scope="col">Grover iterations</th>
+				<th scope="col">Length</th>
 				<th scope="col">Effective strength</th>
 			</tr>
 		</thead>
 		<tbody>
 			{#each rows as row (row.name)}
-				<tr>
-					<th scope="row">{row.name}</th>
-					<td class="mono">{fmt(row.bits - 1)}</td>
-					<td class="mono"
-						>{row.bits === keyBits && row.name.startsWith('This')
-							? toyIterations.toLocaleString('en-GB')
-							: `about ${fmt(effectiveBits(row.bits))}`}</td
-					>
-					<td>
-						<span class="qte-gauge" aria-hidden="true">
-							<span class="qte-gauge-full" style:width="{Math.min(100, (row.bits / 256) * 100)}%"
-							></span>
-							<span
-								class="qte-gauge-half"
-								style:width="{Math.min(100, (effectiveBits(row.bits) / 256) * 100)}%"
-							></span>
+				<tr class:qte-safe={row.safe}>
+					<th scope="row">
+						<span class="qte-bits-name">{row.name}</span>
+						{#if row.safe}<span class="qte-bits-note">still considered safe</span>{/if}
+					</th>
+					<td class="qte-bits-bar-cell">
+						<span class="qte-bits-bar" aria-hidden="true" style:width={pct(row.bits)}>
+							<span style:width="{(effectiveBits(row.bits) / row.bits) * 100}%"></span>
 						</span>
-						<span class="mono">{row.bits} → {effectiveBits(row.bits)} bits</span>
+						<span class="visually-hidden">{row.bits} bits</span>
+					</td>
+					<td class="qte-bits-value mono">
+						{row.bits} → <span class="qte-ink">{effectiveBits(row.bits)}</span> bits
 					</td>
 				</tr>
 			{/each}
 		</tbody>
 	</table>
-
-	<ul class="qte-caveats">
-		<li>
-			<strong>AES-256 stays safe.</strong> Halving 256 bits leaves 128, the strength AES-128 has today
-			against ordinary computers.
-		</li>
-		<li>
-			<strong>Grover does not split well across machines.</strong> Sharing the search between 1,000 quantum
-			computers makes each run only about √1,000 ≈ 32 times shorter, not 1,000 times.
-		</li>
-		<li>
-			<strong>The iterations run one after another.</strong> At an assumed billion iterations a second,
-			purely for illustration, 2^64 iterations would take about 585 years.
-		</li>
-	</ul>
+	<p class="qte-caveat">
+		<strong>Grover does not parallelise cheaply.</strong>
+		<span class="qte-caveat-long"
+			>Splitting the search across many machines saves far less time than it costs, and the
+			iterations must run one after another.</span
+		><span class="qte-caveat-short">Splitting the search saves far less time than it costs.</span>
+	</p>
 </div>
 
 <style>
 	.qte-bits {
+		container-type: inline-size;
 		display: grid;
-		gap: 0.75rem;
-		overflow-x: auto;
+		gap: 12px;
+	}
+
+	.qte-bits-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 20px;
+		margin: 0;
+		font-size: 12px;
+		color: var(--muted);
+	}
+
+	.qte-bits-legend span {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.qte-bits-legend i {
+		display: inline-block;
+		width: 14px;
+		height: 10px;
+		border-radius: 2px;
+	}
+
+	.qte-key-length {
+		border: 1px solid var(--border-strong);
+		background: var(--surface);
+	}
+
+	.qte-key-effective {
+		background: var(--navy);
 	}
 
 	table {
-		border-collapse: collapse;
-		font-size: 0.9rem;
+		width: 100%;
+		border-collapse: separate;
+		border-spacing: 0 4px;
 	}
 
-	th,
-	td {
-		padding: 0.4rem 0.7rem;
-		border-bottom: 1px solid var(--border);
+	tr > * {
+		height: 44px;
+		padding: 4px 12px;
 		text-align: left;
 		vertical-align: middle;
 	}
 
-	thead th {
-		background: var(--surface-inset);
+	tr.qte-safe > * {
+		background: var(--accent-tint);
 	}
 
-	.qte-gauge {
-		position: relative;
-		display: inline-block;
-		width: 8rem;
-		height: 0.6rem;
-		margin-right: 0.5rem;
-		background: var(--surface-inset);
+	tr.qte-safe > :first-child {
+		border-radius: 4px 0 0 4px;
+	}
+
+	tr.qte-safe > :last-child {
+		border-radius: 0 4px 4px 0;
+	}
+
+	th {
+		width: 11rem;
+		min-width: 10rem;
+		white-space: nowrap;
+	}
+
+	.qte-bits-name {
+		display: block;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.qte-bits-note {
+		display: block;
+		font-size: 12px;
+		font-weight: 400;
+		color: var(--accent-ink);
+	}
+
+	.qte-bits-bar-cell {
+		width: 100%;
+	}
+
+	.qte-bits-bar {
+		display: block;
+		height: 14px;
+		background: var(--surface);
+		border: 1px solid var(--border-strong);
 		border-radius: 2px;
-		vertical-align: middle;
+		overflow: hidden;
 	}
 
-	.qte-gauge-full,
-	.qte-gauge-half {
-		position: absolute;
-		left: 0;
-		top: 0;
-		bottom: 0;
-		border-radius: 2px;
-	}
-
-	.qte-gauge-full {
-		background: var(--border-strong);
-	}
-
-	.qte-gauge-half {
+	.qte-bits-bar span {
+		display: block;
+		height: 100%;
 		background: var(--navy);
 	}
 
-	.qte-caveats {
-		display: grid;
-		gap: 0.4rem;
+	.qte-bits-value {
+		white-space: nowrap;
+		font-size: 12px;
+		color: var(--muted);
+	}
+
+	.qte-ink {
+		color: var(--text);
+	}
+
+	.qte-caveat {
 		margin: 0;
-		padding-left: 1.2rem;
-		max-width: var(--content-narrow);
+		padding-top: 12px;
+		border-top: 1px solid var(--border);
+		font-size: 13px;
+	}
+
+	.qte-caveat-short {
+		display: none;
+	}
+
+	/* Phone: name, value and note; the bars go, since the numbers carry the meaning. */
+	@container (max-width: 420px) {
+		.qte-bits-legend,
+		.qte-bits-bar-cell {
+			display: none;
+		}
+
+		tr {
+			display: grid;
+		}
+
+		tr > * {
+			height: auto;
+			width: auto;
+		}
+
+		.qte-bits-value {
+			font-size: 13px;
+		}
+
+		.qte-caveat-long {
+			display: none;
+		}
+
+		.qte-caveat-short {
+			display: inline;
+		}
 	}
 </style>

@@ -35,11 +35,22 @@
 	let secret = $derived(demoKey(n));
 	let pairs = $derived(knownPairs(secret, n));
 	let marked = $derived(fittingKeys(n, pairs));
+	/** The one key that fits every known pair (marked is a 0/1 mask over all keys). */
+	let rightKey = $derived(marked.indexOf(1));
 	let best = $derived(optimalIterations(N));
 	let maxIterations = $derived(2 * best + 1);
 	let qstate = $derived(groverState(n, marked, iterations));
 	let pRight = $derived(successProbability(N, iterations));
 	let circuit = $derived(buildGroverCircuit(n, marked, iterations));
+	let barsSummary = $derived(
+		iterations === 0
+			? `${N.toLocaleString('en-GB')} keys, all equal: each has probability 1/${N.toLocaleString('en-GB')} (${percent(1 / N)}).`
+			: iterations === best
+				? `After ${iterations} iterations, the peak: the right key has ${percent(pRight)}.`
+				: iterations > best
+					? `After ${iterations} iterations, the overshoot: the right key has fallen back to ${percent(pRight)}.`
+					: `After ${iterations} iteration${iterations === 1 ? '' : 's'}: the right key has ${percent(pRight)}.`
+	);
 
 	let guess: { key: number; fits: boolean } | undefined = $state();
 	let measurements = $state(0);
@@ -97,17 +108,6 @@
 	</div>
 
 	<div class="qte-iterate">
-		<label class="qte-field qte-slider">
-			<span>Grover iterations: <strong class="mono">{iterations}</strong> of a best {best}</span>
-			<input
-				type="range"
-				min="0"
-				max={maxIterations}
-				step="1"
-				value={iterations}
-				oninput={(e) => go(Number((e.currentTarget as HTMLInputElement).value))}
-			/>
-		</label>
 		<div class="qte-button-row">
 			<button class="button-secondary" type="button" onclick={() => go(0)}>Start again</button>
 			<button
@@ -120,20 +120,6 @@
 				>Jump to the best</button
 			>
 		</div>
-		<dl class="qte-readouts" aria-live="polite">
-			<div>
-				<dt>Chance the right key comes out</dt>
-				<dd class="mono">{percent(pRight)}</dd>
-			</div>
-			<div>
-				<dt>Quantum iterations used</dt>
-				<dd class="mono">{iterations}</dd>
-			</div>
-			<div>
-				<dt>Classical guesses needed, on average</dt>
-				<dd class="mono">{classicalExpectedTries(N).toLocaleString('en-GB')}</dd>
-			</div>
-		</dl>
 		{#if iterations > best}
 			<p class="qte-overshoot" role="status">
 				Past the best point: each extra iteration now turns the state away from the answer, and the
@@ -142,14 +128,79 @@
 		{/if}
 	</div>
 
+	{#snippet panel()}
+		<div class="qte-iter-panel">
+			<p class="qte-kicker">Grover iterations</p>
+			<p class="qte-iter-count">
+				<span class="mono">{iterations}</span> of {maxIterations} · the peak is at {best}
+			</p>
+			<input
+				type="range"
+				aria-label="Grover iterations"
+				min="0"
+				max={maxIterations}
+				step="1"
+				value={iterations}
+				style:--qte-fill="{(iterations / maxIterations) * 100}%"
+				oninput={(e) => go(Number((e.currentTarget as HTMLInputElement).value))}
+			/>
+			{#if maxIterations <= 24}
+				<p class="qte-kicker">Chance of the right key, by iteration</p>
+				<svg
+					class="qte-strip"
+					viewBox="0 0 {(maxIterations + 1) * 16} 64"
+					role="img"
+					aria-label="Chance of the right key at each iteration, rising to {percent(
+						successProbability(N, best)
+					)} at {best} and falling after"
+				>
+					{#each Array.from({ length: maxIterations + 1 }, (_, k) => k) as k (k)}
+						{@const h = successProbability(N, k) * 44}
+						<g>
+							<title>Iteration {k} · {percent(successProbability(N, k))}</title>
+							<rect
+								class:qte-now={k === iterations}
+								x={k * 16 + 3}
+								y={46 - h}
+								width="10"
+								height={Math.max(1, h)}
+								rx="1"
+							/>
+							{#if maxIterations <= 13 || k % 2 === 0}
+								<text x={k * 16 + 8} y="60" class:qte-now-label={k === iterations}>{k}</text>
+							{/if}
+						</g>
+					{/each}
+					<line x1="0" x2={(maxIterations + 1) * 16} y1="46.5" y2="46.5" />
+				</svg>
+			{/if}
+			<dl class="qte-readouts" aria-live="polite">
+				<dt>Right key</dt>
+				<dd class="mono">{percent(pRight)}</dd>
+				<dt>Iterations</dt>
+				<dd class="mono">{iterations}</dd>
+				<dt>Classical</dt>
+				<dd class="mono">{classicalExpectedTries(N).toLocaleString('en-GB')} tries on average</dd>
+			</dl>
+		</div>
+	{/snippet}
+
 	<div class="qte-grover-charts">
 		<AmplitudeBars
 			title="Every possible key"
 			probabilities={qstate.probabilities()}
 			phases={qstate.phases()}
 			bits={n}
+			scale="unit"
+			summary={barsSummary}
+			marker={rightKey >= 0 ? { index: rightKey, text: 'the right key' } : undefined}
+			labelEvery={N >= 32 ? N / 8 : undefined}
+			bracket={iterations === 0 ? 'every key equal' : undefined}
+			tipTitle={(i) => `Key ${i}`}
+			aside={panel}
+			asideWidth="20rem"
 		/>
-		<GroverRotation {N} {iterations} />
+		<GroverRotation {N} {iterations} {maxIterations} />
 	</div>
 
 	<div class="qte-measure-key">
@@ -174,8 +225,8 @@
 	{/if}
 
 	<section class="qte-effective" aria-labelledby="qte-effective-title">
-		<h3 id="qte-effective-title">What this does to key strength</h3>
-		<EffectiveBits keyBits={n} />
+		<h3 id="qte-effective-title">What Grover does to key strength</h3>
+		<EffectiveBits />
 	</section>
 </div>
 
@@ -237,27 +288,144 @@
 		gap: 0.6rem;
 	}
 
-	.qte-slider input {
-		accent-color: var(--accent);
-		max-width: 32rem;
+	/* The iteration side panel (m6-amplitude-bars). */
+	.qte-iter-panel {
+		display: grid;
+		gap: 8px;
+		padding-left: 16px;
+		border-left: 1px solid var(--border);
+	}
+
+	.qte-kicker {
+		margin: 4px 0 0;
+		font-family: var(--font-mono);
+		font-size: 10.5px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.qte-iter-count {
+		margin: 0;
+		font-size: 14px;
+		color: var(--muted);
+	}
+
+	.qte-iter-count .mono {
+		font-size: 28px;
+		color: var(--text);
+	}
+
+	.qte-strip {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.qte-strip rect {
+		fill: var(--border-strong);
+	}
+
+	.qte-strip rect.qte-now {
+		fill: var(--navy);
+	}
+
+	.qte-strip text {
+		font-family: var(--font-mono);
+		font-size: 8px;
+		text-anchor: middle;
+		fill: var(--muted);
+	}
+
+	.qte-strip text.qte-now-label {
+		fill: var(--text);
+	}
+
+	.qte-strip line {
+		stroke: var(--border-strong);
 	}
 
 	.qte-readouts {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 2rem;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 4px 16px;
 		margin: 0;
+		padding: 10px 14px;
+		background: var(--surface-inset);
+		border-radius: 4px;
+		font-size: 13px;
 	}
 
 	.qte-readouts dt {
-		font-size: 0.8rem;
 		color: var(--muted);
 	}
 
 	.qte-readouts dd {
 		margin: 0;
-		font-size: 1.3rem;
-		font-weight: 700;
+	}
+
+	input[type='range'] {
+		width: 100%;
+		height: 24px;
+		margin: 0;
+		background: transparent;
+		appearance: none;
+		cursor: grab;
+	}
+
+	input[type='range']::-webkit-slider-runnable-track {
+		height: 4px;
+		border-radius: 2px;
+		background: linear-gradient(
+			to right,
+			var(--navy) var(--qte-fill, 0%),
+			var(--surface-inset) var(--qte-fill, 0%)
+		);
+	}
+
+	input[type='range']::-moz-range-track {
+		height: 4px;
+		border-radius: 2px;
+		background: linear-gradient(
+			to right,
+			var(--navy) var(--qte-fill, 0%),
+			var(--surface-inset) var(--qte-fill, 0%)
+		);
+	}
+
+	input[type='range']::-webkit-slider-thumb {
+		width: 16px;
+		height: 16px;
+		margin-top: -6px;
+		border: 0;
+		border-radius: 50%;
+		background: var(--accent);
+		appearance: none;
+	}
+
+	input[type='range']::-moz-range-thumb {
+		width: 16px;
+		height: 16px;
+		border: 0;
+		border-radius: 50%;
+		background: var(--accent);
+	}
+
+	input[type='range']:focus {
+		outline: none;
+	}
+
+	input[type='range']:focus-visible::-webkit-slider-thumb {
+		box-shadow:
+			0 0 0 2px var(--surface),
+			0 0 0 4px var(--accent);
+	}
+
+	@media (max-width: 899px) {
+		.qte-iter-panel {
+			padding-left: 0;
+			border-left: 0;
+		}
 	}
 
 	.qte-overshoot {
@@ -267,7 +435,7 @@
 
 	.qte-grover-charts {
 		display: grid;
-		grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+		grid-template-columns: minmax(0, 1fr);
 		gap: 1rem;
 		align-items: start;
 	}
@@ -296,10 +464,19 @@
 
 	.qte-effective {
 		display: grid;
-		gap: 0.6rem;
+		gap: 12px;
+		max-width: 44rem;
+		padding: 16px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 6px;
 	}
 
 	.qte-effective h3 {
-		font-size: 1.2rem;
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: 18px;
+		line-height: 24px;
+		font-weight: 600;
 	}
 </style>

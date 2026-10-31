@@ -22,9 +22,21 @@
 		phaseKey?: boolean;
 		/** A side panel beside the chart (below it on narrow screens), such as a counter. */
 		aside?: Snippet;
+		/** Width of the side panel column (206 px by default). */
+		asideWidth?: string;
 	};
 
-	let { title, summary, chart, table, footer, legend, phaseKey = false, aside }: Props = $props();
+	let {
+		title,
+		summary,
+		chart,
+		table,
+		footer,
+		legend,
+		phaseKey = false,
+		aside,
+		asideWidth
+	}: Props = $props();
 
 	// $props.id() is identical on the server and in the browser, so hydration matches.
 	const uid = $props.id();
@@ -32,7 +44,7 @@
 	let showTable = $state(false);
 </script>
 
-<figure class="qte-chart" class:qte-has-aside={!!aside}>
+<figure class="qte-chart" class:qte-has-aside={!!aside} style:--qte-aside-width={asideWidth}>
 	<figcaption class:qte-with-key={phaseKey}>
 		<span class="qte-chart-title">{title}</span>
 		<span class="qte-chart-summary">{summary}</span>
@@ -76,7 +88,7 @@
 	/* With a side panel: the panel takes a 206 px column beside every other row. */
 	@media (min-width: 900px) {
 		.qte-has-aside {
-			grid-template-columns: minmax(0, 1fr) 206px;
+			grid-template-columns: minmax(0, 1fr) var(--qte-aside-width, 206px);
 			column-gap: 24px;
 		}
 
@@ -95,6 +107,13 @@
 		position: absolute;
 		top: 16px;
 		right: 16px;
+	}
+
+	/* With a side panel, the key sits at the right of the chart column instead. */
+	@media (min-width: 900px) {
+		.qte-has-aside .qte-chart-key {
+			right: calc(16px + var(--qte-aside-width, 206px) + 24px);
+		}
 	}
 
 	figcaption.qte-with-key {

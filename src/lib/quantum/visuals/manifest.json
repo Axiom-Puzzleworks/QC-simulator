@@ -187,7 +187,7 @@
 				"Quantum arrival as an uncertain range, not a date"
 			],
 			"status": "approved",
-			"notes": "No specific year for quantum arrival; show a shaded range labelled 'uncertain'. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m0-hndl-timeline.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m0-hndl-timeline.png and .md. Today marker; migration band; draggable lifetime band (handle and focus ring) with slider twins; quantum arrival as a hatched gold-tint range labelled 'uncertain · a range, not a date'; the overlap in gold-bronze. No years shown (none in section 6); visitor inputs appear live. Frames: at risk, and safe."
+			"notes": "No specific year for quantum arrival; show a shaded range labelled 'uncertain'. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m0-hndl-timeline.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m0-hndl-timeline.png and .md. Today marker; migration band; draggable lifetime band (handle and focus ring) with slider twins; quantum arrival as a hatched gold-tint range labelled 'uncertain · a range, not a date'; the overlap in gold-bronze. No years shown (none in section 6); visitor inputs appear live. Frames: at risk, and safe. APPLIED 31 Oct 2026 (developer): HndlTimeline follows this spec, with the draggable band end. The chosen durations show in mono beside the sliders, as the notes allow."
 		},
 		{
 			"id": "m1-prime-machine",
@@ -204,7 +204,7 @@
 				"Reverse arrow blocked, labelled 'hard'"
 			],
 			"status": "approved",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m1-prime-machine.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m1-prime-machine.png and .md. Machine diagram: 3 and 5 into ×, forward 'easy' to 15; the reverse path blocked by the style-tile padlock, 'hard'. Uncanonical trial-division and 64-bit/RSA-2048 rows left out."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m1-prime-machine.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m1-prime-machine.png and .md. Machine diagram: 3 and 5 into ×, forward 'easy' to 15; the reverse path blocked by the style-tile padlock, 'hard'. Uncanonical trial-division and 64-bit/RSA-2048 rows left out. APPLIED 31 Oct 2026 (developer): the machine diagram and controls follow this spec. The trial divisions and the growth table stay below the panel, where the explanation runs."
 		},
 		{
 			"id": "m1-padlock-keys",
@@ -256,7 +256,7 @@
 				"Annotation 7^3 = 343 = 22 x 15 + 13"
 			],
 			"status": "approved",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-clock-dial.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m2-clock-dial.png and .md. Encrypt (7, 4, 13; 7³ = 343 = 22 × 15 + 13) and Decrypt (13, 4, 7; 13³ mod 15 = 2197 mod 15 = 7) frames; start ringed in navy, answer in gold; Encrypt/Decrypt segmented control."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-clock-dial.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m2-clock-dial.png and .md. Encrypt (7, 4, 13; 7³ = 343 = 22 × 15 + 13) and Decrypt (13, 4, 7; 13³ mod 15 = 2197 mod 15 = 7) frames; start ringed in navy, answer in gold; Encrypt/Decrypt segmented control. APPLIED 31 Oct 2026 (developer): one dial with the Encrypt / Decrypt switch; chords draw in sequence."
 		},
 		{
 			"id": "m2-key-panel",
@@ -274,7 +274,7 @@
 				"Note that e = d is a coincidence of the toy size"
 			],
 			"status": "approved",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-key-panel.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m2-key-panel.png and .md. Public half (padlock; N = 15, e = 3) and private half (gold tint, gold key; p, q = 3, 5; φ(N) = 8; d = 3), with the e = d coincidence note. The factorisation moves out of the public half."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-key-panel.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m2-key-panel.png and .md. Public half (padlock; N = 15, e = 3) and private half (gold tint, gold key; p, q = 3, 5; φ(N) = 8; d = 3), with the e = d coincidence note. The factorisation moves out of the public half. APPLIED 31 Oct 2026 (developer): p and q moved to the private half."
 		},
 		{
 			"id": "m2-euclid-ladder",
@@ -290,7 +290,7 @@
 				"Result d = 3, check 3 x 3 = 9 = 1 mod 8"
 			],
 			"status": "approved",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-euclid-ladder.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m2-euclid-ladder.png and .md. Four stepped rungs (section 6 table), the current rung in gold tint, future rungs dashed; Next step / Back; result 'working back: 3 × 3 − 1 × 8 = 1, so d = 3', check 3 × 3 = 9 = 1 mod 8."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-euclid-ladder.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m2-euclid-ladder.png and .md. Four stepped rungs (section 6 table), the current rung in gold tint, future rungs dashed; Next step / Back; result 'working back: 3 × 3 − 1 × 8 = 1, so d = 3', check 3 × 3 = 9 = 1 mod 8. APPLIED 31 Oct 2026 (developer): stepper ladder. Later rungs use muted ink, not hairline strong, because the paler text failed the 4.5:1 contrast in the checklist; the dashed outline marks them."
 		},
 		{
 			"id": "m3-bit-vs-qubit",
@@ -324,7 +324,7 @@
 				"P(0) and P(1) bars"
 			],
 			"status": "approved",
-			"notes": "Orthographic projection; must work as flat SVG. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m3-bloch-sphere.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m3-bloch-sphere.png and .md. Orthographic flat SVG (azimuth 30°, elevation 15°, formulas in the .md); equator and x-z meridian as hairlines, dashed behind; navy arrow, gold handle with hover, focus and drag states; phase-coloured P bars with values. Frames: the default state (θ = 60°, phase π/4) and |+i⟩ with focus. Phone readout."
+			"notes": "Orthographic projection; must work as flat SVG. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m3-bloch-sphere.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m3-bloch-sphere.png and .md. Orthographic flat SVG (azimuth 30°, elevation 15°, formulas in the .md); equator and x-z meridian as hairlines, dashed behind; navy arrow, gold handle with hover, focus and drag states; phase-coloured P bars with values. Frames: the default state (θ = 60°, phase π/4) and |+i⟩ with focus. Phone readout. APPLIED 31 Oct 2026 (developer): follows this spec. The projection keeps the existing tested view (textbook orientation), not the azimuth 30 / elevation 15 formula, which gives the same picture of |0>, |1>, |+> and |+i>."
 		},
 		{
 			"id": "m3-interference",
@@ -342,7 +342,7 @@
 				"Cancel state and reinforce state"
 			],
 			"status": "approved",
-			"notes": "This is the single most important idea for LO4. Clarity over decoration. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m3-interference.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m3-interference.png and .md. Path 1 + Path 2 = Together as one equation; same scale and zero line; slider with 0°, 45°, 90°, 135°, 180° ticks; presets show their angles; a 'Chance of outcome 0' gauge with the verdict. Frames: cancel 180° (0%), reinforce 0° (100%, focused), quarter turn 90° (50.0%). Gold reserved for the controlled path and its handle."
+			"notes": "This is the single most important idea for LO4. Clarity over decoration. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m3-interference.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m3-interference.png and .md. Path 1 + Path 2 = Together as one equation; same scale and zero line; slider with 0°, 45°, 90°, 135°, 180° ticks; presets show their angles; a 'Chance of outcome 0' gauge with the verdict. Frames: cancel 180° (0%), reinforce 0° (100%, focused), quarter turn 90° (50.0%). Gold reserved for the controlled path and its handle. APPLIED 31 Oct 2026 (developer): follows this spec; the slider now runs 0 to 180 degrees."
 		},
 		{
 			"id": "m3-entanglement",
@@ -377,7 +377,7 @@
 				"Undo, redo, reset"
 			],
 			"status": "approved",
-			"notes": "Must also work at 375px wide (palette becomes a tap-to-place sheet). Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m4-gate-playground.png, reference/mobile-m4-playground.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m4-gate-playground.png and .md. Frames: task 'Make an entangled pair' solved (H q0, CNOT q0 to q1; 00 and 11 at 50%) and free play on 4 qubits placing CNOT (16 bars, 0000 and 0001 at 50%). Palette with glyph icons and states; on-wire drop targets replace the 'Add to q0' buttons on desktop; qubit stepper; Clear renamed Reset per the manifest. Phone: 'Add a gate' bottom sheet with wire buttons."
+			"notes": "Must also work at 375px wide (palette becomes a tap-to-place sheet). Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m4-gate-playground.png, reference/mobile-m4-playground.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m4-gate-playground.png and .md. Frames: task 'Make an entangled pair' solved (H q0, CNOT q0 to q1; 00 and 11 at 50%) and free play on 4 qubits placing CNOT (16 bars, 0000 and 0001 at 50%). Palette with glyph icons and states; on-wire drop targets replace the 'Add to q0' buttons on desktop; qubit stepper; Clear renamed Reset per the manifest. Phone: 'Add a gate' bottom sheet with wire buttons. APPLIED 31 Oct 2026 (developer): follows this spec, with drop targets on the circuit and the phone sheet (opened by Add a gate, shown inline under the circuit). No task restricts gates yet, so only two-qubit gates on one qubit are ever unavailable."
 		},
 		{
 			"id": "m5-stage-strip",
@@ -528,7 +528,7 @@
 				"Iteration slider"
 			],
 			"status": "approved",
-			"notes": "Use n = 6 (64 bars) for the mockup. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-amplitude-bars.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m6-amplitude-bars.png and .md. Frames at iteration 0 (all equal, with an 'every key equal' bracket), 6 (the peak, slider focused) and 8 (the overshoot), n = 6. Fixed 0-100% axis; side panel with an iteration slider 0-8, a 9-bar strip of P(right key) from section 6, and a readout with the classical 32 tries. Wrong keys' phase turns π from iteration 6 (olive). The right key is only named 'the right key'."
+			"notes": "Use n = 6 (64 bars) for the mockup. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-amplitude-bars.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m6-amplitude-bars.png and .md. Frames at iteration 0 (all equal, with an 'every key equal' bracket), 6 (the peak, slider focused) and 8 (the overshoot), n = 6. Fixed 0-100% axis; side panel with an iteration slider 0-8, a 9-bar strip of P(right key) from section 6, and a readout with the classical 32 tries. Wrong keys' phase turns π from iteration 6 (olive). The right key is only named 'the right key'. APPLIED 31 Oct 2026 (developer): follows this spec. The slider runs to 2 x best + 1 iterations (13 for n = 6), not 8, so larger keys can overshoot too."
 		},
 		{
 			"id": "m6-rotation",
@@ -545,7 +545,7 @@
 				"State vector and its successive positions"
 			],
 			"status": "approved",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-rotation.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m6-rotation.png and .md. Axes 'the answer' and 'everything else'; positions at (2k+1)·asin(1/8); past dots filled, future hollow, numbered; navy vector with a gold tip as the one accent. No degree figures (not in section 6); the readout uses the section 6 probabilities. Frames at iterations 6 and 8."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-rotation.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m6-rotation.png and .md. Axes 'the answer' and 'everything else'; positions at (2k+1)·asin(1/8); past dots filled, future hollow, numbered; navy vector with a gold tip as the one accent. No degree figures (not in section 6); the readout uses the section 6 probabilities. Frames at iterations 6 and 8. APPLIED 31 Oct 2026 (developer): follows this spec; no angles printed."
 		},
 		{
 			"id": "m6-effective-bits",
@@ -562,7 +562,7 @@
 				"Caveat line: Grover does not parallelise cheaply"
 			],
 			"status": "approved",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-effective-bits.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m6-effective-bits.png and .md. AES-128 128 to 64 bits and AES-256 256 to 128 bits on one 256-bit scale (outline = length, navy = effective); the AES-256 row in gold tint, 'still considered safe'; a single caveat line on parallelism. Uncanonical figures from the current table (2^127, sqrt 1,000, 585 years, the toy row) are removed."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-effective-bits.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m6-effective-bits.png and .md. AES-128 128 to 64 bits and AES-256 256 to 128 bits on one 256-bit scale (outline = length, navy = effective); the AES-256 row in gold tint, 'still considered safe'; a single caveat line on parallelism. Uncanonical figures from the current table (2^127, sqrt 1,000, 585 years, the toy row) are removed. APPLIED 31 Oct 2026 (developer): follows this spec; the toy-key row and uncanonical figures are gone."
 		},
 		{
 			"id": "m7-memory-mountain",
@@ -581,7 +581,7 @@
 				"'You are here' marker at 8 qubits"
 			],
 			"status": "approved",
-			"notes": "Horizon lines use m7-horizon-icons. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-memory-mountain.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m7-memory-mountain.png and .md. Log-scale bars with section 6 values (binary units: 4 KB, 256 MB, 4 PB; RSA rows break off as 'beyond any physical memory'); horizon lines with m7-horizon-icons (16 GB laptop / 30 qubits, supercomputer TBC, Earth TBC, universe about 10⁸⁰); gold 'You are here' at 8 qubits. Uncanonical powers-of-ten labels removed."
+			"notes": "Horizon lines use m7-horizon-icons. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-memory-mountain.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m7-memory-mountain.png and .md. Log-scale bars with section 6 values (binary units: 4 KB, 256 MB, 4 PB; RSA rows break off as 'beyond any physical memory'); horizon lines with m7-horizon-icons (16 GB laptop / 30 qubits, supercomputer TBC, Earth TBC, universe about 10⁸⁰); gold 'You are here' at 8 qubits. Uncanonical powers-of-ten labels removed. APPLIED 31 Oct 2026 (developer): follows this spec, with the horizon icons, placeholder TBC lines, a one-time rise and the horizontal phone layout."
 		},
 		{
 			"id": "m7-horizon-icons",
@@ -617,7 +617,7 @@
 				"'Last reviewed' date stamp"
 			],
 			"status": "approved",
-			"notes": "Use placeholder ranges labelled 'TBC'; the content author supplies the cited figures. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-estimates-timeline.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m7-estimates-timeline.png and .md. Logical (thousands) and physical (millions) qubit ranges as bars on a words-only order-of-magnitude axis, all 'range TBC' at placeholder positions; citation markers [1]-[4] with a 'source TBC' list; 'Last reviewed: TBC' stamp."
+			"notes": "Use placeholder ranges labelled 'TBC'; the content author supplies the cited figures. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-estimates-timeline.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m7-estimates-timeline.png and .md. Logical (thousands) and physical (millions) qubit ranges as bars on a words-only order-of-magnitude axis, all 'range TBC' at placeholder positions; citation markers [1]-[4] with a 'source TBC' list; 'Last reviewed: TBC' stamp. APPLIED 31 Oct 2026 (developer): range bars at placeholder positions, chips and stamp; all TBC until cited."
 		},
 		{
 			"id": "m7-board-card",
@@ -634,7 +634,7 @@
 				"3 Migrate long-lived data first to NIST post-quantum standards (ML-KEM, ML-DSA)"
 			],
 			"status": "approved",
-			"notes": "Should also print well on A4. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-board-card.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m7-board-card.png and .md. 'For the board · Three actions' with numbered navy squares and the three required actions; hairline card with a navy top rule; A4 print rendering and @media print rules."
+			"notes": "Should also print well on A4. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-board-card.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m7-board-card.png and .md. 'For the board · Three actions' with numbered navy squares and the three required actions; hairline card with a navy top rule; A4 print rendering and @media print rules. APPLIED 31 Oct 2026 (developer): follows this spec, with print styles."
 		}
 	]
 }

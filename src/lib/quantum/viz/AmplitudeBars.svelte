@@ -6,6 +6,7 @@
 	motion.
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { cubicOut } from 'svelte/easing';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import BandPlot, { type Tip } from './BandPlot.svelte';
@@ -31,9 +32,39 @@
 		bits?: number;
 		/** 'auto' scales the tallest bar to full height; 'unit' fixes the top at 100%. */
 		scale?: 'auto' | 'unit';
+		/** Replaces the generated summary sentence. */
+		summary?: string;
+		/** A caret and label under one band (SVG bars only). */
+		marker?: { index: number; text: string };
+		/** A bracket label over the bars (SVG bars only). */
+		bracket?: string;
+		/** A side panel beside the chart, such as controls. */
+		aside?: Snippet;
+		/** Width of the side panel column. */
+		asideWidth?: string;
+		/** Label every k-th outcome (otherwise as many as fit). */
+		labelEvery?: number;
+		/** Label for each outcome; defaults to a ket up to 2 qubits, else the number. */
+		label?: (i: number) => string;
+		/** Tooltip title for an outcome; defaults to "Outcome |ket>". */
+		tipTitle?: (i: number) => string;
 	};
 
-	let { title, probabilities, phases, bits, scale = 'auto' }: Props = $props();
+	let {
+		title,
+		probabilities,
+		phases,
+		bits,
+		scale = 'auto',
+		summary: summaryText,
+		marker,
+		bracket,
+		aside,
+		asideWidth,
+		label: labelProp,
+		labelEvery,
+		tipTitle
+	}: Props = $props();
 
 	const SVG_LIMIT = 64;
 	const H = 200;
@@ -71,7 +102,9 @@
 	let colour = (i: number): string => (phases ? phaseToColour(shown.phases[i]) : 'var(--navy)');
 	// Up to two qubits the outcome is written as a ket; above that as a number,
 	// with its bits underneath (chart style sheet, section 3).
-	let label = (i: number): string => (width <= 2 ? ket(i, width) : String(i));
+	let label = $derived(
+		labelProp ?? ((i: number): string => (width <= 2 ? ket(i, width) : String(i)))
+	);
 	let binary = $derived(width <= 2 ? undefined : (i: number) => i.toString(2).padStart(width, '0'));
 	let leader = $derived(topIndices(probabilities, 1)[0] ?? 0);
 
@@ -89,10 +122,11 @@
 		if (phases && p > 1e-12) {
 			rows.push({ label: 'Phase', value: phaseLabel(phases[i]), chip: phaseToColour(phases[i]) });
 		}
-		return { title: `Outcome ${ket(i, width)}`, rows };
+		return { title: tipTitle ? tipTitle(i) : `Outcome ${ket(i, width)}`, rows };
 	}
 
 	let summary = $derived.by(() => {
+		if (summaryText) return summaryText;
 		const lit = countAbove(probabilities);
 		const leaders = topIndices(probabilities, 4)
 			.map((i) => `${ket(i, width)} ${percent(probabilities[i])}`)
@@ -140,7 +174,7 @@
 	});
 </script>
 
-<ChartFigure {title} {summary} phaseKey={!!phases}>
+<ChartFigure {title} {summary} phaseKey={!!phases} {aside} {asideWidth}>
 	{#snippet chart()}
 		{#if n <= SVG_LIMIT}
 			<BandPlot
@@ -154,6 +188,9 @@
 				possible={(i) => probabilities[i] > 1e-9}
 				{label}
 				{binary}
+				{marker}
+				{bracket}
+				{labelEvery}
 				{tip}
 				start={leader}
 			/>
