@@ -66,9 +66,29 @@ describe('server-rendered components show the real state', () => {
 		const { body } = render(Histogram, {
 			props: { title: 'Measurements', distribution: session.finalDistribution, counts, bits: 4 }
 		});
-		expect(body).toContain('Predicted outcomes: 0 (25.0%), 4 (25.0%), 8 (25.0%), 12 (25.0%).');
-		expect(body).toContain('After 100 measurements');
-		expect(count(body, 'class="qte-observed')).toBe(4);
+		expect(body).toContain('After 100 measurements: 0, 4, 8 and 12 seen 25 times each.');
+		// Observed lines, each with its count above it.
+		expect(count(body, 'class="qte-observed ')).toBe(4);
+		expect(count(body, 'class="qte-observed-count')).toBe(4);
+		expect(body).not.toContain('qte-chart-aside');
+	});
+
+	it('Histogram before measuring: the possible outcomes, a fixed axis and the counter', () => {
+		const { body } = render(Histogram, {
+			props: {
+				title: 'Measurements',
+				distribution: session.finalDistribution,
+				bits: 4,
+				axisTop: 0.5,
+				successOf: (x: number) => x !== 0
+			}
+		});
+		expect(body).toContain(
+			'Four outcomes are possible, each with probability 1/4: 0, 4, 8 and 12.'
+		);
+		expect(body).toContain('>1/2</text>');
+		expect(body).toContain('No measurements yet. Each one gives 0, 4, 8 or 12.');
+		expect(body).toContain('outcomes 4, 8 and 12');
 	});
 
 	it('CircuitDiagram: every operation, stage headings and an accessible playhead', () => {
@@ -79,7 +99,9 @@ describe('server-rendered components show the real state', () => {
 		expect(count(body, 'qte-future')).toBe(16);
 		expect(body).toContain('role="slider"');
 		expect(body).toContain('aria-valuenow="4"');
-		expect(body).toContain('After operation 5 of 21, in Superposition');
+		expect(body).toContain('After H on q3 · Superposition');
+		// The status names operations, not indices: register blocks by their label.
+		expect(body).toContain('×7 mod 15');
 		expect(body).toContain('×7');
 		expect(body).toContain('mod 15');
 	});

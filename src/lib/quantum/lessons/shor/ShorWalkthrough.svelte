@@ -21,6 +21,7 @@
 	import FactorPanel from './FactorPanel.svelte';
 	import KeyPanel from './KeyPanel.svelte';
 	import OrderTable from './OrderTable.svelte';
+	import PeriodCases from './PeriodCases.svelte';
 	import StageStrip from './StageStrip.svelte';
 	import { LAST_QUANTUM_STAGE, STAGE_TITLES, narrate } from './narration';
 
@@ -52,6 +53,20 @@
 	let measurements = $state(0);
 	let measuring = $state(false);
 	let outcome = $derived(measured === undefined ? undefined : postProcess(measured, params));
+	/** Whether each counting value leads to the key, for the success counter. */
+	let successes = $derived(
+		Array.from({ length: 2 ** params.t }, (_, x) => postProcess(x, params).success)
+	);
+	/** The case whose worked steps are shown under the cases panel; this run's by default. */
+	let chosenCase: number | undefined = $state();
+	let shownCase = $derived(chosenCase ?? measured);
+	let shownOutcome = $derived(
+		shownCase === undefined
+			? undefined
+			: shownCase === measured
+				? outcome
+				: postProcess(shownCase, params)
+	);
 
 	// Run the simulation in a Web Worker once the page is live.
 	$effect(() => {
@@ -60,6 +75,7 @@
 		measured = undefined;
 		tally = undefined;
 		measurements = 0;
+		chosenCase = undefined;
 		current.connect();
 		return () => current.destroy();
 	});
@@ -98,6 +114,7 @@
 		for (let i = 0; i < counts.length; i++) next[i] = (tally?.[i] ?? 0) + counts[i];
 		tally = next;
 		measured = x;
+		chosenCase = undefined;
 		measurements += 1;
 		measuring = false;
 	}
@@ -121,10 +138,15 @@
 		</p>
 	</div>
 
-	<StageStrip stages={STAGE_TITLES} current={stage} {reachable} onselect={go} />
+	<StageStrip
+		stages={STAGE_TITLES}
+		current={stage}
+		{reachable}
+		lastQuantum={LAST_QUANTUM_STAGE + 1}
+		onselect={go}
+	/>
 
 	<div class="qte-narration" aria-live="polite">
-		<span class="eyebrow">Stage {stage + 1} of {STAGE_TITLES.length}: {STAGE_TITLES[stage]}</span>
 		<p>{narrate(stage, params, session.finalDistribution)}</p>
 	</div>
 
@@ -134,6 +156,10 @@
 			circuit={session.circuit}
 			afterOp={session.afterOp}
 			onseek={(p) => session.seekAfterOp(p)}
+			measure={Array.from(
+				{ length: session.circuit.counting.size },
+				(_, q) => session.circuit.counting.offset + q
+			)}
 		/>
 		<div class="qte-grid-row">
 			<StateGrid
@@ -151,22 +177,40 @@
 			distribution={session.finalDistribution}
 			counts={tally}
 			bits={session.circuit.counting.size}
-			phaseColumn
-		/>
-		<div class="qte-measure" data-measurements={measurements}>
-			<button class="button" type="button" disabled={measuring} onclick={measure}>
-				{measured === undefined ? 'Measure' : 'Measure again'}
-			</button>
-			{#if measured !== undefined}
-				<p role="status">
-					You measured <span class="mono">{measured}</span>, which is
-					<span class="mono">{outcome?.bits}</span> in binary.
-				</p>
-			{/if}
-		</div>
+			axisTop={preset === 'rsa15' ? 0.5 : undefined}
+			successOf={(x) => successes[x]}
+		>
+			{#snippet action()}
+				<div class="qte-measure" data-measurements={measurements}>
+					<button class="button" type="button" disabled={measuring} onclick={measure}>
+						{measured === undefined ? 'Measure' : 'Measure again'}
+					</button>
+				</div>
+			{/snippet}
+		</Histogram>
+		{#if measured !== undefined}
+			<p class="qte-measured" role="status">
+				You measured <span class="mono">{measured}</span>, which is
+				<span class="mono">{outcome?.bits}</span> in binary.
+			</p>
+		{/if}
 	{:else if outcome && stage === 5}
 		<div class="panel">
-			<ContinuedFractionLadder {outcome} {params} />
+			<PeriodCases
+				{params}
+				distribution={session.finalDistribution}
+				{measured}
+				selected={chosenCase}
+				onselect={(v) => (chosenCase = v)}
+			/>
+		</div>
+		<div class="panel">
+			<h3 class="qte-worked">
+				{shownCase === measured
+					? `Worked steps for this run: ${measured}`
+					: `Worked steps if the measurement had been ${shownCase}`}
+			</h3>
+			{#if shownOutcome}<ContinuedFractionLadder outcome={shownOutcome} {params} />{/if}
 			{#if outcome.order === undefined}
 				<button class="button qte-retry" type="button" disabled={measuring} onclick={measureAgain}
 					>Run the circuit again</button
@@ -271,7 +315,7 @@
 		display: grid;
 		gap: 0.3rem;
 		max-width: var(--content-narrow);
-		min-height: 6.5rem;
+		min-height: 5rem;
 	}
 
 	.qte-narration p {
@@ -292,15 +336,23 @@
 	}
 
 	.qte-measure {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem 1rem;
-		align-items: center;
+		display: grid;
+	}
+
+	.qte-measured {
+		margin: 0;
 	}
 
 	.panel {
 		display: grid;
 		gap: 0.75rem;
+	}
+
+	.qte-worked {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: 16px;
+		font-weight: 600;
 	}
 
 	.qte-retry {

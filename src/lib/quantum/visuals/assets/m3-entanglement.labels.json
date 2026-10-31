@@ -1,0 +1,76 @@
+{
+	"width": 640,
+	"height": 260,
+	"labels": [
+		{
+			"text": "qubit 1",
+			"x": 108,
+			"y": 160,
+			"align": "middle",
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "qubit 0",
+			"x": 228,
+			"y": 160,
+			"align": "middle",
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "00",
+			"x": 392,
+			"y": 94,
+			"align": "middle",
+			"style": "number",
+			"size": 18
+		},
+		{
+			"text": "11",
+			"x": 472,
+			"y": 94,
+			"align": "middle",
+			"style": "number",
+			"size": 18
+		},
+		{
+			"text": "01",
+			"x": 392,
+			"y": 166,
+			"align": "middle",
+			"style": "number",
+			"size": 18
+		},
+		{
+			"text": "10",
+			"x": 472,
+			"y": 166,
+			"align": "middle",
+			"style": "number",
+			"size": 18
+		},
+		{
+			"text": "50% each",
+			"x": 520,
+			"y": 94,
+			"style": "number",
+			"size": 14
+		},
+		{
+			"text": "never",
+			"x": 520,
+			"y": 166,
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "Measured together, the two qubits always agree",
+			"x": 320,
+			"y": 226,
+			"align": "middle",
+			"style": "label",
+			"size": 15
+		}
+	]
+}

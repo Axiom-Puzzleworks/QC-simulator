@@ -84,7 +84,9 @@ test('dragging across the circuit moves the playhead', async ({ page }) => {
 test('measuring samples the four peaks and tallies them', async ({ page }) => {
 	await openGallery(page);
 	await page.getByRole('button', { name: 'Measure 100 times' }).click();
-	const histogram = page.locator('.qte-chart-summary', { hasText: 'Predicted outcomes' });
+	const histogram = page
+		.locator('.qte-chart', { hasText: 'Measuring the counting register' })
+		.locator('.qte-chart-summary');
 	await expect(histogram).toContainText('After 100 measurements');
 	await page.getByRole('button', { name: 'Measure once' }).click();
 	await expect(histogram).toContainText('After 101 measurements');
@@ -101,7 +103,9 @@ test('switching to the 15-qubit N = 21 circuit uses the worker and the Canvas gr
 	await expect(page.locator('.qte-grid-frame canvas')).toHaveCount(1);
 	await playhead(page).focus();
 	await page.keyboard.press('End');
-	await expect(page.locator('.qte-circuit-status')).toContainText('After operation 81 of 81');
+	await expect(page.locator('.qte-circuit-status')).toContainText(
+		'After H on q9 · Inverse quantum Fourier transform'
+	);
 	expect(errors).toEqual([]);
 });
 
@@ -109,12 +113,20 @@ test('the grid reads out cells from the keyboard', async ({ page }) => {
 	await openGallery(page);
 	await playhead(page).focus();
 	await page.keyboard.press('End');
+	// Wait for the final frame before reading the grid.
+	await expect(page.locator('.qte-circuit-status')).toContainText('Inverse quantum');
+	await expect(page.locator('[data-cell="4,13"]')).toHaveCount(1);
 	await page.getByRole('application', { name: /Joint state/ }).focus();
+	// The first key press lands on the most probable cell (counting 0, target 1).
+	await page.keyboard.press('ArrowRight');
 	for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
-	await page.keyboard.press('ArrowDown');
-	await expect(page.locator('.qte-readout')).toHaveText(
-		'Counting 4, target 1: probability 6.25%, phase 0'
-	);
+	const tip = page.locator('.qte-grid-wrap .qte-tip');
+	await expect(tip).toContainText('Counting 4, target 1');
+	await expect(tip).toContainText('1/16');
+	await page.keyboard.press('PageDown');
+	await expect(tip).toContainText('Counting 4, target 5');
+	await page.keyboard.press('Escape');
+	await expect(tip).toHaveCount(0);
 });
 
 test('has no serious or critical accessibility violations', async ({ page }) => {

@@ -57,7 +57,8 @@ describe('module 4 playground on the server', () => {
 	it('the circuit status names no stage when the circuit has none', () => {
 		const circuit = { qubits: 1, registers: [], stages: [], ops: [op.h(0)] };
 		const body = text(render(CircuitDiagram, { props: { circuit, afterOp: 0 } }).body);
-		expect(body).toContain('After operation 1 of 1');
+		expect(body).toContain('After H on q0');
+		expect(body).not.toContain(' · ');
 		expect(body).not.toContain('of 1, in');
 	});
 });

@@ -25,15 +25,18 @@
 		title?: string;
 		/** Shown over the first wire when the circuit has no operations. */
 		emptyText?: string;
+		/** Qubits measured at the end, drawn as meters in a final column. */
+		measure?: readonly number[];
 	};
 
-	let { circuit, afterOp, onseek, title = 'Circuit', emptyText }: Props = $props();
+	let { circuit, afterOp, onseek, title = 'Circuit', emptyText, measure }: Props = $props();
 
 	const CELL = 40; // gate column and wire pitch
 	const BLOCK = 56; // register-block column
 	const GUTTER = 72;
 	const PAD = 8; // before the first column
 	const TOP = 32; // stage headings above the first wire
+	const STAGE_GAP = 24; // between stages (m5-circuit)
 
 	let n = $derived(circuit.ops.length);
 	let wide = (o: GateOp): boolean =>
@@ -41,18 +44,34 @@
 		o.kind === 'identity' ||
 		o.kind === 'oracle' ||
 		o.kind === 'diffusion';
-	// Left edge of each column, plus the end of the last one.
-	let edges = $derived.by(() => {
-		const xs = [PAD];
-		for (const o of circuit.ops) xs.push(xs[xs.length - 1] + (wide(o) ? BLOCK : CELL));
-		return xs;
+	// Left and right edge of each column, with a gap wherever the stage changes.
+	let columns = $derived.by(() => {
+		const starts: number[] = [];
+		const ends: number[] = [];
+		let x = PAD;
+		circuit.ops.forEach((o, i) => {
+			if (i > 0 && o.stage !== circuit.ops[i - 1].stage) x += STAGE_GAP;
+			starts.push(x);
+			x += wide(o) ? BLOCK : CELL;
+			ends.push(x);
+		});
+		return { starts, ends, end: x };
 	});
-	let W = $derived(edges[edges.length - 1] + 24);
+	/** The measurement column, after the last operation. */
+	let measureX = $derived(measure?.length ? columns.end + (n ? STAGE_GAP : 0) : undefined);
+	let W = $derived((measureX === undefined ? columns.end : measureX + CELL) + 24);
 	let H = $derived(TOP + circuit.qubits * CELL + 14);
 	let wire = (q: number): number => TOP + q * CELL + CELL / 2;
-	let centre = (i: number): number => (edges[i] + edges[i + 1]) / 2;
-	/** The x of the playhead after `position` (-1 is before everything). */
-	let boundary = (position: number): number => edges[position + 1];
+	let centre = (i: number): number => (columns.starts[i] + columns.ends[i]) / 2;
+	/** The x of the playhead after `position` (-1 is before everything): in the gap after it. */
+	let boundary = (position: number): number =>
+		n === 0
+			? PAD
+			: position < 0
+				? columns.starts[0] - 2
+				: position >= n - 1
+					? columns.ends[n - 1] + 2
+					: (columns.ends[position] + columns.starts[position + 1]) / 2;
 
 	const SYMBOL: Record<string, string> = {
 		h: 'H',
@@ -85,6 +104,30 @@
 	function span(o: GateOp): { top: number; bottom: number } {
 		const qs = opQubits(o);
 		return { top: wire(Math.min(...qs)), bottom: wire(Math.max(...qs)) };
+	}
+
+	/** A plain name for an operation, for the status line and hover titles. */
+	function opName(o: GateOp): string {
+		switch (o.kind) {
+			case 'single': {
+				const c = o.controls?.[0];
+				if (c !== undefined && o.gate === 'x') return `CNOT, q${c} to q${o.target}`;
+				return `${SYMBOL[o.gate]}${c !== undefined ? `, controlled by q${c},` : ''} on q${o.target}`;
+			}
+			case 'phase': {
+				const c = o.controls?.[0];
+				if (c === undefined) return `${o.label ?? 'Phase'} on q${o.target}`;
+				return angleText(o)
+					? `Controlled phase ${angleText(o)}, q${c} to q${o.target}`
+					: `CZ, q${c} and q${o.target}`;
+			}
+			case 'swap':
+				return `SWAP q${o.a} and q${o.b}`;
+			case 'identity':
+				return `${o.label ?? '×1'}, nothing to do`;
+			default:
+				return o.label ?? o.kind;
+		}
 	}
 
 	/** The angle of a controlled phase, with a true minus sign; none for CZ (angle pi). */
@@ -135,7 +178,7 @@
 	}
 
 	// Keep the playhead in view: when it leaves the visible part, scroll it back
-	// to about a third of the width (300 ms, instant with reduced motion).
+	// to about two thirds of the width (m5-circuit; 300 ms, instant with reduced motion).
 	let scroller: HTMLDivElement | undefined = $state();
 	$effect(() => {
 		const x = boundary(afterOp);
@@ -143,20 +186,22 @@
 		const { scrollLeft, clientWidth } = scroller;
 		if (x < scrollLeft + 16 || x > scrollLeft + clientWidth - 16) {
 			scroller.scrollTo({
-				left: Math.max(0, x - clientWidth / 3),
+				left: Math.max(0, x - (clientWidth * 2) / 3),
 				behavior: prefersReducedMotion.current ? 'auto' : 'smooth'
 			});
 		}
 	});
 
+	// Names the operation rather than its index: "After ×4 mod 15 · Modular exponentiation".
 	let valueText = $derived(
-		afterOp < 0
+		afterOp < 0 || n === 0
 			? 'Before the first operation'
-			: `After operation ${afterOp + 1} of ${n}${currentStage?.title ? `, in ${currentStage.title}` : ''}`
+			: `After ${opName(circuit.ops[afterOp])}${currentStage?.title ? ` · ${currentStage.title}` : ''}`
 	);
+	let figureWidth = $state(800);
 </script>
 
-<figure class="qte-circuit">
+<figure class="qte-circuit" bind:clientWidth={figureWidth}>
 	<figcaption>
 		<span class="qte-circuit-title">{title}</span>
 		<span class="qte-circuit-status" aria-live="polite">{valueText}</span>
@@ -191,14 +236,15 @@
 					seek(positionFromPointer(e));
 				}}
 				onpointermove={(e) => dragging && seek(positionFromPointer(e))}
+				class:qte-grabbing={dragging}
 				onpointerup={() => (dragging = false)}
 				onpointercancel={() => (dragging = false)}
 			>
 				<!-- Stage headings: Inter 12 muted over a hairline; the current stage
 				     in Inter 600 ink over a 2 px navy rule. -->
 				{#each stages.filter((s) => s.id !== '') as s (s.first)}
-					{@const x0 = edges[s.first] + 2}
-					{@const x1 = edges[s.last + 1] - 2}
+					{@const x0 = columns.starts[s.first]}
+					{@const x1 = columns.ends[s.last]}
 					{@const current = s === currentStage}
 					<line
 						class="qte-stage-rule"
@@ -230,7 +276,7 @@
 					{@const x = centre(i)}
 					{@const { top, bottom } = span(o)}
 					<g class="qte-op" class:qte-future={i > afterOp} class:qte-applied={i === afterOp}>
-						<title>{o.label ?? o.kind}{o.kind === 'identity' ? ` (${o.reason})` : ''}</title>
+						<title>{o.kind === 'identity' ? `${o.label ?? '×1'}: ${o.reason}` : opName(o)}</title>
 						{#if o.kind === 'oracle' || o.kind === 'diffusion'}
 							<rect
 								class="qte-box"
@@ -341,6 +387,23 @@
 					</g>
 				{/each}
 
+				<!-- Measurement: meters on the measured wires, in a column of their own. -->
+				{#if measureX !== undefined && measure}
+					{@const cx = measureX + CELL / 2}
+					<line class="qte-stage-rule" x1={measureX} x2={measureX + CELL} y1="22" y2="22" />
+					<text class="qte-stage" x={measureX} y="14">Measure</text>
+					<g class="qte-op" class:qte-future={afterOp < n - 1}>
+						<title>Measure {measure.map((q) => `q${q}`).join(', ')}</title>
+						{#each measure as q (q)}
+							{@const w = wire(q)}
+							<rect class="qte-box" x={cx - 14} y={w - 14} width="28" height="28" rx="2" />
+							<path class="qte-link" d="M{cx - 8},{w + 7} A8,8 0 0 1 {cx + 8},{w + 7}" />
+							<path class="qte-link" d="M{cx},{w + 7} L{cx + 5.5},{w - 5}" />
+							<circle class="qte-dot" {cx} cy={w + 7} r="1.75" />
+						{/each}
+					</g>
+				{/if}
+
 				<!-- Playhead: gold-bronze, 2 px, with a 10 x 10 handle on top. -->
 				<g
 					class="qte-playhead"
@@ -362,6 +425,23 @@
 			</svg>
 		</div>
 	</div>
+	{#if onseek && figureWidth < 560}
+		<!-- On a phone, buttons replace dragging as the main control. -->
+		<div class="qte-step-buttons">
+			<button
+				class="button-secondary"
+				type="button"
+				disabled={afterOp <= -1}
+				onclick={() => seek(afterOp - 1)}>‹ Step back</button
+			>
+			<button
+				class="button-secondary"
+				type="button"
+				disabled={afterOp >= n - 1}
+				onclick={() => seek(afterOp + 1)}>Step forward ›</button
+			>
+		</div>
+	{/if}
 </figure>
 
 <style>
@@ -396,6 +476,13 @@
 		font-family: var(--font-mono);
 		font-size: 12px;
 		color: var(--muted);
+	}
+
+	@media (max-width: 560px) {
+		.qte-circuit-status {
+			flex-basis: 100%;
+			font-size: 11.5px;
+		}
 	}
 
 	.qte-circuit-body {
@@ -553,11 +640,8 @@
 		stroke-width: 1.5;
 	}
 
-	/* Hover, and the operation the playhead has just passed (gold tint). */
-	.qte-op:hover .qte-box:not(.qte-dashed) {
-		fill: var(--surface-inset);
-	}
-
+	/* The operation the playhead has just passed takes the gold tint. Gates in a
+	   drawn circuit are not editable, so they have no hover state (m5-circuit). */
 	.qte-applied .qte-box:not(.qte-dashed),
 	.qte-applied .qte-target {
 		fill: var(--accent-tint);
@@ -572,8 +656,41 @@
 		stroke-width: 2;
 	}
 
+	.qte-playhead {
+		cursor: grab;
+	}
+
+	.qte-grabbing,
+	.qte-grabbing .qte-playhead {
+		cursor: grabbing;
+	}
+
 	.qte-handle {
 		fill: var(--accent);
+		transform-box: fill-box;
+		transform-origin: center;
+		transition: transform var(--qte-motion-fast, 300ms) ease-out;
+	}
+
+	/* Hover and dragging: the handle grows to 14 x 14; while dragging the line is 3 px. */
+	.qte-playhead:hover .qte-handle,
+	.qte-dragging .qte-handle {
+		transform: scale(1.4);
+	}
+
+	.qte-dragging line {
+		stroke-width: 3;
+	}
+
+	.qte-step-buttons {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+	}
+
+	.qte-step-buttons button {
+		padding-inline: 8px;
+		white-space: nowrap;
 	}
 
 	.qte-handle-focus {

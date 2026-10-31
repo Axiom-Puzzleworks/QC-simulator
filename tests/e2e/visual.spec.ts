@@ -18,7 +18,9 @@ test('circuit diagram at the start and at the end', async ({ page }) => {
 	await expect(circuit).toHaveScreenshot('circuit-start.png', options);
 	await page.getByRole('slider', { name: 'Circuit position' }).focus();
 	await page.keyboard.press('End');
-	await expect(page.locator('.qte-circuit-status')).toContainText('21 of 21');
+	await expect(page.locator('.qte-circuit-status')).toContainText(
+		'After H on q3 · Inverse quantum Fourier transform'
+	);
 	await expect(circuit).toHaveScreenshot('circuit-end.png', options);
 });
 

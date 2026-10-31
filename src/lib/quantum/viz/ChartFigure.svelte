@@ -20,9 +20,11 @@
 		legend?: Snippet;
 		/** Show the 40 px phase key at the top right (charts coloured by phase). */
 		phaseKey?: boolean;
+		/** A side panel beside the chart (below it on narrow screens), such as a counter. */
+		aside?: Snippet;
 	};
 
-	let { title, summary, chart, table, footer, legend, phaseKey = false }: Props = $props();
+	let { title, summary, chart, table, footer, legend, phaseKey = false, aside }: Props = $props();
 
 	// $props.id() is identical on the server and in the browser, so hydration matches.
 	const uid = $props.id();
@@ -30,7 +32,7 @@
 	let showTable = $state(false);
 </script>
 
-<figure class="qte-chart">
+<figure class="qte-chart" class:qte-has-aside={!!aside}>
 	<figcaption class:qte-with-key={phaseKey}>
 		<span class="qte-chart-title">{title}</span>
 		<span class="qte-chart-summary">{summary}</span>
@@ -38,6 +40,7 @@
 	{#if phaseKey}<span class="qte-chart-key"><PhaseKey /></span>{/if}
 	{#if legend}<p class="qte-chart-legend">{@render legend()}</p>{/if}
 	{@render chart()}
+	{#if aside}<div class="qte-chart-aside">{@render aside()}</div>{/if}
 	{#if footer}{@render footer()}{/if}
 	<button
 		type="button"
@@ -68,6 +71,24 @@
 
 	.qte-chart {
 		position: relative;
+	}
+
+	/* With a side panel: the panel takes a 206 px column beside every other row. */
+	@media (min-width: 900px) {
+		.qte-has-aside {
+			grid-template-columns: minmax(0, 1fr) 206px;
+			column-gap: 24px;
+		}
+
+		.qte-has-aside > :not(.qte-chart-aside) {
+			grid-column: 1;
+		}
+
+		.qte-chart-aside {
+			grid-column: 2;
+			grid-row: 1 / span 6;
+			align-self: start;
+		}
 	}
 
 	.qte-chart-key {

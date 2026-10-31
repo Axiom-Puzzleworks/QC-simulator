@@ -1,0 +1,94 @@
+{
+	"width": 960,
+	"height": 320,
+	"labels": [
+		{
+			"text": "TLS",
+			"x": 144,
+			"y": 200,
+			"align": "middle",
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "Card authentication",
+			"x": 312,
+			"y": 200,
+			"align": "middle",
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "Code signing",
+			"x": 480,
+			"y": 200,
+			"align": "middle",
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "HSM key wrapping",
+			"x": 648,
+			"y": 200,
+			"align": "middle",
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "Staff identity",
+			"x": 816,
+			"y": 200,
+			"align": "middle",
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "web and app",
+			"x": 144,
+			"y": 222,
+			"align": "middle",
+			"style": "label",
+			"size": 13
+		},
+		{
+			"text": "EMV",
+			"x": 312,
+			"y": 222,
+			"align": "middle",
+			"style": "label",
+			"size": 13
+		},
+		{
+			"text": "software and updates",
+			"x": 480,
+			"y": 222,
+			"align": "middle",
+			"style": "label",
+			"size": 13
+		},
+		{
+			"text": "keys protecting keys",
+			"x": 648,
+			"y": 222,
+			"align": "middle",
+			"style": "label",
+			"size": 13
+		},
+		{
+			"text": "PKI",
+			"x": 816,
+			"y": 222,
+			"align": "middle",
+			"style": "label",
+			"size": 13
+		},
+		{
+			"text": "Each one relies on RSA today",
+			"x": 480,
+			"y": 282,
+			"align": "middle",
+			"style": "label",
+			"size": 13
+		}
+	]
+}

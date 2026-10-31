@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { createKey } from '../../../src/lib/quantum/algorithms/rsa-toy.ts';
 import {
 	SHOR_PRESETS,
+	buildOrderFindingCircuit,
 	postProcess,
 	runOrderFinding
 } from '../../../src/lib/quantum/algorithms/shor.ts';
@@ -15,6 +16,9 @@ import ContinuedFractionLadder from '../../../src/lib/quantum/lessons/shor/Conti
 import FactorPanel from '../../../src/lib/quantum/lessons/shor/FactorPanel.svelte';
 import KeyPanel from '../../../src/lib/quantum/lessons/shor/KeyPanel.svelte';
 import OrderTable from '../../../src/lib/quantum/lessons/shor/OrderTable.svelte';
+import PeriodCases from '../../../src/lib/quantum/lessons/shor/PeriodCases.svelte';
+import { runCircuit } from '../../../src/lib/quantum/core/circuit.ts';
+import { marginalFrom } from '../../../src/lib/quantum/worker/engine.ts';
 import ShorWalkthrough from '../../../src/lib/quantum/lessons/shor/ShorWalkthrough.svelte';
 import Lesson from '../../../src/lib/quantum/lessons/breaking-the-key.svx';
 
@@ -122,12 +126,32 @@ describe('Shor panels render the specification numbers', () => {
 	});
 });
 
+describe('from a measurement to the period: every case at once', () => {
+	it('shows the four outcomes, their checks and both success rates', () => {
+		const circuit = buildOrderFindingCircuit(spec);
+		const distribution = marginalFrom(runCircuit(circuit).state.probabilities(), circuit.counting);
+		const body = text(
+			render(PeriodCases, {
+				props: { params: spec, distribution, measured: 4, onselect: () => {} }
+			}).body
+		);
+		expect(body).toContain('This run measured 4');
+		expect(body).toContain('4/16 = 0.25');
+		expect(body).toContain('7⁴ = 1 · passes');
+		expect(body).toContain('7² ≠ 1 · fails');
+		expect(body).toContain('multiple r = 4 · passes');
+		expect(body).toContain('via the multiple');
+		expect(body).toContain('no information; try again');
+		expect(body).toContain('Success rate 75% with the multiple check, 50% without.');
+	});
+});
+
 describe('module 5 on the server', () => {
 	it('the walkthrough opens on stage 1 with the real state', () => {
 		const { body } = render(ShorWalkthrough, { props: {} });
 		expect(body.split('data-cell=').length - 1).toBe(1);
 		expect(body).toContain('data-cell="0,1"');
-		expect(text(body)).toContain('Stage 1 of 8: Setup');
+		expect(text(body)).toContain('Stage 1 of 8 · Setup');
 		expect(text(body)).toContain('the target register is set to 1');
 	});
 

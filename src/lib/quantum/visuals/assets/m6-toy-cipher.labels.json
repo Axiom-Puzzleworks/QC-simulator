@@ -1,0 +1,77 @@
+{
+	"width": 720,
+	"height": 300,
+	"labels": [
+		{
+			"text": "plaintext",
+			"x": 112,
+			"y": 160,
+			"align": "middle",
+			"style": "label",
+			"size": 14
+		},
+		{
+			"text": "Toy-4",
+			"x": 344,
+			"y": 80,
+			"align": "middle",
+			"style": "title",
+			"size": 20
+		},
+		{
+			"text": "with key ?",
+			"x": 348,
+			"y": 112,
+			"align": "start",
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "ciphertext",
+			"x": 580,
+			"y": 160,
+			"align": "middle",
+			"style": "label",
+			"size": 14
+		},
+		{
+			"text": "candidate key",
+			"x": 112,
+			"y": 268,
+			"align": "middle",
+			"style": "label",
+			"size": 14
+		},
+		{
+			"text": "Checker",
+			"x": 344,
+			"y": 216,
+			"align": "middle",
+			"style": "title",
+			"size": 18
+		},
+		{
+			"text": "does this key fit the pair?",
+			"x": 344,
+			"y": 238,
+			"align": "middle",
+			"style": "label",
+			"size": 13
+		},
+		{
+			"text": "yes or no",
+			"x": 540,
+			"y": 226,
+			"style": "label",
+			"size": 15
+		},
+		{
+			"text": "Toy-4 is not AES",
+			"x": 344,
+			"y": 162,
+			"align": "middle",
+			"style": "label",
+			"size": 13
+		}
+	]
+}

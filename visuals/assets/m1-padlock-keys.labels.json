@@ -1,0 +1,38 @@
+{
+	"width": 480,
+	"height": 280,
+	"labels": [
+		{
+			"text": "public key",
+			"x": 140,
+			"y": 222,
+			"align": "middle",
+			"style": "label",
+			"size": 18
+		},
+		{
+			"text": "anyone can snap it shut",
+			"x": 140,
+			"y": 244,
+			"align": "middle",
+			"style": "label",
+			"size": 13
+		},
+		{
+			"text": "private key",
+			"x": 340,
+			"y": 222,
+			"align": "middle",
+			"style": "label",
+			"size": 18
+		},
+		{
+			"text": "only this opens it",
+			"x": 340,
+			"y": 244,
+			"align": "middle",
+			"style": "label",
+			"size": 13
+		}
+	]
+}

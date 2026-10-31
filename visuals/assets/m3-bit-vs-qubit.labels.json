@@ -1,0 +1,66 @@
+{
+	"width": 720,
+	"height": 300,
+	"labels": [
+		{
+			"text": "1",
+			"x": 228,
+			"y": 124,
+			"style": "number",
+			"size": 18
+		},
+		{
+			"text": "0",
+			"x": 228,
+			"y": 192,
+			"style": "number",
+			"size": 18
+		},
+		{
+			"text": "A bit: one or the other",
+			"x": 172,
+			"y": 270,
+			"align": "middle",
+			"style": "label",
+			"size": 16
+		},
+		{
+			"text": "0",
+			"x": 380,
+			"y": 158,
+			"align": "middle",
+			"style": "number",
+			"size": 16
+		},
+		{
+			"text": "1",
+			"x": 540,
+			"y": 158,
+			"align": "middle",
+			"style": "number",
+			"size": 16
+		},
+		{
+			"text": "P(0) = 75.0%",
+			"x": 540,
+			"y": 203,
+			"style": "number",
+			"size": 14
+		},
+		{
+			"text": "P(1) = 25.0%",
+			"x": 540,
+			"y": 231,
+			"style": "number",
+			"size": 14
+		},
+		{
+			"text": "A qubit: a weighted mix until measured",
+			"x": 460,
+			"y": 270,
+			"align": "middle",
+			"style": "label",
+			"size": 16
+		}
+	]
+}

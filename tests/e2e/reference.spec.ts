@@ -20,7 +20,7 @@ async function measureSuccess(page: Page): Promise<void> {
 		await page.getByRole('button', { name: /^Measure( again)?$/ }).click();
 		await expect(panel).toHaveAttribute('data-measurements', String(before + 1));
 		const x = Number(
-			(await panel.locator('[role=status]').textContent())?.match(/measured (\d+)/)?.[1]
+			(await page.locator('.qte-measured').textContent())?.match(/measured (\d+)/)?.[1]
 		);
 		if (x !== 0) return;
 	}
@@ -81,7 +81,7 @@ test.describe('desktop, 1280 wide', () => {
 			'm5-histogram'
 		);
 		await next('Continued fractions');
-		await shot(page.locator('.qte-walkthrough .panel'), 'm5-continued-fractions');
+		await shot(page.locator('.qte-cases'), 'm5-continued-fractions');
 		await next('Factors');
 		await shot(page.locator('.qte-walkthrough .panel'), 'm5-factors');
 		await next('Private key');
@@ -138,8 +138,18 @@ test.describe('phone, 375 wide', () => {
 
 	test('modules 5 and 4 on a phone', async ({ page }) => {
 		await page.goto(`${EXPLORER}/breaking-the-key`);
+		await expect(page.locator('.qte-params')).toHaveAttribute('data-backend', 'worker');
 		await page.locator('.qte-walkthrough').scrollIntoViewIfNeeded();
 		await shot(page, 'mobile-m5-walkthrough');
+		const step = page.getByRole('button', { name: 'Next stage' });
+		for (let i = 0; i < 4; i++) await step.click();
+		await measureSuccess(page);
+		await shot(
+			page.locator('.qte-chart', { hasText: 'What a measurement can give' }),
+			'mobile-m5-histogram'
+		);
+		await step.click();
+		await shot(page.locator('.qte-cases'), 'mobile-m5-continued-fractions');
 		await page.goto(`${EXPLORER}/building-circuits`);
 		await page.locator('.qte-playground').scrollIntoViewIfNeeded();
 		await shot(page, 'mobile-m4-playground');

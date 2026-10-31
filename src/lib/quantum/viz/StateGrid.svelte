@@ -1,18 +1,21 @@
 <!--
 	The joint state of two registers as a grid: one column per counting value,
-	one row per target value. A cell's strength is its probability; its colour is
-	its phase. This is where the Shor "staircase" and "four peaks" appear.
+	one row per target value. A cell's coloured square has an area proportional
+	to its probability; its colour is its phase. This is where the Shor
+	"staircase" and "four peaks" appear. Built to the chart style sheet and
+	visuals/specs/m5-state-grid.md.
 
 	SVG up to 1,024 cells (the 16 x 16 Shor grid has 256), so it prerenders and is
 	readable without the picture; Canvas above that. The grid is one keyboard tab
-	stop: arrow keys move a cursor whose cell is read out, rather than 256 stops.
+	stop: arrow keys move a current cell (Home and End to the row ends, Page Up
+	and Page Down four rows), shown with a tooltip, or on a phone in a readout.
 -->
 <script lang="ts">
 	import { cubicOut } from 'svelte/easing';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import ChartFigure from './ChartFigure.svelte';
 	import { phaseLabel, phaseToColour } from './colour';
-	import { percent } from './format';
+	import { probabilityTick, topIndices } from './format';
 	import { interpolateFrames } from './interpolate';
 
 	type Props = {
@@ -28,24 +31,24 @@
 	let { title, probabilities, phases, countingBits, targetBits }: Props = $props();
 
 	const SVG_CELL_LIMIT = 1024;
-	const TOP = 24; // room for the horizontal axis titles (chart style sheet, section 3)
+	const TOP = 4;
 
 	let cols = $derived(2 ** countingBits);
 	let rows = $derived(2 ** targetBits);
 	// Laid out in real pixels from the measured width, so labels stay at 11 px
-	// or more on a phone: cells of 17 to 24 px, 2 px gaps (section 9).
+	// or more on a phone: a 26 px pitch (24 px cells, 2 px gaps), or 18 on a phone.
 	let frameWidth = $state(560);
 	let phone = $derived(frameWidth < 480);
-	let LEFT = $derived(phone ? 36 : 58);
+	let LEFT = $derived(phone ? 24 : 48);
 	let cell = $derived(
 		cols <= 16
-			? Math.max(17, Math.min(24, Math.floor((Math.min(frameWidth, 560) - LEFT - 8) / cols)))
-			: Math.max(2, Math.floor(640 / cols))
+			? phone
+				? Math.max(14, Math.min(18, Math.floor((frameWidth - LEFT - 4) / cols)))
+				: 26
+			: Math.max(2, Math.floor(Math.min(640, frameWidth - LEFT - 8) / cols))
 	);
-	let W = $derived(LEFT + cols * cell + 8);
+	let W = $derived(LEFT + cols * cell + 4);
 	let H = $derived(TOP + rows * cell + 22);
-	// Every label when cells are wide enough, otherwise 0, 4, 8, 12 and the last.
-	let labelled = (v: number, count: number): boolean => !phone || v % 4 === 0 || v === count - 1;
 	let index = (x: number, y: number): number => x + cols * y;
 
 	const tween = Tween.of(() => ({ probabilities, phases }), {
@@ -71,52 +74,95 @@
 	let lit = $derived(
 		Array.from({ length: probabilities.length }, (_, i) => i).filter((i) => probabilities[i] > 1e-9)
 	);
+	let litCols = $derived(new Set(lit.map((i) => i % cols)));
+	let litRows = $derived(new Set(lit.map((i) => Math.floor(i / cols))));
+	// Axis numbers: all of them when there is room; on a phone every 4th, the
+	// last, and every value that holds probability.
+	let labelled = (v: number, count: number, held: Set<number>): boolean =>
+		count <= 32 && (!phone || v % 4 === 0 || v === count - 1 || held.has(v));
+
 	let summary = $derived.by(() => {
 		if (lit.length === 0) return 'No cell has any probability.';
-		const xs = [...new Set(lit.map((i) => i % cols))].sort((a, b) => a - b);
-		const ys = [...new Set(lit.map((i) => Math.floor(i / cols)))].sort((a, b) => a - b);
+		const xs = [...litCols].sort((a, b) => a - b);
+		const ys = [...litRows].sort((a, b) => a - b);
 		const list = (v: number[]): string =>
 			v.length > 8 ? `${v.slice(0, 8).join(', ')} and ${v.length - 8} more` : v.join(', ');
 		return `${lit.length} of ${probabilities.length} cells have probability. Counting values: ${list(xs)}. Target values: ${list(ys)}.`;
 	});
 
-	let cursor = $state({ x: 0, y: 0 });
-	let active = $state(false);
-	let readout = $derived.by(() => {
-		const i = index(cursor.x, cursor.y);
-		const p = probabilities[i] ?? 0;
-		return `Counting ${cursor.x}, target ${cursor.y}: probability ${percent(p)}${p > 1e-9 ? `, phase ${phaseLabel(phases[i])}` : ''}`;
+	// The current cell: moved by keyboard or pointer; on a phone the readout
+	// starts on the most probable cell.
+	let cursor: { x: number; y: number } | undefined = $state();
+	let start = $derived.by(() => {
+		const i = topIndices(probabilities, 1)[0] ?? 0;
+		return { x: i % cols, y: Math.floor(i / cols) };
 	});
+	let current = $derived(cursor ?? (phone ? start : undefined));
+
+	function describe(at: { x: number; y: number }) {
+		const i = index(at.x, at.y);
+		const p = probabilities[i] ?? 0;
+		return {
+			title: `Counting ${at.x}, target ${at.y}`,
+			probability: probabilityTick(p),
+			phase: p > 1e-9 ? phaseLabel(phases[i]) : undefined,
+			chip: p > 1e-9 ? phaseToColour(phases[i]) : undefined
+		};
+	}
+	let info = $derived(current ? describe(current) : undefined);
+	let announcement = $derived(
+		cursor && info
+			? `${info.title}: probability ${info.probability}${info.phase ? `, phase ${info.phase}` : ''}`
+			: ''
+	);
 
 	function onkeydown(event: KeyboardEvent): void {
-		const moves: Record<string, [number, number]> = {
-			ArrowLeft: [-1, 0],
-			ArrowRight: [1, 0],
-			ArrowUp: [0, -1],
-			ArrowDown: [0, 1]
+		const at = cursor ?? start;
+		const moves: Record<string, (c: { x: number; y: number }) => { x: number; y: number }> = {
+			ArrowLeft: (c) => ({ x: c.x - 1, y: c.y }),
+			ArrowRight: (c) => ({ x: c.x + 1, y: c.y }),
+			ArrowUp: (c) => ({ x: c.x, y: c.y - 1 }),
+			ArrowDown: (c) => ({ x: c.x, y: c.y + 1 }),
+			Home: (c) => ({ x: 0, y: c.y }),
+			End: (c) => ({ x: cols - 1, y: c.y }),
+			PageUp: (c) => ({ x: c.x, y: c.y - 4 }),
+			PageDown: (c) => ({ x: c.x, y: c.y + 4 })
 		};
+		if (event.key === 'Escape') {
+			cursor = undefined;
+			return;
+		}
 		const move = moves[event.key];
 		if (!move) return;
 		event.preventDefault();
-		active = true;
+		const next = cursor === undefined ? at : move(at);
 		cursor = {
-			x: Math.min(cols - 1, Math.max(0, cursor.x + move[0])),
-			y: Math.min(rows - 1, Math.max(0, cursor.y + move[1]))
+			x: Math.min(cols - 1, Math.max(0, next.x)),
+			y: Math.min(rows - 1, Math.max(0, next.y))
 		};
 	}
 
-	function onpointermove(event: PointerEvent): void {
+	function cellAt(event: PointerEvent): { x: number; y: number } | undefined {
 		const svg = event.currentTarget as SVGSVGElement;
 		const box = svg.getBoundingClientRect();
 		const px = ((event.clientX - box.left) / box.width) * W;
 		const py = ((event.clientY - box.top) / box.height) * H;
 		const x = Math.floor((px - LEFT) / cell);
 		const y = Math.floor((py - TOP) / cell);
-		if (x >= 0 && x < cols && y >= 0 && y < rows) {
-			cursor = { x, y };
-			active = true;
-		}
+		return x >= 0 && x < cols && y >= 0 && y < rows ? { x, y } : undefined;
 	}
+
+	// The tooltip sits 8 px above the current cell, kept inside the frame, and
+	// flips below it near the top.
+	let tipStyle = $derived.by(() => {
+		if (!current) return '';
+		const cx = LEFT + current.x * cell + cell / 2;
+		const top = TOP + current.y * cell;
+		const left = Math.min(Math.max(cx, 90), Math.max(90, W - 90));
+		return top > 80
+			? `left:${left}px;top:${top - 8}px;transform:translate(-50%,-100%)`
+			: `left:${left}px;top:${top + cell + 8}px;transform:translate(-50%,0)`;
+	});
 
 	let canvas: HTMLCanvasElement | undefined = $state();
 	$effect(() => {
@@ -143,106 +189,159 @@
 			);
 		}
 	});
+
+	let sortedLit = $derived(
+		[...lit].sort((a, b) => (a % cols) - (b % cols) || Math.floor(a / cols) - Math.floor(b / cols))
+	);
 </script>
 
 <ChartFigure {title} {summary} phaseKey>
 	{#snippet chart()}
-		<!-- role="application" is the ARIA role for a custom keyboard widget such as
-		     this arrow-key cursor; Svelte's lint does not count it as interactive.
-		     The end-to-end axe scan checks the result. -->
-		<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-		<div
-			class="qte-grid-frame"
-			role="application"
-			tabindex="0"
-			aria-roledescription="state grid"
-			aria-label="{title}. Use the arrow keys to read individual cells."
-			{onkeydown}
-			onfocus={() => (active = true)}
-			bind:clientWidth={frameWidth}
-		>
-			{#if cols * rows <= SVG_CELL_LIMIT}
-				<svg
-					class="qte-grid-svg"
-					viewBox="0 0 {W} {H}"
-					width={W}
-					height={H}
-					aria-hidden="true"
-					{onpointermove}
-					onpointerleave={() => (active = false)}
-				>
-					{#each Array.from({ length: rows }, (_, y) => y) as y (y)}
-						{#if labelled(y, rows)}
-							<text
-								class="qte-tick"
-								x={LEFT - 6}
-								y={TOP + y * cell + cell / 2}
-								dominant-baseline="middle"
-								text-anchor="end">{y}</text
-							>
-						{/if}
-						{#each Array.from({ length: cols }, (_, x) => x) as x (x)}
-							{@const i = index(x, y)}
-							<rect
-								class="qte-cell-bg"
-								x={LEFT + x * cell + 1}
-								y={TOP + y * cell + 1}
-								width={cell - 2}
-								height={cell - 2}
-							/>
-							{#if shown.probabilities[i] > 1e-9}
-								{@const s = (cell - 2) * side(shown.probabilities[i])}
+		<div class="qte-grid-wrap" bind:clientWidth={frameWidth}>
+			{#if phone}
+				<p class="qte-axis-name">Rows: target register value / Columns: counting register value</p>
+			{:else}
+				<p class="qte-axis-name">
+					Target register value <span class="qte-axis-tag">· Rows</span>
+				</p>
+			{/if}
+			<!-- role="application" is the ARIA role for a custom keyboard widget such as
+			     this arrow-key cursor; Svelte's lint does not count it as interactive.
+			     The end-to-end axe scan checks the result. -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+			<div
+				class="qte-grid-frame"
+				role="application"
+				tabindex="0"
+				aria-roledescription="state grid"
+				aria-label="{title}. Point at a cell, or use the arrow keys to read individual cells."
+				{onkeydown}
+				onblur={() => (cursor = undefined)}
+				style:width="{W}px"
+			>
+				{#if cols * rows <= SVG_CELL_LIMIT}
+					<svg
+						class="qte-grid-svg"
+						viewBox="0 0 {W} {H}"
+						width={W}
+						height={H}
+						aria-hidden="true"
+						onpointermove={(e) => {
+							if (e.pointerType === 'mouse') cursor = cellAt(e);
+						}}
+						onpointerdown={(e) => {
+							const c = cellAt(e);
+							if (c) cursor = c;
+						}}
+						onpointerleave={(e) => {
+							if (e.pointerType === 'mouse') cursor = undefined;
+						}}
+					>
+						{#each Array.from({ length: rows }, (_, y) => y) as y (y)}
+							{#if labelled(y, rows, litRows)}
+								<text
+									class="qte-tick"
+									class:qte-held={litRows.has(y)}
+									x={LEFT - 8}
+									y={TOP + y * cell + cell / 2}
+									dominant-baseline="middle"
+									text-anchor="end">{y}</text
+								>
+							{/if}
+							{#each Array.from({ length: cols }, (_, x) => x) as x (x)}
+								{@const i = index(x, y)}
 								<rect
-									class="qte-cell"
-									data-cell="{x},{y}"
-									x={LEFT + x * cell + 1 + (cell - 2 - s) / 2}
-									y={TOP + y * cell + 1 + (cell - 2 - s) / 2}
-									width={s}
-									height={s}
-									rx={Math.min(2, s / 4)}
-									fill={phaseToColour(shown.phases[i])}
+									class="qte-cell-bg"
+									x={LEFT + x * cell + 1}
+									y={TOP + y * cell + 1}
+									width={cell - 2}
+									height={cell - 2}
+									rx="2"
 								/>
+								{#if shown.probabilities[i] > 1e-9}
+									{@const s = (cell - 2) * side(shown.probabilities[i])}
+									<rect
+										class="qte-cell"
+										data-cell="{x},{y}"
+										x={LEFT + x * cell + 1 + (cell - 2 - s) / 2}
+										y={TOP + y * cell + 1 + (cell - 2 - s) / 2}
+										width={s}
+										height={s}
+										rx={Math.min(2, s / 4)}
+										fill={phaseToColour(shown.phases[i])}
+									/>
+								{/if}
+							{/each}
+						{/each}
+						{#each Array.from({ length: cols }, (_, x) => x) as x (x)}
+							{#if labelled(x, cols, litCols)}
+								<text
+									class="qte-tick"
+									class:qte-held={litCols.has(x)}
+									x={LEFT + x * cell + cell / 2}
+									y={TOP + rows * cell + 15}
+									text-anchor="middle">{x}</text
+								>
 							{/if}
 						{/each}
-					{/each}
-					{#each Array.from({ length: cols }, (_, x) => x) as x (x)}
-						{#if cols <= 32 && labelled(x, cols)}
-							<text
-								class="qte-tick"
-								x={LEFT + x * cell + cell / 2}
-								y={TOP + rows * cell + 15}
-								text-anchor="middle">{x}</text
-							>
+						{#if current}
+							<rect
+								class="qte-cursor"
+								x={LEFT + current.x * cell - 2}
+								y={TOP + current.y * cell - 2}
+								width={cell + 4}
+								height={cell + 4}
+								rx="3"
+							/>
 						{/if}
-					{/each}
-					<!-- Axis titles: horizontal, above their axis, never rotated. -->
-					<text class="qte-axis" x={LEFT - 6} y="12" text-anchor="end">Target ↓</text>
-					<text class="qte-axis" x={LEFT + 1} y="12">Counting register value →</text>
-					{#if active}
-						<rect
-							class="qte-cursor"
-							x={LEFT + cursor.x * cell + 0.5}
-							y={TOP + cursor.y * cell + 0.5}
-							width={cell - 1}
-							height={cell - 1}
-							rx="3"
-						/>
-					{/if}
-				</svg>
-			{:else}
-				<canvas
-					bind:this={canvas}
-					class="qte-grid-svg"
-					style:aspect-ratio="{W} / {H}"
-					aria-hidden="true"
-				></canvas>
+					</svg>
+				{:else}
+					<canvas
+						bind:this={canvas}
+						class="qte-grid-svg"
+						style:aspect-ratio="{W} / {H}"
+						aria-hidden="true"
+					></canvas>
+				{/if}
+				{#if info && !phone}
+					<div class="qte-tip" style={tipStyle} aria-hidden="true">
+						<p class="qte-tip-title">{info.title}</p>
+						<p class="qte-tip-row">
+							<span>Probability</span><span class="mono">{info.probability}</span>
+						</p>
+						{#if info.phase}
+							<p class="qte-tip-row">
+								<span>Phase</span><span class="mono"
+									><i class="qte-chip" style:background={info.chip}></i>{info.phase}</span
+								>
+							</p>
+						{/if}
+					</div>
+				{/if}
+			</div>
+			{#if !phone}
+				<p class="qte-axis-name qte-axis-cols" style:padding-left="{LEFT}px">
+					Counting register value <span class="qte-axis-tag">· Columns</span>
+				</p>
 			{/if}
+			{#if phone && info}
+				<div class="qte-readout" aria-hidden="true">
+					<p class="qte-tip-row"><span>Counting</span><span class="mono">{current?.x}</span></p>
+					<p class="qte-tip-row"><span>Target</span><span class="mono">{current?.y}</span></p>
+					<p class="qte-tip-row">
+						<span>Probability</span><span class="mono">{info.probability}</span>
+					</p>
+					{#if info.phase}
+						<p class="qte-tip-row">
+							<span>Phase</span><span class="mono"
+								><i class="qte-chip" style:background={info.chip}></i>{info.phase}</span
+							>
+						</p>
+					{/if}
+				</div>
+			{/if}
+			<p class="qte-visually-hidden" aria-live="polite">{announcement}</p>
 		</div>
-	{/snippet}
-	{#snippet footer()}
-		<p class="qte-readout mono" aria-live="polite">
-			{active ? readout : 'Point at a cell, or focus the grid and use the arrow keys.'}
-		</p>
 	{/snippet}
 	{#snippet table()}
 		<table>
@@ -255,12 +354,16 @@
 				</tr>
 			</thead>
 			<tbody>
-				{#each lit.slice(0, 512) as i (i)}
+				{#each sortedLit.slice(0, 512) as i (i)}
 					<tr>
 						<td>{i % cols}</td>
 						<td>{Math.floor(i / cols)}</td>
-						<td>{percent(probabilities[i])}</td>
-						<td>{phaseLabel(phases[i])}</td>
+						<td>{probabilityTick(probabilities[i])}</td>
+						<td
+							><i class="qte-chip" style:background={phaseToColour(phases[i])}></i>{phaseLabel(
+								phases[i]
+							)}</td
+						>
 					</tr>
 				{/each}
 			</tbody>
@@ -269,9 +372,36 @@
 </ChartFigure>
 
 <style>
+	.qte-grid-wrap {
+		position: relative;
+		display: grid;
+		gap: 8px;
+		min-width: 0;
+	}
+
+	.qte-axis-name {
+		margin: 0;
+		font-size: 12px;
+		color: var(--muted);
+	}
+
+	.qte-axis-tag {
+		font-family: var(--font-mono);
+		font-size: 10.5px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
 	.qte-grid-frame {
-		overflow-x: auto;
-		border-radius: var(--radius-xs);
+		position: relative;
+		max-width: 100%;
+		overflow: visible;
+		border-radius: 2px;
+	}
+
+	.qte-grid-frame:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 4px;
 	}
 
 	.qte-grid-svg {
@@ -283,12 +413,6 @@
 
 	.qte-cell-bg {
 		fill: var(--qte-chart-empty, #eef1ee);
-		rx: 2px;
-	}
-
-	.qte-grid-frame:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 2px;
 	}
 
 	.qte-cursor {
@@ -303,19 +427,63 @@
 		fill: var(--muted);
 	}
 
-	.qte-axis {
-		font-family: var(--font-sans);
-		font-size: 12px;
-		fill: var(--muted);
+	.qte-tick.qte-held {
+		fill: var(--text);
+	}
+
+	.qte-tip {
+		position: absolute;
+		z-index: 2;
+		width: max-content;
+		min-width: 10rem;
+		padding: 8px 12px;
+		background: var(--surface);
+		border: 1px solid var(--border-strong);
+		border-radius: 4px;
+		pointer-events: none;
 	}
 
 	.qte-readout {
-		min-height: 1.4em;
-		margin: 0;
 		padding: 8px 12px;
 		background: var(--surface-inset);
 		border-radius: 4px;
+	}
+
+	.qte-tip-title {
+		margin: 0 0 4px;
 		font-size: 12px;
+		font-weight: 600;
 		color: var(--text);
+	}
+
+	.qte-tip-row {
+		display: flex;
+		justify-content: space-between;
+		gap: 1.25rem;
+		margin: 0;
+		font-size: 12px;
+		line-height: 20px;
+		color: var(--muted);
+	}
+
+	.qte-tip-row .mono {
+		color: var(--text);
+	}
+
+	.qte-chip {
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		margin-right: 6px;
+		border-radius: 2px;
+	}
+
+	.qte-visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 </style>

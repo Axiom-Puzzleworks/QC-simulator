@@ -74,8 +74,8 @@
 				"One-line promise: 'Watch a quantum computer break a (tiny) RSA key'",
 				"A recognisable motif from module 5 (the four peaks)"
 			],
-			"status": "placeholder",
-			"notes": ""
+			"status": "approved",
+			"notes": "DRAFT FOR REVIEW 31 Oct 2026: assets/og-image.png (1200x630, real fonts). Brand mark and name; the promise 'Watch a quantum computer break a (tiny) RSA key'; the module 5 four peaks at 0, 4, 8, 12 in navy; a gold rule; N = 15 = 3 × 5. ALT TEXT: 'Quantum Threat Explorer. Watch a quantum computer break a (tiny) RSA key. A chart with four equal peaks at 0, 4, 8 and 12.'"
 		},
 		{
 			"id": "landing-hero",
@@ -90,7 +90,7 @@
 				"A padlock or key motif",
 				"A suggestion of a quantum state (bars or a grid) without decoding detail"
 			],
-			"status": "draft-for-review",
+			"status": "approved",
 			"notes": "Context: see reference/page-landing.png. DRAFT FOR REVIEW 31 Oct 2026: assets/landing-hero.svg (960x400, 2.5 px stroke, navy and gold only) and .labels.json. One left-to-right story using the style-tile motifs: a closed padlock, then a 16 x 16 state grid with the after-inverse-QFT pattern in navy (no phase colour, no decoding detail), then the open padlock, whose shackle is the single accent. ALT TEXT: 'A closed padlock labelled a locked message, an arrow to a grid of squares labelled a simulated quantum computer, and an arrow to an open padlock labelled the lock opened.'"
 		},
 		{
@@ -112,7 +112,7 @@
 				"6 haystack or bars",
 				"7 mountain"
 			],
-			"status": "draft-for-review",
+			"status": "approved",
 			"notes": "Context: see reference/page-landing.png. DRAFT FOR REVIEW 31 Oct 2026: assets/module-thumbnails-0.svg to -7.svg (160x96 each, 2 px stroke, 4 px corners, one gold-bronze accent each, no text, no labels). ALT TEXT (decorative beside the card title; use alt='' unless shown alone): 0 'A document on a timeline running to a future point'; 1 'Two circles feeding a machine that outputs one'; 2 'A clock face with fifteen hour marks'; 3 'A circle with an axis and a state arrow'; 4 'Three circuit wires with gates and a playhead'; 5 'An open padlock'; 6 'A row of short bars with one tall bar'; 7 'A curve rising steeply into a wall, with a marker at its foot'."
 		},
 		{
@@ -186,8 +186,8 @@
 				"Migration time band",
 				"Quantum arrival as an uncertain range, not a date"
 			],
-			"status": "placeholder",
-			"notes": "No specific year for quantum arrival; show a shaded range labelled 'uncertain'. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m0-hndl-timeline.png."
+			"status": "approved",
+			"notes": "No specific year for quantum arrival; show a shaded range labelled 'uncertain'. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m0-hndl-timeline.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m0-hndl-timeline.png and .md. Today marker; migration band; draggable lifetime band (handle and focus ring) with slider twins; quantum arrival as a hatched gold-tint range labelled 'uncertain · a range, not a date'; the overlap in gold-bronze. No years shown (none in section 6); visitor inputs appear live. Frames: at risk, and safe."
 		},
 		{
 			"id": "m1-prime-machine",
@@ -203,8 +203,8 @@
 				"Forward arrow labelled 'easy'",
 				"Reverse arrow blocked, labelled 'hard'"
 			],
-			"status": "placeholder",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m1-prime-machine.png."
+			"status": "approved",
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m1-prime-machine.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m1-prime-machine.png and .md. Machine diagram: 3 and 5 into ×, forward 'easy' to 15; the reverse path blocked by the style-tile padlock, 'hard'. Uncanonical trial-division and 64-bit/RSA-2048 rows left out."
 		},
 		{
 			"id": "m1-padlock-keys",
@@ -219,8 +219,8 @@
 				"An open padlock labelled 'public key'",
 				"A key labelled 'private key'"
 			],
-			"status": "placeholder",
-			"notes": ""
+			"status": "approved",
+			"notes": "DRAFT FOR REVIEW 31 Oct 2026: assets/m1-padlock-keys.svg (480x280, 2.5 px) and .labels.json. Open padlock (navy) labelled public key, 'anyone can snap it shut'; gold key labelled private key, 'only this opens it'. ALT TEXT: 'An open padlock labelled public key: anyone can snap it shut. A key labelled private key: only this opens it.'"
 		},
 		{
 			"id": "m1-rsa-in-the-bank",
@@ -238,8 +238,8 @@
 				"HSM key wrapping",
 				"Staff identity / PKI"
 			],
-			"status": "placeholder",
-			"notes": "Generic iconography only; no real bank or vendor branding."
+			"status": "approved",
+			"notes": "Generic iconography only; no real bank or vendor branding. DRAFT FOR REVIEW 31 Oct 2026: assets/m1-rsa-in-the-bank.svg (960x320, 2.5 px, generic icons, no brands) and .labels.json. Browser with padlock (TLS, web and app); card with chip (card authentication, EMV); signed document (code signing); server with key (HSM key wrapping); ID badge with no face (staff identity, PKI); one gold line joins all five: 'Each one relies on RSA today'. ALT TEXT: 'Five places a bank relies on RSA today: TLS for web and app; card authentication (EMV); code signing; HSM key wrapping; staff identity (PKI).'"
 		},
 		{
 			"id": "m2-clock-dial",
@@ -255,8 +255,8 @@
 				"Highlight 7 and 13",
 				"Annotation 7^3 = 343 = 22 x 15 + 13"
 			],
-			"status": "placeholder",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-clock-dial.png."
+			"status": "approved",
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-clock-dial.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m2-clock-dial.png and .md. Encrypt (7, 4, 13; 7³ = 343 = 22 × 15 + 13) and Decrypt (13, 4, 7; 13³ mod 15 = 2197 mod 15 = 7) frames; start ringed in navy, answer in gold; Encrypt/Decrypt segmented control."
 		},
 		{
 			"id": "m2-key-panel",
@@ -273,8 +273,8 @@
 				"e = 3 (public), d = 3 (private)",
 				"Note that e = d is a coincidence of the toy size"
 			],
-			"status": "placeholder",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-key-panel.png."
+			"status": "approved",
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-key-panel.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m2-key-panel.png and .md. Public half (padlock; N = 15, e = 3) and private half (gold tint, gold key; p, q = 3, 5; φ(N) = 8; d = 3), with the e = d coincidence note. The factorisation moves out of the public half."
 		},
 		{
 			"id": "m2-euclid-ladder",
@@ -289,8 +289,8 @@
 				"Steps for e = 3, phi = 8",
 				"Result d = 3, check 3 x 3 = 9 = 1 mod 8"
 			],
-			"status": "placeholder",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-euclid-ladder.png."
+			"status": "approved",
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m2-euclid-ladder.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m2-euclid-ladder.png and .md. Four stepped rungs (section 6 table), the current rung in gold tint, future rungs dashed; Next step / Back; result 'working back: 3 × 3 − 1 × 8 = 1, so d = 3', check 3 × 3 = 9 = 1 mod 8."
 		},
 		{
 			"id": "m3-bit-vs-qubit",
@@ -305,8 +305,8 @@
 				"Switch labelled 0 / 1",
 				"Qubit shown as two weighted probabilities"
 			],
-			"status": "placeholder",
-			"notes": ""
+			"status": "approved",
+			"notes": "DRAFT FOR REVIEW 31 Oct 2026: assets/m3-bit-vs-qubit.svg (720x300, 2.5 px) and .labels.json. A light switch (lever up, labelled 1 / 0) beside a dial whose gold needle sits a quarter of the way to 1, with two bars for the default state, P(0) = 75.0% and P(1) = 25.0%. ALT TEXT: 'A bit: a light switch labelled 1 and 0, one or the other. A qubit: a dial between 0 and 1 and two bars, P(0) = 75.0% and P(1) = 25.0%, a weighted mix until measured.'"
 		},
 		{
 			"id": "m3-bloch-sphere",
@@ -323,8 +323,8 @@
 				"State arrow in navy with gold handle",
 				"P(0) and P(1) bars"
 			],
-			"status": "placeholder",
-			"notes": "Orthographic projection; must work as flat SVG. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m3-bloch-sphere.png."
+			"status": "approved",
+			"notes": "Orthographic projection; must work as flat SVG. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m3-bloch-sphere.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m3-bloch-sphere.png and .md. Orthographic flat SVG (azimuth 30°, elevation 15°, formulas in the .md); equator and x-z meridian as hairlines, dashed behind; navy arrow, gold handle with hover, focus and drag states; phase-coloured P bars with values. Frames: the default state (θ = 60°, phase π/4) and |+i⟩ with focus. Phone readout."
 		},
 		{
 			"id": "m3-interference",
@@ -341,8 +341,8 @@
 				"Phase slider",
 				"Cancel state and reinforce state"
 			],
-			"status": "placeholder",
-			"notes": "This is the single most important idea for LO4. Clarity over decoration. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m3-interference.png."
+			"status": "approved",
+			"notes": "This is the single most important idea for LO4. Clarity over decoration. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m3-interference.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m3-interference.png and .md. Path 1 + Path 2 = Together as one equation; same scale and zero line; slider with 0°, 45°, 90°, 135°, 180° ticks; presets show their angles; a 'Chance of outcome 0' gauge with the verdict. Frames: cancel 180° (0%), reinforce 0° (100%, focused), quarter turn 90° (50.0%). Gold reserved for the controlled path and its handle."
 		},
 		{
 			"id": "m3-entanglement",
@@ -357,8 +357,8 @@
 				"Two qubits linked",
 				"Outcome pairs 00 and 11 only"
 			],
-			"status": "placeholder",
-			"notes": "Context: see reference/m3-entanglement.png."
+			"status": "approved",
+			"notes": "Context: see reference/m3-entanglement.png. DRAFT FOR REVIEW 31 Oct 2026: assets/m3-entanglement.svg (640x260, 2.5 px) and .labels.json. Two qubits (qubit 1, qubit 0) joined by the single gold link; arrow to outcome tiles: 00 and 11 outlined (50% each), 01 and 10 recessed (never). ALT TEXT: 'Two linked qubits, qubit 1 and qubit 0. Measured together they always agree: outcomes 00 and 11 at 50% each; 01 and 10 never.'"
 		},
 		{
 			"id": "m4-gate-playground",
@@ -376,8 +376,8 @@
 				"Task card: 'Make an entangled pair'",
 				"Undo, redo, reset"
 			],
-			"status": "placeholder",
-			"notes": "Must also work at 375px wide (palette becomes a tap-to-place sheet). Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m4-gate-playground.png, reference/mobile-m4-playground.png."
+			"status": "approved",
+			"notes": "Must also work at 375px wide (palette becomes a tap-to-place sheet). Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m4-gate-playground.png, reference/mobile-m4-playground.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m4-gate-playground.png and .md. Frames: task 'Make an entangled pair' solved (H q0, CNOT q0 to q1; 00 and 11 at 50%) and free play on 4 qubits placing CNOT (16 bars, 0000 and 0001 at 50%). Palette with glyph icons and states; on-wire drop targets replace the 'Add to q0' buttons on desktop; qubit stepper; Clear renamed Reset per the manifest. Phone: 'Add a gate' bottom sheet with wire buttons."
 		},
 		{
 			"id": "m5-stage-strip",
@@ -399,7 +399,7 @@
 				"Private key"
 			],
 			"status": "approved",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-stage-strip.png, reference/mobile-m5-walkthrough.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-stage-strip.png and .md. Refinement: progress rules (navy visited, gold current, hairline not reached); stages grouped 'On the quantum computer' (1-5) and 'On an ordinary computer' (6-8); content-sized segments; 'Stage n of 8' caption; phone step-through with prev/next and an 8-step bar."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-stage-strip.png, reference/mobile-m5-walkthrough.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-stage-strip.png and .md. Refinement: progress rules (navy visited, gold current, hairline not reached); stages grouped 'On the quantum computer' (1-5) and 'On an ordinary computer' (6-8); content-sized segments; 'Stage n of 8' caption; phone step-through with prev/next and an 8-step bar. APPLIED 31 Oct 2026 (developer): StageStrip follows this spec, including the two groups and the phone layout."
 		},
 		{
 			"id": "m5-state-grid",
@@ -417,7 +417,7 @@
 				"Frame 4 after inverse QFT: 16 lit cells, counting 0, 4, 8, 12 crossed with target 1, 4, 7, 13, each cell probability 1/16 (so each counting column totals 1/4), with the phases given in BRIEF.md section 5: column 0 all phase 0, column 8 alternating 0 and pi, columns 4 and 12 stepping through all four quarter turns"
 			],
 			"status": "approved",
-			"notes": "Numbers are fixed by the specification; see BRIEF.md 'Canonical numbers'. Do not invent values. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-state-grid-1-setup.png, reference/m5-state-grid-2-superposition.png, reference/m5-state-grid-3-modexp.png, reference/m5-state-grid-4-after-iqft.png, reference/mobile-m5-walkthrough.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-state-grid.png and .md. Four 560x560 frames exactly per section 6, with the frame 4 phases from the approved phase map. Horizontal axis names (no rotation); ink labels only on values holding probability; phase key in panel; hover and focus tooltip (probability, phase). Phone: 18 px pitch, labels never below 11 px (fixes the brief's named weakness), readout panel."
+			"notes": "Numbers are fixed by the specification; see BRIEF.md 'Canonical numbers'. Do not invent values. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-state-grid-1-setup.png, reference/m5-state-grid-2-superposition.png, reference/m5-state-grid-3-modexp.png, reference/m5-state-grid-4-after-iqft.png, reference/mobile-m5-walkthrough.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-state-grid.png and .md. Four 560x560 frames exactly per section 6, with the frame 4 phases from the approved phase map. Horizontal axis names (no rotation); ink labels only on values holding probability; phase key in panel; hover and focus tooltip (probability, phase). Phone: 18 px pitch, labels never below 11 px (fixes the brief's named weakness), readout panel. APPLIED 31 Oct 2026 (developer): StateGrid follows this spec. Loading and error states not built (the grid is never empty or slow at this size)."
 		},
 		{
 			"id": "m5-circuit",
@@ -439,7 +439,7 @@
 				"Playhead"
 			],
 			"status": "approved",
-			"notes": "Use gate-glyphs for the individual symbols. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-circuit.png, reference/mobile-m5-walkthrough.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-circuit.png and .md. All 21 operations in the existing order, drawn with the approved gate glyphs; inverse QFT angles -pi/2, -pi/4, -pi/8 (sponsor-approved). Stage rules neutral, current stage navy, gold only on the playhead and the just-applied tint; the status names the operation; playhead states (hover, focus, drag) as a slider; phone sideways scroll with Step back / Step forward."
+			"notes": "Use gate-glyphs for the individual symbols. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-circuit.png, reference/mobile-m5-walkthrough.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-circuit.png and .md. All 21 operations in the existing order, drawn with the approved gate glyphs; inverse QFT angles -pi/2, -pi/4, -pi/8 (sponsor-approved). Stage rules neutral, current stage navy, gold only on the playhead and the just-applied tint; the status names the operation; playhead states (hover, focus, drag) as a slider; phone sideways scroll with Step back / Step forward. APPLIED 31 Oct 2026 (developer): CircuitDiagram follows this spec, with the measure column, named status line and phone step buttons. Where gate-glyphs said one third, the playhead now scrolls to two thirds, as this later spec says."
 		},
 		{
 			"id": "m5-histogram",
@@ -457,7 +457,7 @@
 				"Success / failure counter"
 			],
 			"status": "approved",
-			"notes": "Navy and gold-bronze only; no phase colour on this chart. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-histogram.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-histogram.png and .md. Navy and gold-bronze only. Frames before and after the sponsor-approved ideal run of 20 (5 each at 0, 4, 8, 12; 15 successes, 5 failures, 75%). Tally marks with counts in gold ink; new success/failure counter panel; ticks 0, 1/4, 1/2; legend above; phone counter row."
+			"notes": "Navy and gold-bronze only; no phase colour on this chart. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-histogram.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-histogram.png and .md. Navy and gold-bronze only. Frames before and after the sponsor-approved ideal run of 20 (5 each at 0, 4, 8, 12; 15 successes, 5 failures, 75%). Tally marks with counts in gold ink; new success/failure counter panel; ticks 0, 1/4, 1/2; legend above; phone counter row. APPLIED 31 Oct 2026 (developer): Histogram follows this spec with the success counter and fixed 1/2 axis. Not built: the tally mark rising from the baseline (it appears at once)."
 		},
 		{
 			"id": "m5-continued-fractions",
@@ -475,7 +475,7 @@
 				"Measured 0 -> no information, run fails"
 			],
 			"status": "approved",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-continued-fractions.png, reference/m5-factors.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-continued-fractions.png and .md. All four measured cases as left-to-right rows (measured, x/16, fraction, candidate r, check, result), this run's row in gold tint, footer with the 75% / 50% success rates. Continued-fraction notation [0; 4] left to the existing worked-steps text (not in section 6). Phone: stacked cases, current expanded."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-continued-fractions.png, reference/m5-factors.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m5-continued-fractions.png and .md. All four measured cases as left-to-right rows (measured, x/16, fraction, candidate r, check, result), this run's row in gold tint, footer with the 75% / 50% success rates. Continued-fraction notation [0; 4] left to the existing worked-steps text (not in section 6). Phone: stacked cases, current expanded. APPLIED 31 Oct 2026 (developer): new PeriodCases panel above the worked steps; choosing a row shows that case. Success rates are computed from the state, not typed in."
 		},
 		{
 			"id": "m5-padlock-open",
@@ -509,8 +509,8 @@
 				"Label 'Toy-4 is not AES'",
 				"Checker answers yes or no for a candidate key"
 			],
-			"status": "placeholder",
-			"notes": "Context: see reference/m6-toy-cipher-pairs.png."
+			"status": "approved",
+			"notes": "Context: see reference/m6-toy-cipher-pairs.png. DRAFT FOR REVIEW 31 Oct 2026: assets/m6-toy-cipher.svg (720x300, 2.5 px) and .labels.json. Top row: plaintext (document) to Toy-4 with an unknown key (the gold key, the one accent) to ciphertext, with 'Toy-4 is not AES' under the box. Bottom row: candidate key to Checker ('does this key fit the pair?') to yes or no. ALT TEXT: 'A plaintext goes through Toy-4 with an unknown key to make a ciphertext; Toy-4 is not AES. A candidate key goes into a checker that answers yes or no: does this key fit the pair?'"
 		},
 		{
 			"id": "m6-amplitude-bars",
@@ -527,8 +527,8 @@
 				"Frame overshooting (tall bar falling)",
 				"Iteration slider"
 			],
-			"status": "placeholder",
-			"notes": "Use n = 6 (64 bars) for the mockup. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-amplitude-bars.png."
+			"status": "approved",
+			"notes": "Use n = 6 (64 bars) for the mockup. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-amplitude-bars.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m6-amplitude-bars.png and .md. Frames at iteration 0 (all equal, with an 'every key equal' bracket), 6 (the peak, slider focused) and 8 (the overshoot), n = 6. Fixed 0-100% axis; side panel with an iteration slider 0-8, a 9-bar strip of P(right key) from section 6, and a readout with the classical 32 tries. Wrong keys' phase turns π from iteration 6 (olive). The right key is only named 'the right key'."
 		},
 		{
 			"id": "m6-rotation",
@@ -544,8 +544,8 @@
 				"Axis 'everything else'",
 				"State vector and its successive positions"
 			],
-			"status": "placeholder",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-rotation.png."
+			"status": "approved",
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-rotation.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m6-rotation.png and .md. Axes 'the answer' and 'everything else'; positions at (2k+1)·asin(1/8); past dots filled, future hollow, numbered; navy vector with a gold tip as the one accent. No degree figures (not in section 6); the readout uses the section 6 probabilities. Frames at iterations 6 and 8."
 		},
 		{
 			"id": "m6-effective-bits",
@@ -561,8 +561,8 @@
 				"AES-256 -> 128 effective bits",
 				"Caveat line: Grover does not parallelise cheaply"
 			],
-			"status": "placeholder",
-			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-effective-bits.png."
+			"status": "approved",
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-effective-bits.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m6-effective-bits.png and .md. AES-128 128 to 64 bits and AES-256 256 to 128 bits on one 256-bit scale (outline = length, navy = effective); the AES-256 row in gold tint, 'still considered safe'; a single caveat line on parallelism. Uncanonical figures from the current table (2^127, sqrt 1,000, 585 years, the toy row) are removed."
 		},
 		{
 			"id": "m7-memory-mountain",
@@ -580,8 +580,8 @@
 				"RSA-512 and RSA-2048: beyond any physical memory",
 				"'You are here' marker at 8 qubits"
 			],
-			"status": "placeholder",
-			"notes": "Horizon lines use m7-horizon-icons. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-memory-mountain.png."
+			"status": "approved",
+			"notes": "Horizon lines use m7-horizon-icons. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-memory-mountain.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m7-memory-mountain.png and .md. Log-scale bars with section 6 values (binary units: 4 KB, 256 MB, 4 PB; RSA rows break off as 'beyond any physical memory'); horizon lines with m7-horizon-icons (16 GB laptop / 30 qubits, supercomputer TBC, Earth TBC, universe about 10⁸⁰); gold 'You are here' at 8 qubits. Uncanonical powers-of-ten labels removed."
 		},
 		{
 			"id": "m7-horizon-icons",
@@ -598,8 +598,8 @@
 				"Earth",
 				"Universe / galaxy"
 			],
-			"status": "placeholder",
-			"notes": "Line icons, 1.5px stroke, navy."
+			"status": "approved",
+			"notes": "Line icons, 1.5px stroke, navy. DRAFT FOR REVIEW 31 Oct 2026: assets/m7-horizon-icons-laptop.svg, -supercomputer.svg, -earth.svg, -universe.svg (48x48, 1.5 px navy line icons, no text). ALT TEXT: decorative beside their labels (alt=''); alone: 'Laptop', 'Supercomputer', 'Earth', 'Galaxy'."
 		},
 		{
 			"id": "m7-estimates-timeline",
@@ -616,8 +616,8 @@
 				"Citation markers",
 				"'Last reviewed' date stamp"
 			],
-			"status": "placeholder",
-			"notes": "Use placeholder ranges labelled 'TBC'; the content author supplies the cited figures. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-estimates-timeline.png."
+			"status": "approved",
+			"notes": "Use placeholder ranges labelled 'TBC'; the content author supplies the cited figures. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-estimates-timeline.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m7-estimates-timeline.png and .md. Logical (thousands) and physical (millions) qubit ranges as bars on a words-only order-of-magnitude axis, all 'range TBC' at placeholder positions; citation markers [1]-[4] with a 'source TBC' list; 'Last reviewed: TBC' stamp."
 		},
 		{
 			"id": "m7-board-card",
@@ -633,8 +633,8 @@
 				"2 Build crypto-agility",
 				"3 Migrate long-lived data first to NIST post-quantum standards (ML-KEM, ML-DSA)"
 			],
-			"status": "placeholder",
-			"notes": "Should also print well on A4. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-board-card.png."
+			"status": "approved",
+			"notes": "Should also print well on A4. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m7-board-card.png. DRAFT FOR REVIEW 31 Oct 2026: specs/m7-board-card.png and .md. 'For the board · Three actions' with numbered navy squares and the three required actions; hairline card with a navy top rule; A4 print rendering and @media print rules."
 		}
 	]
 }

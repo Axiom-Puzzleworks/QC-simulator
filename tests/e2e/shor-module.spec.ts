@@ -27,7 +27,7 @@ const stageButton = (page: Page, title: string) =>
 /** Measure until the outcome satisfies `accept`. Returns the measured value. */
 async function measureUntil(page: Page, accept: (x: number) => boolean): Promise<number> {
 	const panel = page.locator('.qte-measure');
-	const status = panel.locator('[role=status]');
+	const status = page.locator('.qte-measured');
 	for (let attempt = 0; attempt < 80; attempt++) {
 		// The measurement returns from the worker asynchronously: wait until the
 		// count advances, so the status read is this measurement, not the last.
@@ -47,7 +47,7 @@ test('the prerendered page contains the lesson, its maths and stage 1 before Jav
 	const html = await (await request.get(MODULE)).text();
 	expect(html).toContain('What this means for the board');
 	expect(html.split('<math').length - 1).toBeGreaterThan(20);
-	expect(html).toContain('Stage 1 of 8: Setup');
+	expect(html).toContain('Stage 1 of 8');
 	expect(html.split('data-cell=').length - 1).toBe(1);
 });
 

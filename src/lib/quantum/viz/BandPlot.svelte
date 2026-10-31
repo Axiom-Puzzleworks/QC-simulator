@@ -34,6 +34,8 @@
 		binary?: (i: number) => string;
 		/** Observed frequencies (histogram), drawn as gold-bronze lines. */
 		observed?: ArrayLike<number>;
+		/** Text above each observed line, such as its count. */
+		observedLabel?: (i: number) => string;
 		tip: (i: number) => Tip;
 		/** Where the phone readout starts: the most likely mark. */
 		start: number;
@@ -51,6 +53,7 @@
 		label,
 		binary,
 		observed,
+		observedLabel,
 		tip,
 		start
 	}: Props = $props();
@@ -202,6 +205,11 @@
 						y1={y(observed[i])}
 						y2={y(observed[i])}
 					/>
+					{#if observedLabel}
+						<text class="qte-observed-count" x={cx(i)} y={y(observed[i]) - 8}
+							>{observedLabel(i)}</text
+						>
+					{/if}
 				{/if}
 				{#if i % labelStep === 0}
 					<text class="qte-outcome" class:qte-possible={possible(i)} x={cx(i)} y={BASE + 17}
@@ -306,6 +314,17 @@
 		stroke: var(--accent);
 		stroke-width: 3;
 		stroke-linecap: butt;
+	}
+
+	.qte-observed-count {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		fill: var(--accent-ink);
+		text-anchor: middle;
+		/* A halo keeps the count legible where it sits over a bar. */
+		paint-order: stroke;
+		stroke: var(--surface);
+		stroke-width: 3px;
 	}
 
 	.qte-hover {
