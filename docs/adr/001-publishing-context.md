@@ -33,6 +33,7 @@
 - The simulator's Svelte, SvelteKit and Vite versions must be re-checked against the site's before any move.
 - The site has no test runner; this repository keeps its own Vitest and Playwright suites, which would not move with the code.
 - Trailing-slash URLs differ from the site's default. On a move, the routes adopt the site's setting; nothing else depends on it.
+- Node.js: `.nvmrc` pins 26.13.0 (active LTS, released 28 October 2026), used by local development, CI and Render; `engines` sets a floor of 26.12.1, the first Node 26 release with the 20-21 October 2026 security fixes. The site's `package.json` declares only Node 20 or later, so before any move into the site, its Render service's Node version must be checked against the current security release.
 - To verify at first deploy: that Render serves `404.html` for unknown paths, and that `autoDeployTrigger: checksPass` waits for the GitHub CI workflow.
 
 ## Alternatives considered

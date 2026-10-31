@@ -16,7 +16,7 @@ Phase 0 (foundations) is complete: the SvelteKit shell, design tokens, placehold
 
 ## Run it
 
-Node 20 or later.
+Node 26.12.1 or later; `.nvmrc` pins 26.13.0, the current active LTS release, which includes the October 2026 security fixes. CI and Render use the same version.
 
 ```sh
 npm install
