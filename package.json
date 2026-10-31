@@ -27,6 +27,7 @@
 		"test:perf": "vitest run tests/unit/performance.test.ts",
 		"visuals:check": "node scripts/check-visuals-manifest.mjs && node scripts/sync-visuals.mjs --check",
 		"visuals:sync": "node scripts/sync-visuals.mjs",
+		"content:check": "node scripts/check-content.mjs",
 		"shor": "node scripts/shor.ts"
 	},
 	"devDependencies": {
@@ -44,6 +45,7 @@
 		"fast-check": "^4.10.2",
 		"globals": "^17.7.0",
 		"husky": "^9.1.7",
+		"katex": "^0.19.1",
 		"mdsvex": "^0.12.8",
 		"prettier": "^3.9.5",
 		"prettier-plugin-svelte": "^4.1.1",

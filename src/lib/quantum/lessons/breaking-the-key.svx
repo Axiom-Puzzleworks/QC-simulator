@@ -1,0 +1,84 @@
+<script>
+	import BoardSummary from './components/BoardSummary.svelte';
+	import Maths from './components/Maths.svelte';
+	import SelfCheck from './components/SelfCheck.svelte';
+	import Takeaway from './components/Takeaway.svelte';
+	import ShorWalkthrough from './shor/ShorWalkthrough.svelte';
+</script>
+
+<BoardSummary>
+
+A quantum computer running Shor's algorithm turns the hard problem behind RSA, factoring the public modulus, into one it can solve. Below, a simulated quantum computer does exactly that to a deliberately tiny key, in your browser, in seconds.
+
+This key is 4 bits long; real RSA keys are 2,048 bits. The method is the same. What does not yet exist is a machine large and reliable enough to run it at that size. Module 7 covers how large.
+
+</BoardSummary>
+
+## Eight steps from public key to private key
+
+The algorithm has a quantum part and an ordinary part. The quantum part finds a hidden rhythm in a sequence of numbers. The ordinary part turns the rhythm into the two primes, and the primes into the private key.
+
+Step through it below. Every picture is computed live from the simulated quantum state; nothing is pre-drawn. The colour of a cell is the phase of its amplitude, explained in module 3.
+
+<ShorWalkthrough />
+
+## Why interference is the whole trick
+
+After stage 3 the register holds every counting value at once, each paired with its place in the rhythm. That alone is useless: measuring would return one random pair and reveal nothing.
+
+Stage 4, the inverse quantum Fourier transform, is where the quantum computer earns its keep. It makes the amplitudes interfere, like overlapping waves. Values that fit the rhythm reinforce each other; values that do not cancel out. What survives is a handful of values spaced evenly by the rhythm, and one measurement lands on one of them.
+
+A classical computer has no equivalent. To find the rhythm it must compute the sequence one term at a time, and for a 2,048-bit modulus the rhythm can be longer than any computer could ever count through.
+
+## Failure is part of the method
+
+About one run in four here measures 0, which says nothing about the rhythm. Some bases never work at all: with a = 14 the arithmetic only ever reproduces the trivial split 1 × 15. Neither matters to an attacker. A failed run costs one more run, and the open "Run it 100 times" panel shows how quickly the successes accumulate.
+
+<Maths>
+
+**The quantum part.** For a base \(a\) with \(\gcd(a, N) = 1\), define the unitary \(U_a|y\rangle = |a y \bmod N\rangle\). Its eigenstates have eigenvalues \(e^{2\pi i s/r}\), where \(r\) is the order of \(a\) modulo \(N\), and the starting state \(|1\rangle\) is an equal superposition of them:
+
+\[ |1\rangle = \frac{1}{\sqrt{r}} \sum_{s=0}^{r-1} |u_s\rangle, \qquad U_a |u_s\rangle = e^{2\pi i s / r} |u_s\rangle. \]
+
+Controlled powers \(U_a^{2^j}\), one per counting qubit, followed by the inverse quantum Fourier transform, perform phase estimation. Measuring the counting register gives \(x\) with
+
+\[ \frac{x}{2^t} \approx \frac{s}{r}. \]
+
+For \(N = 15\) every possible order divides \(16 = 2^4\), so \(t = 4\) counting qubits give exact peaks at \(x = 0, 4, 8, 12\). In general \(t = 2\lceil \log_2 N \rceil\) is used; the \(N = 21\) option shows the resulting near-peaks.
+
+**The classical part.** If \(\left|\frac{x}{2^t} - \frac{s}{r}\right| < \frac{1}{2r^2}\), Legendre's theorem guarantees that \(s/r\) is a convergent of the continued fraction of \(x/2^t\). When \(\gcd(s, r) > 1\) the convergent hides the true order behind a smaller denominator, which is why multiples of the candidate are also tested. Once \(r\) is even and \(a^{r/2} \not\equiv -1 \pmod N\),
+
+\[ a^r - 1 = \left(a^{r/2} - 1\right)\left(a^{r/2} + 1\right) \equiv 0 \pmod N, \]
+
+so \(\gcd(a^{r/2} - 1, N)\) and \(\gcd(a^{r/2} + 1, N)\) are the factors.
+
+**This simulation.** The register is a state vector of \(2^8 = 256\) complex amplitudes. Gates are applied as exact in-place updates, and \(U_a\) is applied as a permutation of basis states rather than built from thousands of elementary gates. On real hardware that modular arithmetic is the most expensive part of the circuit by far.
+
+</Maths>
+
+<SelfCheck
+	question="A run of Shor's algorithm measures 0 and fails. What does that tell an attacker?"
+	options={[
+		{
+			label: 'The key resisted the attack.',
+			explanation: 'A single failure says nothing about the key. Running the circuit again gives a fresh measurement.'
+		},
+		{
+			label: 'Nothing; run the circuit again.',
+			correct: true,
+			explanation: 'Failures are expected and cheap. With a 75% success rate per run, a handful of runs is almost certain to recover the factors.'
+		},
+		{
+			label: 'The quantum computer has made an error.',
+			explanation: 'The simulation here is noise-free, and 0 is still a legitimate outcome. It is a quarter of the probability for this key.'
+		}
+	]}
+/>
+
+<Takeaway>
+
+RSA is secure only because factoring large numbers is hard. A large enough quantum computer makes it easy, and nothing about the key can be changed to stop that: the only defence is to stop relying on RSA.
+
+Anything encrypted with RSA today and recorded by an adversary could be read on the day such a machine exists. That is why the question for a bank is not only when, but which data must stay secret for longer than the time it will take to migrate.
+
+</Takeaway>

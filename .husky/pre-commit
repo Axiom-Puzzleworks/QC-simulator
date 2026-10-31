@@ -1,3 +1,4 @@
 npm run lint
 npm run visuals:check
+npm run content:check
 npm run test:unit

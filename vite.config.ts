@@ -1,6 +1,7 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { mdsvex } from 'mdsvex';
+import { mathsPreprocessor } from './src/lib/quantum/build/maths';
 import { defineConfig } from 'vitest/config';
 
 // All SvelteKit configuration lives here, as in the Axiom-verity.com site:
@@ -11,7 +12,8 @@ export default defineConfig({
 			// Lesson prose is written in .svx files (mdsvex) so the content author can
 			// edit Markdown and embed interactive components. DESIGN.md section 5.5.
 			extensions: ['.svelte', '.svx'],
-			preprocess: [mdsvex({ extensions: ['.svx'] })],
+			// LaTeX in lessons becomes static MathML first (src/lib/quantum/build/maths.ts).
+			preprocess: [mathsPreprocessor(), mdsvex({ extensions: ['.svx'] })],
 
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries, exactly as the
@@ -73,7 +75,9 @@ export default defineConfig({
 				'src/lib/quantum/core/**/*.ts',
 				'src/lib/quantum/algorithms/**/*.ts',
 				'src/lib/quantum/worker/engine.ts',
-				'src/lib/quantum/viz/*.ts'
+				'src/lib/quantum/viz/*.ts',
+				'src/lib/quantum/build/*.ts',
+				'src/lib/quantum/lessons/**/*.ts'
 			],
 			exclude: ['**/index.ts'],
 			reporter: ['text', 'html'],

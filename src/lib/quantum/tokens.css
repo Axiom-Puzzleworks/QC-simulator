@@ -75,3 +75,9 @@
 		width: 100%;
 	}
 }
+
+/* Lesson maths is native MathML (src/lib/quantum/build/maths.ts). The browser's
+   maths font runs slightly small beside Inter, so lift it a little. */
+.qte math {
+	font-size: 1.08em;
+}

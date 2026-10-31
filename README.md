@@ -13,7 +13,7 @@ This repository is the local build environment: everything is developed, tested 
 
 ## Status
 
-Phases 0, 1 and 2 are complete. The simulation engine and Shor's algorithm reproduce every number in the specification. The engine runs in a Web Worker and drives the first visual components: the circuit diagram with its playhead, the 16 x 16 state grid, amplitude bars, the measurement histogram and the phase colour key. Phase 3 builds the Shor module itself.
+Phases 0 to 3 are complete. The simulation engine reproduces every number in the specification and runs in a Web Worker. Module 5, "Breaking the key", is built end to end: an eight-stage walkthrough of Shor's algorithm from superposition to decrypting the intercepted message, with honest failures, a choice of base, a 100-run batch and an N = 21 option. The other modules show placeholders. Phase 4 builds the qubit and circuit modules.
 
 ```sh
 npm run shor                 # break the specification's toy RSA key on the command line
@@ -42,6 +42,7 @@ npm run test:perf      # timing budgets, without coverage instrumentation
 npm run test:e2e       # Playwright against the production build (first run: npx playwright install chromium)
 npm run test:visual    # local-only screenshot comparison; add -- --update-snapshots=all after an intended change
 npm run visuals:sync   # copy delivered Cowork artwork into src/lib/quantum (also runs before dev and build)
+npm run content:check  # lesson rules: no {@html}, known citations, board summary and self-check present
 npm run format         # apply Prettier
 ```
 

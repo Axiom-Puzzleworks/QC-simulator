@@ -40,6 +40,9 @@ jobs:
       - name: Visuals manifest
         run: npm run visuals:check
 
+      - name: Lesson content
+        run: npm run content:check
+
       - name: Unit tests with the 95% engine coverage gate
         run: npm run test:coverage
 

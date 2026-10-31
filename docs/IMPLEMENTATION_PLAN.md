@@ -123,7 +123,7 @@ Tasks:
 
 Tasks:
 
-1. Explorer shell as a nested layout under `/labs/<slug>`: progress rail, module page template built from the site's class vocabulary (`.page`, `.hero`, `.section`, `.panel`, `.callout`) scoped under the explorer's root class, "Simulated on your device" label, reduced-motion handling, visible breadcrumb, and a head component with the same interface as the site's `SeoHead`. Light mode only. The root layout keeps only a local stand-in for the site's masthead and footer, and is never ported. Decide with the sponsor whether the explorer sits inside the site's chrome or uses a layout reset for a full standalone look.
+1. Explorer shell as a nested layout under `/labs/<slug>`: progress rail, module page template built from the site's class vocabulary (`.page`, `.hero`, `.section`, `.panel`, `.callout`) scoped under the explorer's root class, "Simulated on your device" label, reduced-motion handling, visible breadcrumb, and a head component with the same interface as the site's `SeoHead`. Light mode only. The root layout keeps only a local stand-in for the site's masthead and footer, and is never ported. Decided by the sponsor on 31 October 2026: the explorer sits inside the site's chrome (no layout reset).
 2. mdsvex pipeline with the custom components (`<BoardSummary>`, `<Interactive>`, `<Maths>`, `<Callout>`, `<SelfCheck>`, `<Cite>`), build-time KaTeX rendering, the citation-id build check, and a lint rule forbidding `{@html}` in lesson files.
 3. Module 5 stage-by-stage flow (eight stages as described in the design), wiring `StateGrid`, `CircuitDiagram`, `Histogram`.
 4. `viz/ContinuedFractionLadder.svelte` and the factor-extraction and key-reconstruction panels.
@@ -135,6 +135,20 @@ Tasks:
 10. Internal demo to the sponsor; capture feedback into the backlog.
 
 **Milestone M3:** sponsor demo of the Shor module, run locally. Go/no-go on the remaining scope and re-baseline of the schedule.
+
+**Phase 3 status (31 October 2026): built and tested; the sponsor demo (task 10) is next.** Open `http://localhost:5173/labs/quantum-threat-explorer/breaking-the-key` after `npm run dev`. Differences from the task list:
+
+- **Chrome.** Decided by the sponsor: the explorer sits inside the site's masthead and footer.
+- **Maths.** KaTeX runs at build time but emits MathML only. The browser renders it natively, so no KaTeX fonts or stylesheet ship, and screen readers can read it. Lesson authors write `\(…\)` and `\[…\]`.
+- **Lesson components.** `<BoardSummary>`, `<Maths>` (a native "Show me the maths" disclosure), `<Takeaway>`, `<SelfCheck>` and `<Cite>`. Interactive pieces are ordinary Svelte components imported into the `.svx` file, so no separate `<Interactive>` wrapper was needed.
+- **Content check.** `npm run content:check` runs in CI and before every commit. It fails on `{@html}`, an unknown citation id, or a lesson without a board summary or self-check. Unverified citations only warn until the phase 6 content freeze, when `--frozen` makes them errors. No source has been verified yet, so module 5 cites none and makes only mathematical claims.
+- **The walkthrough.** Eight stages, with a stage strip that unlocks only as each stage produces what the next needs. Failures are explained in plain English with a retry, never hidden. A table lets the visitor change the base, including a = 14, which always fails. "Run it 100 times" uses the worker and both acceptance rules. N = 21 runs the same eight stages on 15 qubits.
+
+| Check                    | Result                                                                                                                                                         |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests               | 12 new, including server rendering of every panel and of the lesson itself                                                                                     |
+| End-to-end tests         | 6 new: full journey to "The message was 7", honest failure and retry, base 14, the 100-run batch, accessibility at the final stage, and the prerendered lesson |
+| Batch run in the browser | 75 of 100 with the multiple check, 49 of 100 without (expected 75% and 50%)                                                                                    |
 
 ### Phase 4 — Qubit fundamentals and circuit playground (weeks 8 to 9)
 

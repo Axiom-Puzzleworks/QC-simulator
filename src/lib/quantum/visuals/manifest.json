@@ -1,7 +1,12 @@
 {
 	"$comment": "Single source of truth for every visual in Quantum Threat Explorer. Read visuals/BRIEF.md first. The app renders a placeholder for any id whose asset file is absent from visuals/assets/. Cowork updates 'status' and 'notes' only; do not rename ids.",
 	"version": 1,
-	"statusValues": ["placeholder", "in-progress", "draft-for-review", "approved"],
+	"statusValues": [
+		"placeholder",
+		"in-progress",
+		"draft-for-review",
+		"approved"
+	],
 	"visuals": [
 		{
 			"id": "brand-mark",
@@ -12,7 +17,10 @@
 			"format": "svg",
 			"size": "320x64",
 			"purpose": "Standalone identity for the simulator, used in the shell header. Must sit comfortably beside, but not imitate, the Axiom Verity wordmark.",
-			"mustShow": ["The name 'Quantum Threat Explorer'", "A small mark that reads at 24px tall"],
+			"mustShow": [
+				"The name 'Quantum Threat Explorer'",
+				"A small mark that reads at 24px tall"
+			],
 			"status": "placeholder",
 			"notes": ""
 		},
@@ -25,7 +33,9 @@
 			"format": "svg",
 			"size": "32x32",
 			"purpose": "Browser tab icon, derived from the brand-mark's small mark.",
-			"mustShow": ["Legible at 16px"],
+			"mustShow": [
+				"Legible at 16px"
+			],
 			"status": "placeholder",
 			"notes": "Current placeholder is static/favicon.svg. Deliver the final as visuals/assets/favicon.svg; the developer copies it into static/."
 		},
@@ -117,7 +127,7 @@
 				"Tooltip showing amplitude, probability, phase in mono type"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
 		},
 		{
 			"id": "gate-glyphs",
@@ -138,7 +148,7 @@
 				"Greyed 'identity, nothing to do' variant"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
 		},
 		{
 			"id": "m0-hndl-timeline",
@@ -184,7 +194,10 @@
 			"format": "svg",
 			"size": "480x280",
 			"purpose": "The plain-English model of RSA: anyone can snap the padlock shut; only the private key opens it.",
-			"mustShow": ["An open padlock labelled 'public key'", "A key labelled 'private key'"],
+			"mustShow": [
+				"An open padlock labelled 'public key'",
+				"A key labelled 'private key'"
+			],
 			"status": "placeholder",
 			"notes": ""
 		},
@@ -251,7 +264,10 @@
 			"format": "png or svg mockup + md notes",
 			"size": "640x360",
 			"purpose": "Animated steps computing d as the inverse of e modulo phi(N).",
-			"mustShow": ["Steps for e = 3, phi = 8", "Result d = 3, check 3 x 3 = 9 = 1 mod 8"],
+			"mustShow": [
+				"Steps for e = 3, phi = 8",
+				"Result d = 3, check 3 x 3 = 9 = 1 mod 8"
+			],
 			"status": "placeholder",
 			"notes": ""
 		},
@@ -264,7 +280,10 @@
 			"format": "svg",
 			"size": "720x300",
 			"purpose": "A light switch (bit: on or off) beside a dial (qubit: a weighted mix until measured).",
-			"mustShow": ["Switch labelled 0 / 1", "Qubit shown as two weighted probabilities"],
+			"mustShow": [
+				"Switch labelled 0 / 1",
+				"Qubit shown as two weighted probabilities"
+			],
 			"status": "placeholder",
 			"notes": ""
 		},
@@ -313,7 +332,10 @@
 			"format": "svg",
 			"size": "640x260",
 			"purpose": "Two qubits whose measurement results always agree.",
-			"mustShow": ["Two qubits linked", "Outcome pairs 00 and 11 only"],
+			"mustShow": [
+				"Two qubits linked",
+				"Outcome pairs 00 and 11 only"
+			],
 			"status": "placeholder",
 			"notes": ""
 		},
@@ -356,7 +378,7 @@
 				"Private key"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
 		},
 		{
 			"id": "m5-state-grid",
@@ -374,7 +396,7 @@
 				"Frame 4 after inverse QFT: 16 lit cells, counting 0, 4, 8, 12 crossed with target 1, 4, 7, 13, each cell probability 1/16 (so each counting column totals 1/4), with the phases given in BRIEF.md section 5: column 0 all phase 0, column 8 alternating 0 and pi, columns 4 and 12 stepping through all four quarter turns"
 			],
 			"status": "placeholder",
-			"notes": "Numbers are fixed by the specification; see BRIEF.md 'Canonical numbers'. Do not invent values."
+			"notes": "Numbers are fixed by the specification; see BRIEF.md 'Canonical numbers'. Do not invent values. A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
 		},
 		{
 			"id": "m5-circuit",
@@ -396,7 +418,7 @@
 				"Playhead"
 			],
 			"status": "placeholder",
-			"notes": "Use gate-glyphs for the individual symbols."
+			"notes": "Use gate-glyphs for the individual symbols. A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
 		},
 		{
 			"id": "m5-histogram",
@@ -414,7 +436,7 @@
 				"Success / failure counter"
 			],
 			"status": "placeholder",
-			"notes": "Navy and gold-bronze only; no phase colour on this chart."
+			"notes": "Navy and gold-bronze only; no phase colour on this chart. A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
 		},
 		{
 			"id": "m5-continued-fractions",
@@ -432,7 +454,7 @@
 				"Measured 0 -> no information, run fails"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
 		},
 		{
 			"id": "m5-padlock-open",
@@ -443,7 +465,12 @@
 			"format": "svg",
 			"size": "640x320",
 			"purpose": "The quiet payoff: p = 3, q = 5 found; private key d = 3 rebuilt; ciphertext 13 decrypts to 7.",
-			"mustShow": ["Padlock open", "p = 3, q = 5", "d = 3", "13 -> 7"],
+			"mustShow": [
+				"Padlock open",
+				"p = 3, q = 5",
+				"d = 3",
+				"13 -> 7"
+			],
 			"status": "placeholder",
 			"notes": "No confetti, no fireworks. Restraint."
 		},
@@ -544,7 +571,12 @@
 			"format": "svg",
 			"size": "4 files, 48x48 each, named m7-horizon-icons-laptop.svg, -supercomputer.svg, -earth.svg, -universe.svg",
 			"purpose": "Markers on the memory mountain for 'your laptop', 'largest supercomputer', 'atoms in the Earth', 'the observable universe'.",
-			"mustShow": ["Laptop", "Supercomputer", "Earth", "Universe / galaxy"],
+			"mustShow": [
+				"Laptop",
+				"Supercomputer",
+				"Earth",
+				"Universe / galaxy"
+			],
 			"status": "placeholder",
 			"notes": "Line icons, 1.5px stroke, navy."
 		},
