@@ -130,10 +130,11 @@ test.describe('module 4: building circuits', () => {
 		await page.setViewportSize({ width: 1280, height: 1100 });
 		await page.goto(CIRCUITS);
 		await page.getByRole('button', { name: 'Always measure 11' }).click();
-		await page.locator('.qte-palette').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+		// Centred, so a sticky site masthead cannot cover the palette.
+		await page.locator('.qte-palette').evaluate((el) => el.scrollIntoView({ block: 'center' }));
 		await gate(page, 'X').dragTo(wire(page, 0));
 		await expect(page.getByRole('list', { name: 'Steps' })).toContainText('X on q0');
-		await page.locator('.qte-palette').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+		await page.locator('.qte-palette').evaluate((el) => el.scrollIntoView({ block: 'center' }));
 		await gate(page, 'X').dragTo(wire(page, 1));
 		await expect(solved(page)).toBeVisible();
 	});

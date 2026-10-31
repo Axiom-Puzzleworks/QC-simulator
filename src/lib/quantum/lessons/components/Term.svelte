@@ -14,6 +14,19 @@
 	const uid = $props.id();
 	let entry = $derived(glossary.terms.find((t) => t.id === id));
 	let open = $state(false);
+	let tip: HTMLSpanElement | undefined = $state();
+	/** Sideways shift that keeps the open definition inside the viewport. */
+	let shift = $state(0);
+	$effect(() => {
+		if (!open || !tip) {
+			shift = 0;
+			return;
+		}
+		const box = tip.getBoundingClientRect();
+		const margin = 12;
+		const over = box.right - (document.documentElement.clientWidth - margin);
+		shift = over > 0 ? -Math.min(over, Math.max(0, box.left - margin)) : 0;
+	});
 </script>
 
 {#if entry}
@@ -32,7 +45,13 @@
 				if (e.key === 'Escape') open = false;
 			}}
 			>{#if children}{@render children()}{:else}{entry.term.toLowerCase()}{/if}</button
-		><span id="qte-term-{uid}" role="tooltip" class="qte-term-tip" class:qte-open={open}
+		><span
+			id="qte-term-{uid}"
+			role="tooltip"
+			class="qte-term-tip"
+			class:qte-open={open}
+			bind:this={tip}
+			style:translate={shift ? `${shift}px 0` : undefined}
 			><strong>{entry.term}.</strong> {entry.definition}</span
 		>
 	</span>
@@ -65,13 +84,28 @@
 		outline-offset: 2px;
 	}
 
+	/* Closed, the definition takes no space (so it can never push the page
+	   sideways) but stays in the accessibility tree as the description. */
 	.qte-term-tip {
 		position: absolute;
 		left: 0;
 		top: calc(100% + 0.3rem);
 		z-index: 5;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		pointer-events: none;
+	}
+
+	.qte-term-tip.qte-open {
 		width: max-content;
-		max-width: min(22rem, 80vw);
+		max-width: min(22rem, calc(100vw - 24px));
+		height: auto;
+		overflow: visible;
+		clip-path: none;
+		white-space: normal;
 		padding: 0.5rem 0.7rem;
 		background: var(--surface);
 		border: 1px solid var(--border-strong);
@@ -80,14 +114,5 @@
 		font-size: 0.85rem;
 		line-height: 1.45;
 		color: var(--text);
-		/* Hidden visually until opened, but always in the accessibility tree. */
-		clip-path: inset(50%);
-		opacity: 0;
-		pointer-events: none;
-	}
-
-	.qte-term-tip.qte-open {
-		clip-path: none;
-		opacity: 1;
 	}
 </style>

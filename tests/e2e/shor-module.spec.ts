@@ -117,6 +117,8 @@ test('running it 100 times reports both acceptance rules', async ({ page }) => {
 });
 
 test('the final stage has no serious accessibility violations', async ({ page }) => {
+	// Scan the settled state: the stage strip's 300 ms colour fade is not what a reader sees.
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await open(page);
 	await stageButton(page, 'Measure').click();
 	await measureUntil(page, (x) => x !== 0);

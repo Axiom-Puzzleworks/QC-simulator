@@ -38,6 +38,10 @@ export default defineConfig({
 			// script can run. Inline styles stay allowed for Svelte's style: directives.
 			// This protects the local build only; after the port the site sets its own
 			// headers (docs/PORTING.md section 3).
+			// Small stylesheets go inline in the HTML instead of as separate requests:
+			// each module page would otherwise wait on about ten render-blocking files
+			// (phase 7 performance pass; Lighthouse "render-blocking requests").
+			inlineStyleThreshold: 10240,
 			csp: {
 				mode: 'hash',
 				directives: {

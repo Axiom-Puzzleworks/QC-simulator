@@ -129,7 +129,7 @@
 			onblur={() => (active = undefined)}
 		>
 			{#if !phone}
-				<svg viewBox="0 0 {width} {H}" {width} height={H} aria-hidden="true">
+				<svg viewBox="0 0 {width} {H}" {width} height={H} style:height="{H}px" aria-hidden="true">
 					<text class="qte-caption" x={LEFT - 12} y="14" text-anchor="end">Memory (log scale)</text>
 					{#each grid as g (g)}
 						<line class="qte-grid" x1={LEFT} x2={width - 8} y1={y(g)} y2={y(g)} />
@@ -211,7 +211,13 @@
 					{/each}
 				</svg>
 			{:else}
-				<svg viewBox="0 0 {width} {PH_H}" {width} height={PH_H} aria-hidden="true">
+				<svg
+					viewBox="0 0 {width} {PH_H}"
+					{width}
+					height={PH_H}
+					style:height="{PH_H}px"
+					aria-hidden="true"
+				>
 					{#each horizons as h (h.id)}
 						<line
 							class="qte-horizon"

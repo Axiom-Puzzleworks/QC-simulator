@@ -1,6 +1,6 @@
 # Porting Quantum Threat Explorer into Axiom-verity.com
 
-**Status:** v0.2, 31 October 2026. URL decided: `/labs/quantum-threat-explorer` (section 2).
+**Status:** v0.3, 31 October 2026. URL decided: `/labs/quantum-threat-explorer` (section 2). Rehearsed: [port-rehearsal.md](port-rehearsal.md), with a ready-to-apply checklist.
 **Decision record:** [ADR 003](adr/003-publish-by-porting.md)
 
 ## 1. How publishing works
@@ -67,10 +67,12 @@ None of these happens before the sponsor decides to publish.
 1. Copy the folders in section 3.
 2. Add a `labs.ts` entry for the explorer with `status: 'draft'` and its governance notes, linking to the site's existing glossary, risk and control entries where they exist.
 3. Add the module pages to the static list in the site's `sitemap.xml` route, and a line to `llms.txt`.
-4. Add the dependencies the explorer needs to the site's `package.json`, and the mdsvex settings to its `vite.config.ts`.
+4. Add the dependencies the explorer needs to the site's `package.json`, the mdsvex settings to its `vite.config.ts`, and two lines to its `.prettierignore` for the generated visuals manifest and artwork (exact lines in [port-rehearsal.md](port-rehearsal.md)).
 5. Check the Node version the site's Render service uses against the current security release. This repository requires Node 26.12.1 or later; the site's `package.json` asks only for 20 or later.
 6. Run the site's own `npm run check`, `npm run lint` and `npm run build`, then preview locally.
 7. Merge to `main`. Render publishes it.
+
+**Site facts confirmed by the rehearsal.** The site runs on `@sveltejs/adapter-node` with a sitewide `prerender = true`, so the explorer's pages prerender there as they do here. Its global stylesheet gives every table a 42rem minimum width; the explorer overrides that inside `.qte`, and the local stand-in mirrors the rule so tests here catch similar issues. The site's build and its masthead need its Supabase settings, which Render has.
 
 ## 6. Publishing in two steps
 

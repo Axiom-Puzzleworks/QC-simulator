@@ -1,5 +1,4 @@
 <script lang="ts">
-	import type { Component } from 'svelte';
 	import { resolve } from '$app/paths';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { modulePath } from '$lib/quantum/modules';
@@ -8,15 +7,7 @@
 	let { data } = $props();
 	let m = $derived(data.module);
 
-	// One .svx lesson per module, named by its slug. Modules without a lesson yet
-	// show their placeholder visuals instead.
-	const lessons = import.meta.glob('$lib/quantum/lessons/*.svx', { eager: true }) as Record<
-		string,
-		{ default: Component }
-	>;
-	let Lesson = $derived(
-		Object.entries(lessons).find(([path]) => path.endsWith(`/${m.slug}.svx`))?.[1].default
-	);
+	let Lesson = $derived(data.lesson);
 </script>
 
 <SeoHead

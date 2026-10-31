@@ -184,7 +184,7 @@
 			if (e.pointerType === 'mouse') active = undefined;
 		}}
 	>
-		<svg viewBox="0 0 {width} {H}" {width} height={H} aria-hidden="true">
+		<svg viewBox="0 0 {width} {H}" {width} height={H} style:height="{H}px" aria-hidden="true">
 			{#each ticks as t (t)}
 				{#if t > 0}
 					<line class="qte-gridline" x1={gutter} x2={gutter + plotW} y1={y(t)} y2={y(t)} />

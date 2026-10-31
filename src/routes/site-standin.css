@@ -253,3 +253,11 @@ a.card:hover {
 	color: var(--text);
 	border: 1px solid var(--border-strong);
 }
+
+/* Mirrors the site's global table rule (layout.css), so local tests see the
+   same constraint the live site imposes. Found in the port rehearsal. */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 42rem;
+}

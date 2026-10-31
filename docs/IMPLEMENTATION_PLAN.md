@@ -253,6 +253,12 @@ Tasks:
 
 Reviewers in tasks 1, 2 and 7 see the explorer either on the sponsor's machine (run locally or screen-shared), or, if the sponsor chooses, through an early draft port: a Labs entry with `status: 'draft'` is reachable on axiom-verity.com by direct link only (PORTING.md section 6).
 
+**Phase 7 status (31 October 2026): tasks 3 to 6 done by the developer; tasks 1, 2 and 7, the manual screen-reader pass and the tag wait on people.**
+
+- **Accessibility, performance, security:** see [hardening-report.md](hardening-report.md). A new audit suite runs with every `npm run verify`: a keyboard pass of every page, axe in interactive states, and phone layouts. Lighthouse on the production build scores 100 for accessibility and best practices on every page, and 100 for performance on desktop (92 to 97 on a simulated slow phone).
+- **Port rehearsal:** see [port-rehearsal.md](port-rehearsal.md). The port is a copy plus four small edits; the site type-checks and builds with the explorer, and the explorer's tests pass against the site's production server. Three issues only the site's styles exposed are fixed here.
+- **Open for the sponsor:** the repository link for the Labs entry (this repository is private), governance-note slugs, the Node version on Render, and the content freeze (verified sources and cited estimates).
+
 **Milestone M7:** v1.0.0 tagged, with sign-offs recorded in `docs/release-notes/1.0.0.md` and a port rehearsal that passed. Publishing on Axiom-verity.com is then a merge to the `axiomverity` repository's `main`, at the sponsor's decision.
 
 ---

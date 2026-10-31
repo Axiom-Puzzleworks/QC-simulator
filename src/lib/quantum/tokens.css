@@ -83,3 +83,11 @@
 .qte math {
 	font-size: 1.08em;
 }
+
+/* The site gives every table a 42rem minimum width, for its own wide tables
+   inside a scrolling wrapper. The explorer's tables are sized to fit, and a
+   lesson's grid would otherwise stretch to that minimum and push the page
+   sideways on a phone (found in the port rehearsal, docs/port-rehearsal.md). */
+.qte table {
+	min-width: 0;
+}

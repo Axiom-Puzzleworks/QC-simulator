@@ -61,7 +61,7 @@
 		{#snippet chart()}
 			<p class="qte-stamp mono">Last reviewed: {reviewed ?? 'TBC'}</p>
 			<div class="qte-est-plot" bind:clientWidth={width}>
-				<svg viewBox="0 0 {width} {H}" {width} height={H} aria-hidden="true">
+				<svg viewBox="0 0 {width} {H}" {width} height={H} style:height="{H}px" aria-hidden="true">
 					{#each AXIS as word, i (word)}
 						{#if width >= 560 || i % 2 === 1 || i === AXIS.length - 1}
 							<line class="qte-est-grid" x1={x(i)} x2={x(i)} y1="8" y2={H - 36} />

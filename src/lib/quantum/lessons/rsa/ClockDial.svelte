@@ -23,6 +23,8 @@
 	let { n, modes }: Props = $props();
 
 	let selected = $state(0);
+	/** Chords draw in sequence only after the reader switches mode, not on first load. */
+	let switched = $state(false);
 	let mode = $derived(modes[Math.min(selected, modes.length - 1)]);
 	let path = $derived(mode.steps.map((s) => s.value));
 
@@ -42,13 +44,18 @@
 	};
 </script>
 
-<figure class="qte-dial">
+<figure class="qte-dial" class:qte-animate={switched}>
 	<figcaption>{mode.title}</figcaption>
 	{#if modes.length > 1}
 		<div class="qte-segmented" role="group" aria-label="Show">
 			{#each modes as m, i (m.id)}
-				<button type="button" aria-pressed={i === selected} onclick={() => (selected = i)}
-					>{m.label}</button
+				<button
+					type="button"
+					aria-pressed={i === selected}
+					onclick={() => {
+						switched = true;
+						selected = i;
+					}}>{m.label}</button
 				>
 			{/each}
 		</div>
@@ -237,14 +244,14 @@
 
 	/* Chords draw in sequence, 400 ms each; each step's text appears as its chord completes. */
 	@media (prefers-reduced-motion: no-preference) {
-		.qte-hop {
+		.qte-animate .qte-hop {
 			stroke-dasharray: var(--qte-len);
 			stroke-dashoffset: var(--qte-len);
 			animation: qte-draw 400ms cubic-bezier(0.33, 1, 0.68, 1) forwards;
 		}
 
-		.qte-steps li,
-		.qte-sum {
+		.qte-animate .qte-steps li,
+		.qte-animate .qte-sum {
 			animation: qte-appear 300ms ease-out backwards;
 		}
 	}
