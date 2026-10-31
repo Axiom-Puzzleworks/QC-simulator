@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { aspectRatio, assetUrl, getVisual, specUrl } from './registry';
+	import LabelledAsset from './LabelledAsset.svelte';
+	import { aspectRatio, assetUrl, getVisual, labelsFor, specUrl } from './registry';
 
 	type Props = {
 		/** A visual id from visuals/manifest.json. */
@@ -32,7 +33,7 @@
 {#if !entry}
 	<p class="qte-visual-missing" role="alert">Unknown visual id: <code>{id}</code></p>
 {:else if asset}
-	<img class="qte-visual-asset" src={asset} alt={alt ?? entry.title} />
+	<LabelledAsset src={asset} alt={alt ?? entry.title} sheet={labelsFor(fileName)} />
 {:else if fallback}
 	{@render fallback()}
 {:else}
@@ -54,12 +55,6 @@
 {/if}
 
 <style>
-	.qte-visual-asset {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
 	.qte-visual-placeholder {
 		position: relative;
 		display: grid;

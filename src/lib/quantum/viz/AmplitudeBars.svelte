@@ -6,6 +6,7 @@
 	motion.
 -->
 <script lang="ts">
+	import { cubicOut } from 'svelte/easing';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import ChartFigure from './ChartFigure.svelte';
 	import { phaseLabel, phaseToColour } from './colour';
@@ -36,7 +37,9 @@
 	let zeroPhases = $derived(new Float64Array(n));
 
 	const tween = Tween.of(() => ({ probabilities, phases: phases ?? zeroPhases }), {
+		// Chart state changes: 400 ms, ease-out (visuals/BRIEF.md section 3, Motion).
 		duration: () => (prefersReducedMotion.current ? 0 : 400),
+		easing: cubicOut,
 		interpolate: interpolateFrames
 	});
 

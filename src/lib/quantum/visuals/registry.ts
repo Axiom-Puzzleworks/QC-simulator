@@ -10,6 +10,7 @@
 //   is no visuals/ folder, so this glob simply matches nothing.
 
 import manifestJson from './manifest.json';
+import { isLabelSheet, type LabelSheet } from './labels';
 
 export type VisualStatus = 'placeholder' | 'in-progress' | 'draft-for-review' | 'approved';
 
@@ -37,6 +38,12 @@ const assetFiles = import.meta.glob('./assets/*.{svg,png,webp,jpg}', {
 	import: 'default'
 }) as Record<string, string>;
 
+// Label sidecars (assets/<id>.labels.json): text drawn over the artwork.
+const labelFiles = import.meta.glob('./assets/*.labels.json', {
+	eager: true,
+	import: 'default'
+}) as Record<string, unknown>;
+
 const specFiles = import.meta.glob('/visuals/specs/*.{svg,png,webp,jpg}', {
 	eager: true,
 	query: '?url',
@@ -60,6 +67,14 @@ export function getVisual(id: string): VisualEntry | undefined {
 /** URL of a finished asset, or undefined if Cowork has not delivered it yet. */
 export function assetUrl(file: string): string | undefined {
 	return findFile(assetFiles, file);
+}
+
+/** The labels for an asset, if a valid sidecar was delivered with it. */
+export function labelsFor(file: string): LabelSheet | undefined {
+	for (const [path, sheet] of Object.entries(labelFiles)) {
+		if (path.endsWith(`/${file}.labels.json`) && isLabelSheet(sheet)) return sheet;
+	}
+	return undefined;
 }
 
 /** URL of a design mockup, or undefined if none has been delivered. */

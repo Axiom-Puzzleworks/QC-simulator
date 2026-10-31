@@ -43,6 +43,7 @@ npm run test:e2e       # Playwright against the production build (first run: npx
 npm run test:visual    # local-only screenshot comparison; add -- --update-snapshots=all after an intended change
 npm run visuals:sync   # copy delivered Cowork artwork into src/lib/quantum (also runs before dev and build)
 npm run content:check  # lesson rules: no {@html}, known citations, board summary and self-check present
+npm run visuals:references  # refresh the Cowork reference screenshots in visuals/reference (local only)
 npm run format         # apply Prettier
 ```
 

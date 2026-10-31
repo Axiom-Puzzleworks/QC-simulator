@@ -8,6 +8,7 @@
 	stop: arrow keys move a cursor whose cell is read out, rather than 256 stops.
 -->
 <script lang="ts">
+	import { cubicOut } from 'svelte/easing';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import ChartFigure from './ChartFigure.svelte';
 	import { phaseLabel, phaseToColour } from './colour';
@@ -38,7 +39,9 @@
 	let index = (x: number, y: number): number => x + cols * y;
 
 	const tween = Tween.of(() => ({ probabilities, phases }), {
-		duration: () => (prefersReducedMotion.current ? 0 : 450),
+		// Chart state changes: 400 ms, ease-out (visuals/BRIEF.md section 3, Motion).
+		duration: () => (prefersReducedMotion.current ? 0 : 400),
+		easing: cubicOut,
 		interpolate: interpolateFrames
 	});
 	// On the server (prerendering) draw the data itself: animation is a browser

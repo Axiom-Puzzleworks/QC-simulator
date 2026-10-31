@@ -9,6 +9,27 @@
 	],
 	"visuals": [
 		{
+			"id": "style-tile",
+			"title": "Style tile: one of each kind, approved before anything else",
+			"module": "global",
+			"kind": "design-spec",
+			"delivery": "spec",
+			"format": "png + md notes",
+			"size": "1440x1100",
+			"purpose": "Fixes the look of every later visual in one sheet. The sponsor approves it before other work begins; after approval it is binding on everything else.",
+			"mustShow": [
+				"Colour swatches with their hex values, including the phase colour map as a strip",
+				"Type specimens: a Newsreader 600 heading, Inter body text and a label, IBM Plex Mono numbers and a bit string such as 0100",
+				"One line icon at 48x48: a padlock",
+				"One small illustration at 160x96: an open padlock (the module 5 thumbnail)",
+				"One chart fragment: four amplitude bars with phase colours, with the phase legend",
+				"One artwork with a label sidecar, showing where the page will draw its text",
+				"One button in its default and keyboard-focus states"
+			],
+			"status": "placeholder",
+			"notes": "Do this first (BRIEF.md section 6). Stroke weights, fills and corner treatment shown here become the rule for every illustration and icon."
+		},
+		{
 			"id": "brand-mark",
 			"title": "Quantum Threat Explorer wordmark",
 			"module": "global",
@@ -22,7 +43,7 @@
 				"A small mark that reads at 24px tall"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Context: see reference/site-masthead-live-axiom-verity.png, reference/site-masthead-local-stand-in.png."
 		},
 		{
 			"id": "favicon",
@@ -70,7 +91,7 @@
 				"A suggestion of a quantum state (bars or a grid) without decoding detail"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Context: see reference/page-landing.png."
 		},
 		{
 			"id": "module-thumbnails",
@@ -92,7 +113,7 @@
 				"7 mountain"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Context: see reference/page-landing.png."
 		},
 		{
 			"id": "phase-colour-map",
@@ -110,7 +131,7 @@
 				"Legend wheel labelled 0, pi/2, pi, 3pi/2 in IBM Plex Mono"
 			],
 			"status": "placeholder",
-			"notes": "JSON shape: { \"stops\": [{ \"radians\": 0, \"hex\": \"#rrggbb\" }, ...] }. Provisional six-stop values are in BRIEF.md section 3 and src/lib/quantum/viz/colour.ts."
+			"notes": "JSON shape: { \"stops\": [{ \"radians\": 0, \"hex\": \"#rrggbb\" }, ...] }. Provisional six-stop values are in BRIEF.md section 3 and src/lib/quantum/viz/colour.ts. Context: see reference/phase-wheel.png, reference/m5-state-grid-4-after-iqft.png."
 		},
 		{
 			"id": "chart-style-sheet",
@@ -127,7 +148,7 @@
 				"Tooltip showing amplitude, probability, phase in mono type"
 			],
 			"status": "placeholder",
-			"notes": "A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-histogram.png, reference/m3-interference.png, reference/phase-wheel.png."
 		},
 		{
 			"id": "gate-glyphs",
@@ -148,7 +169,7 @@
 				"Greyed 'identity, nothing to do' variant"
 			],
 			"status": "placeholder",
-			"notes": "A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-circuit.png, reference/m4-gate-playground.png."
 		},
 		{
 			"id": "m0-hndl-timeline",
@@ -303,7 +324,7 @@
 				"P(0) and P(1) bars"
 			],
 			"status": "placeholder",
-			"notes": "Orthographic projection; must work as flat SVG. A first working version is built (phase 4): see modules 3 and 4 when running locally. Your design refines it; keep what it must show."
+			"notes": "Orthographic projection; must work as flat SVG. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m3-bloch-sphere.png."
 		},
 		{
 			"id": "m3-interference",
@@ -321,7 +342,7 @@
 				"Cancel state and reinforce state"
 			],
 			"status": "placeholder",
-			"notes": "This is the single most important idea for LO4. Clarity over decoration. A first working version is built (phase 4): see modules 3 and 4 when running locally. Your design refines it; keep what it must show."
+			"notes": "This is the single most important idea for LO4. Clarity over decoration. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m3-interference.png."
 		},
 		{
 			"id": "m3-entanglement",
@@ -337,7 +358,7 @@
 				"Outcome pairs 00 and 11 only"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Context: see reference/m3-entanglement.png."
 		},
 		{
 			"id": "m4-gate-playground",
@@ -356,7 +377,7 @@
 				"Undo, redo, reset"
 			],
 			"status": "placeholder",
-			"notes": "Must also work at 375px wide (palette becomes a tap-to-place sheet). A first working version is built (phase 4): see modules 3 and 4 when running locally. Your design refines it; keep what it must show."
+			"notes": "Must also work at 375px wide (palette becomes a tap-to-place sheet). Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m4-gate-playground.png, reference/mobile-m4-playground.png."
 		},
 		{
 			"id": "m5-stage-strip",
@@ -378,7 +399,7 @@
 				"Private key"
 			],
 			"status": "placeholder",
-			"notes": "A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-stage-strip.png, reference/mobile-m5-walkthrough.png."
 		},
 		{
 			"id": "m5-state-grid",
@@ -396,7 +417,7 @@
 				"Frame 4 after inverse QFT: 16 lit cells, counting 0, 4, 8, 12 crossed with target 1, 4, 7, 13, each cell probability 1/16 (so each counting column totals 1/4), with the phases given in BRIEF.md section 5: column 0 all phase 0, column 8 alternating 0 and pi, columns 4 and 12 stepping through all four quarter turns"
 			],
 			"status": "placeholder",
-			"notes": "Numbers are fixed by the specification; see BRIEF.md 'Canonical numbers'. Do not invent values. A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
+			"notes": "Numbers are fixed by the specification; see BRIEF.md 'Canonical numbers'. Do not invent values. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-state-grid-1-setup.png, reference/m5-state-grid-2-superposition.png, reference/m5-state-grid-3-modexp.png, reference/m5-state-grid-4-after-iqft.png, reference/mobile-m5-walkthrough.png."
 		},
 		{
 			"id": "m5-circuit",
@@ -418,7 +439,7 @@
 				"Playhead"
 			],
 			"status": "placeholder",
-			"notes": "Use gate-glyphs for the individual symbols. A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
+			"notes": "Use gate-glyphs for the individual symbols. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-circuit.png, reference/mobile-m5-walkthrough.png."
 		},
 		{
 			"id": "m5-histogram",
@@ -436,7 +457,7 @@
 				"Success / failure counter"
 			],
 			"status": "placeholder",
-			"notes": "Navy and gold-bronze only; no phase colour on this chart. A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
+			"notes": "Navy and gold-bronze only; no phase colour on this chart. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-histogram.png."
 		},
 		{
 			"id": "m5-continued-fractions",
@@ -454,7 +475,7 @@
 				"Measured 0 -> no information, run fails"
 			],
 			"status": "placeholder",
-			"notes": "A first working version is built (phase 3): see module 5 and /dev/gallery when running locally. Your design refines it; keep what it must show."
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m5-continued-fractions.png, reference/m5-factors.png."
 		},
 		{
 			"id": "m5-padlock-open",
@@ -472,7 +493,7 @@
 				"13 -> 7"
 			],
 			"status": "placeholder",
-			"notes": "No confetti, no fireworks. Restraint."
+			"notes": "No confetti, no fireworks. Restraint. Context: see reference/m5-private-key.png."
 		},
 		{
 			"id": "m6-toy-cipher",

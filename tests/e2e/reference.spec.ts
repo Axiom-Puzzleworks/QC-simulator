@@ -1,0 +1,116 @@
+// Reference screenshots for the Cowork visuals session: what is already built,
+// so its designs refine the real components instead of starting from nothing.
+// LOCAL ONLY. Run `npm run visuals:references` to refresh visuals/reference/
+// after a visible change. These are captures, not assertions.
+
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+const OUT = 'visuals/reference';
+const EXPLORER = '/labs/quantum-threat-explorer';
+
+async function shot(target: Locator | Page, name: string): Promise<void> {
+	await target.screenshot({ path: `${OUT}/${name}.png` });
+}
+
+/** Measure in module 5 until the outcome is one that succeeds (4, 8 or 12). */
+async function measureSuccess(page: Page): Promise<void> {
+	const panel = page.locator('.qte-measure');
+	for (let i = 0; i < 80; i++) {
+		const before = Number(await panel.getAttribute('data-measurements'));
+		await page.getByRole('button', { name: /^Measure( again)?$/ }).click();
+		await expect(panel).toHaveAttribute('data-measurements', String(before + 1));
+		const x = Number(
+			(await panel.locator('[role=status]').textContent())?.match(/measured (\d+)/)?.[1]
+		);
+		if (x !== 0) return;
+	}
+}
+
+test.describe('desktop, 1280 wide', () => {
+	test.use({ viewport: { width: 1280, height: 900 } });
+
+	test('pages and layout', async ({ page }) => {
+		await page.goto(EXPLORER);
+		await shot(page, 'page-landing');
+		await shot(page.locator('.standin-masthead'), 'site-masthead-local-stand-in');
+		await page.goto(`${EXPLORER}/locks-made-of-numbers`);
+		await shot(page, 'page-module-with-placeholders');
+	});
+
+	test('module 5 components', async ({ page }) => {
+		await page.goto(`${EXPLORER}/breaking-the-key`);
+		await expect(page.locator('.qte-params')).toHaveAttribute('data-backend', 'worker');
+		await shot(page.locator('.qte-stages'), 'm5-stage-strip');
+		const grid = page.locator('.qte-chart', { has: page.locator('.qte-grid-frame') });
+		const next = (t: string) => page.getByRole('button', { name: `Next: ${t}` }).click();
+		await shot(grid, 'm5-state-grid-1-setup');
+		await next('Superposition');
+		await shot(grid, 'm5-state-grid-2-superposition');
+		await next('Modular exponentiation');
+		await shot(grid, 'm5-state-grid-3-modexp');
+		await next('Inverse QFT');
+		await shot(grid, 'm5-state-grid-4-after-iqft');
+		await shot(page.locator('.qte-circuit'), 'm5-circuit');
+		await shot(page.locator('.qte-phase-wheel'), 'phase-wheel');
+		await next('Measure');
+		await measureSuccess(page);
+		await shot(
+			page.locator('.qte-chart', { hasText: 'What a measurement can give' }),
+			'm5-histogram'
+		);
+		await next('Continued fractions');
+		await shot(page.locator('.qte-walkthrough .panel'), 'm5-continued-fractions');
+		await next('Factors');
+		await shot(page.locator('.qte-walkthrough .panel'), 'm5-factors');
+		await next('Private key');
+		await shot(page.locator('.qte-walkthrough .panel'), 'm5-private-key');
+	});
+
+	test('modules 3 and 4 components', async ({ page }) => {
+		await page.goto(`${EXPLORER}/meet-the-qubit`);
+		await shot(page.locator('.qte-bloch'), 'm3-bloch-sphere');
+		await page.getByRole('button', { name: 'Opposite' }).click();
+		await shot(page.locator('.qte-interference'), 'm3-interference');
+		await page.getByRole('button', { name: 'Measure 100 pairs' }).click();
+		await shot(page.locator('.qte-entangle'), 'm3-entanglement');
+
+		await page.goto(`${EXPLORER}/building-circuits`);
+		await page.getByRole('button', { name: 'Make an entangled pair' }).click();
+		const gate = (label: string) =>
+			page
+				.locator('.qte-palette button')
+				.filter({ has: page.locator('.mono', { hasText: new RegExp(`^${label}$`) }) });
+		await gate('H').click();
+		await page.locator('[data-wire="0"]').click();
+		await gate('CNOT').click();
+		await page.locator('[data-wire="0"]').click();
+		await page.locator('[data-wire="1"]').click();
+		await shot(page.locator('.qte-playground'), 'm4-gate-playground');
+	});
+
+	test('the live Axiom-verity.com masthead, for context (skipped if unreachable)', async ({
+		page
+	}) => {
+		try {
+			await page.goto('https://axiom-verity.com/', { timeout: 20_000 });
+			const header = page.locator('header').first();
+			await header.waitFor({ timeout: 10_000 });
+			await shot(header, 'site-masthead-live-axiom-verity');
+		} catch {
+			test.skip(true, 'axiom-verity.com was not reachable');
+		}
+	});
+});
+
+test.describe('phone, 375 wide', () => {
+	test.use({ viewport: { width: 375, height: 812 } });
+
+	test('modules 5 and 4 on a phone', async ({ page }) => {
+		await page.goto(`${EXPLORER}/breaking-the-key`);
+		await page.locator('.qte-walkthrough').scrollIntoViewIfNeeded();
+		await shot(page, 'mobile-m5-walkthrough');
+		await page.goto(`${EXPLORER}/building-circuits`);
+		await page.locator('.qte-playground').scrollIntoViewIfNeeded();
+		await shot(page, 'mobile-m4-playground');
+	});
+});

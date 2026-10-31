@@ -50,7 +50,8 @@ for (const v of manifest.visuals ?? []) {
 // A delivered file belongs to an id if its name is the id, or starts with "<id>-"
 // (icon sets such as module-thumbnails-0.svg) or is "<id>.json" (data specs).
 function owner(fileName) {
-	const base = parse(fileName).name;
+	// Label sidecars are named <id>.labels.json (or <id>-<part>.labels.json).
+	const base = parse(fileName).name.replace(/\.labels$/, '');
 	if (ids.has(base)) return base;
 	for (const id of ids) if (base.startsWith(`${id}-`)) return id;
 	return undefined;
@@ -65,6 +66,30 @@ for (const folder of ['assets', 'specs']) {
 		const id = owner(file);
 		if (!id) errors.push(`visuals/${folder}/${file}: file name matches no manifest id`);
 		else (delivered[id] ??= []).push(`${folder}/${file}`);
+	}
+}
+
+// Label sidecars must be valid (see src/lib/quantum/visuals/labels.ts).
+const assetsDir = join(root, 'visuals', 'assets');
+if (existsSync(assetsDir)) {
+	for (const file of readdirSync(assetsDir).filter((f) => f.endsWith('.labels.json'))) {
+		let sheet;
+		try {
+			sheet = JSON.parse(readFileSync(join(assetsDir, file), 'utf8'));
+		} catch (e) {
+			errors.push(`visuals/assets/${file}: not valid JSON (${e.message})`);
+			continue;
+		}
+		const ok =
+			sheet &&
+			sheet.width > 0 &&
+			sheet.height > 0 &&
+			Array.isArray(sheet.labels) &&
+			sheet.labels.every(
+				(l) => typeof l.text === 'string' && Number.isFinite(l.x) && Number.isFinite(l.y)
+			);
+		if (!ok)
+			errors.push(`visuals/assets/${file}: needs width, height and labels with text, x and y`);
 	}
 }
 

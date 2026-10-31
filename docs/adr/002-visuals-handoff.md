@@ -20,6 +20,8 @@ The sponsor will use a separate Claude Cowork session to create all the visual a
 3. `npm run visuals:check` validates the manifest, flags any delivered file whose name matches no id, and fails if the synced copy is out of date. It runs in CI and in the pre-commit hook.
 4. Cowork changes only `status` and `notes` in the manifest. New ids, renamed ids and changed requirements go through this repository, because module code refers to the ids.
 
+5. **Amended 31 October 2026 (brief version 1.1).** Artwork carries no text: words and numbers go in a label sidecar, `assets/<id>.labels.json`, which the app draws as real text over the image (`src/lib/quantum/visuals/labels.ts` and `LabelledAsset.svelte`), because an SVG loaded as an image cannot use the page's fonts. A `style-tile` item is approved before anything else and becomes binding. `visuals/reference/` holds screenshots of the built components, regenerated locally by `npm run visuals:references`, so designs refine what exists. `npm run visuals:check` validates label sidecars.
+
 ## Consequences
 
 - Placeholders appear in the local build until artwork arrives, so the full layout is always visible.

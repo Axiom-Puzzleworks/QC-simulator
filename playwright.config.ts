@@ -21,7 +21,7 @@ export default defineConfig({
 	projects: [
 		{
 			name: 'chromium',
-			testIgnore: /visual\.spec\.ts/,
+			testIgnore: /(visual|reference)\.spec\.ts/,
 			use: { ...devices['Desktop Chrome'] }
 		},
 		{
@@ -31,6 +31,13 @@ export default defineConfig({
 			// charts settle instantly, so screenshots are stable.
 			name: 'visual',
 			testMatch: /visual\.spec\.ts/,
+			use: { ...devices['Desktop Chrome'], reducedMotion: 'reduce' }
+		},
+		{
+			// Reference screenshots for the Cowork session (npm run visuals:references).
+			// Local only: writes visuals/reference/*.png and asserts nothing.
+			name: 'reference',
+			testMatch: /reference\.spec\.ts/,
 			use: { ...devices['Desktop Chrome'], reducedMotion: 'reduce' }
 		}
 	]
