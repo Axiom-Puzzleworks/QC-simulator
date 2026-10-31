@@ -3,6 +3,7 @@
 // label where the visitor is ("superposition", "inverse QFT" and so on).
 
 import { applyGate, applyPhase, applySwap, type SingleQubitGate } from './gates.ts';
+import { applyInversionAboutMean, applyPhaseOracle } from './oracle.ts';
 import { applyControlledPermutation } from './permutation.ts';
 import { StateVector, type Register } from './state-vector.ts';
 
@@ -28,6 +29,10 @@ export type GateOp =
 			table: ArrayLike<number>;
 			controls?: readonly number[];
 	  })
+	/** Grover's oracle: flips the sign of every marked basis state (all qubits). */
+	| (OpBase & { kind: 'oracle'; qubits: readonly number[]; marked: ArrayLike<number> })
+	/** Grover's diffusion: inversion about the mean over all qubits. */
+	| (OpBase & { kind: 'diffusion'; qubits: readonly number[] })
 	/** Does nothing to the state; drawn greyed out to show a step that can be skipped. */
 	| (OpBase & { kind: 'identity'; qubits: readonly number[]; reason: string });
 
@@ -77,6 +82,17 @@ export const op = {
 		controls: readonly number[],
 		extra: OpBase = {}
 	): GateOp => ({ kind: 'permutation', register, table, controls, ...extra }),
+	oracle: (qubits: readonly number[], marked: ArrayLike<number>, extra: OpBase = {}): GateOp => ({
+		kind: 'oracle',
+		qubits,
+		marked,
+		...extra
+	}),
+	diffusion: (qubits: readonly number[], extra: OpBase = {}): GateOp => ({
+		kind: 'diffusion',
+		qubits,
+		...extra
+	}),
 	identity: (qubits: readonly number[], reason: string, extra: OpBase = {}): GateOp => ({
 		kind: 'identity',
 		qubits,
@@ -99,6 +115,8 @@ export function opQubits(o: GateOp): number[] {
 				...controls,
 				...Array.from({ length: o.register.size }, (_, k) => o.register.offset + k)
 			];
+		case 'oracle':
+		case 'diffusion':
 		case 'identity':
 			return [...o.qubits];
 	}
@@ -114,8 +132,21 @@ export function applyOp(sv: StateVector, o: GateOp): void {
 			return applySwap(sv, o.a, o.b, o.controls);
 		case 'permutation':
 			return applyControlledPermutation(sv, o.register, o.table, o.controls);
+		case 'oracle':
+			requireWholeRegister(sv, o.qubits, 'oracle');
+			return applyPhaseOracle(sv, o.marked);
+		case 'diffusion':
+			requireWholeRegister(sv, o.qubits, 'diffusion');
+			return applyInversionAboutMean(sv);
 		case 'identity':
 			return;
+	}
+}
+
+/** The oracle and diffusion kernels act on every qubit; say so if asked otherwise. */
+function requireWholeRegister(sv: StateVector, qubits: readonly number[], what: string): void {
+	if (qubits.length !== sv.qubits || !qubits.every((q, i) => q === i)) {
+		throw new RangeError(`The ${what} operation acts on all ${sv.qubits} qubits, in order`);
 	}
 }
 

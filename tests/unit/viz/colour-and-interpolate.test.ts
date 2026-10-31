@@ -105,6 +105,7 @@ describe('chart text helpers', () => {
 		const { countAbove, ket, percent, topIndices } =
 			await import('../../../src/lib/quantum/viz/format.ts');
 		expect(percent(1)).toBe('100%');
+		expect(percent(0.99994)).toBe('>99.9%');
 		expect(percent(0)).toBe('0%');
 		expect(percent(0.0001)).toBe('<0.1%');
 		expect(percent(0.0625)).toBe('6.25%');

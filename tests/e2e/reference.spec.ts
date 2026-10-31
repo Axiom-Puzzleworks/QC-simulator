@@ -88,6 +88,15 @@ test.describe('desktop, 1280 wide', () => {
 		await shot(page.locator('.qte-playground'), 'm4-gate-playground');
 	});
 
+	test('module 6 components', async ({ page }) => {
+		await page.goto(`${EXPLORER}/shrinking-the-haystack`);
+		await page.getByRole('button', { name: 'Jump to the best' }).click();
+		await shot(page.locator('.qte-grover-charts .qte-chart'), 'm6-amplitude-bars');
+		await shot(page.locator('.qte-rotation'), 'm6-rotation');
+		await shot(page.locator('.qte-effective'), 'm6-effective-bits');
+		await shot(page.locator('.qte-grover-setup'), 'm6-toy-cipher-pairs');
+	});
+
 	test('the live Axiom-verity.com masthead, for context (skipped if unreachable)', async ({
 		page
 	}) => {

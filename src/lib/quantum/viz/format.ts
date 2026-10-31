@@ -7,7 +7,9 @@ export function ket(value: number, bits: number): string {
 
 /** A probability as a percentage with sensible precision. */
 export function percent(p: number): string {
-	if (p >= 0.9995) return '100%';
+	// "100%" only for certainty: Grover's best is 99.99%, which must not read as certain.
+	if (p > 1 - 1e-9) return '100%';
+	if (p >= 0.9995) return '>99.9%';
 	if (p < 0.0005) return p > 0 ? '<0.1%' : '0%';
 	return `${(p * 100).toFixed(p < 0.1 ? 2 : 1)}%`;
 }

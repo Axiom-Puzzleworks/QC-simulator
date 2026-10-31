@@ -194,6 +194,20 @@ Tasks:
 
 **Milestone M5:** module 6 complete.
 
+**Phase 5 status (31 October 2026): M5 met.** Differences from the task list:
+
+- **Toy-4** has a 4-bit block, an n-bit key from 4 to 12 bits, and four rounds using the PRESENT cipher's S-box. With a 4-bit block one known pair rules out only about 15 keys in 16, so `knownPairs()` adds pairs until exactly one key fits: 1 to 4 pairs depending on size, tested for every size.
+- **Engine.** Two new operations, `oracle` (sign flip of marked states) and `diffusion` (inversion about the mean), with kernels in `core/oracle.ts`. The textbook gate form of diffusion (H, X, multi-controlled Z, X, H) is kept in `algorithms/grover.ts` and tested equal to the kernel up to a global phase of −1. The kernel is used for display so the phases shown are the textbook ones.
+- **The module.** Key size 4 to 12 bits; an iteration slider running to twice the best count, so overshoot is visible; the 2D rotation view; measure-and-check against the known pairs; an effective-strength table for the toy key, AES-128 and AES-256. Caveats are stated as arithmetic only, such as √1,000 ≈ 32 for parallel machines and 585 years for 2^64 iterations at an assumed rate. No external claim is made, because no source has been verified yet.
+- **Honest rounding.** Probabilities within a hair of 1 now show as ">99.9%", never "100%".
+- **Performance.** A 12-bit key, the module's maximum, runs 50 iterations in about 2 ms; 16 bits runs 201 iterations in about 30 ms. 20 bits takes about 2 seconds for 804 iterations, which suits a future Lab mode, not the slider.
+
+| Check            | Result                                                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests       | 15 new: cipher vectors and uniqueness, the brief's probability table, circuit against kernels, gate-form diffusion, and server rendering of the module and lesson |
+| Timing budgets   | 2 new (12-bit and 16-bit Grover)                                                                                                                                  |
+| End-to-end tests | 4 new: iterating, measuring the key, overshoot, 12-bit Canvas, accessibility                                                                                      |
+
 ### Phase 6 — RSA modules, scale wall and executive content (weeks 12 to 13)
 
 **Goal:** modules 0, 1, 2 and 7; the executive path.

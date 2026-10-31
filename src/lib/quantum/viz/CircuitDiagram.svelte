@@ -7,7 +7,7 @@
 	  PageUp/Down previous or next stage boundary
 -->
 <script lang="ts">
-	import type { Circuit, GateOp } from '../core/circuit';
+	import { opQubits, type Circuit, type GateOp } from '../core/circuit';
 
 	type Props = {
 		circuit: Circuit;
@@ -60,23 +60,8 @@
 	let stageEnds = $derived([-1, ...stages.map((s) => s.last)]);
 	let currentStage = $derived(stages.find((s) => afterOp >= s.first && afterOp <= s.last));
 
-	function qubitsOf(o: GateOp): number[] {
-		const controls = 'controls' in o && o.controls ? [...o.controls] : [];
-		switch (o.kind) {
-			case 'single':
-			case 'phase':
-				return [...controls, o.target];
-			case 'swap':
-				return [...controls, o.a, o.b];
-			case 'permutation':
-				return [...controls, o.register.offset, o.register.offset + o.register.size - 1];
-			case 'identity':
-				return [...o.qubits];
-		}
-	}
-
 	function span(o: GateOp): { top: number; bottom: number } {
-		const qs = qubitsOf(o);
+		const qs = opQubits(o);
 		return { top: wire(Math.min(...qs)), bottom: wire(Math.max(...qs)) };
 	}
 
@@ -183,7 +168,21 @@
 				{@const { top, bottom } = span(o)}
 				<g class="qte-op" class:qte-future={i > afterOp} class:qte-identity={o.kind === 'identity'}>
 					<title>{o.label ?? o.kind}{o.kind === 'identity' ? ` (${o.reason})` : ''}</title>
-					{#if o.kind === 'identity'}
+					{#if o.kind === 'oracle' || o.kind === 'diffusion'}
+						<rect
+							class="qte-box"
+							class:qte-oracle={o.kind === 'oracle'}
+							x={x - 20}
+							y={top - 12}
+							width="40"
+							height={bottom - top + 24}
+						/>
+						<text
+							class="qte-box-label qte-perm-label"
+							transform="translate({x + 3} {(top + bottom) / 2}) rotate(-90)"
+							text-anchor="middle">{o.label ?? (o.kind === 'oracle' ? 'Oracle' : 'Diffuse')}</text
+						>
+					{:else if o.kind === 'identity'}
 						<rect
 							class="qte-box qte-dashed"
 							x={x - 18}
@@ -352,6 +351,10 @@
 		fill: var(--surface);
 		stroke: var(--navy);
 		stroke-width: 1.5;
+	}
+
+	.qte-oracle {
+		fill: var(--accent-tint);
 	}
 
 	.qte-dashed {

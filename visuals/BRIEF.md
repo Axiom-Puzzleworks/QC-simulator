@@ -13,7 +13,7 @@ This brief is self-contained. You should not need anything outside this folder. 
 1. **No text inside artwork.** Words and numbers on a picture now go in a label sidecar file and are drawn by the page (section 5).
 2. **A style tile comes first** and must be approved before anything else (new manifest item `style-tile`, section 7).
 3. **Illustration and icon style** is now defined (section 4), with stroke weights tied to canvas size.
-4. **Ten components already exist** in working form. Their screenshots are in `reference/`, and your designs refine them rather than replace them (section 5).
+4. **Thirteen components already exist** in working form. Their screenshots are in `reference/`, and your designs refine them rather than replace them (section 5).
 5. **Canonical numbers added** for modules 1 to 4 and for Grover's iterations (section 6).
 6. **Spacing and motion tokens** added (section 3).
 7. **Context:** the explorer sits inside the Axiom-verity.com masthead and footer; screenshots of both are in `reference/`.
@@ -180,7 +180,7 @@ The developer builds these in code against your design. Put them in `specs/`:
 - `specs/<id>.png`, at 2× the manifest size, rendered with the real fonts: the mockup. If several frames are needed, place them side by side in one image, labelled. Prefer PNG: an SVG mockup is previewed as an image, so its text would show in a fallback font.
 - `specs/<id>.md`: notes covering every state (default, hover, focus, active, disabled, empty, error), what changes on interaction, motion using the values in section 3, the 375 px phone layout, and exact colours, sizes and spacing where they matter.
 
-**Components that already exist.** Ten spec items have a working version in the explorer today: `chart-style-sheet`, `gate-glyphs`, `m3-bloch-sphere`, `m3-interference`, `m4-gate-playground`, `m5-stage-strip`, `m5-state-grid`, `m5-circuit`, `m5-histogram` and `m5-continued-fractions`. Each manifest entry's `notes` names its screenshots in `reference/`. For these, design a refinement of what exists: keep its structure, controls and data, and improve hierarchy, spacing, legibility and finish. Say in `<id>.md` what you changed and why. A redesign from scratch would throw away tested behaviour; if you believe one is needed, ask in `QUESTIONS.md` first.
+**Components that already exist.** Thirteen spec items have a working version in the explorer today: `chart-style-sheet`, `gate-glyphs`, `m3-bloch-sphere`, `m3-interference`, `m4-gate-playground`, `m5-stage-strip`, `m5-state-grid`, `m5-circuit`, `m5-histogram`, `m5-continued-fractions`, `m6-amplitude-bars`, `m6-rotation` and `m6-effective-bits`. Each manifest entry's `notes` names its screenshots in `reference/`. For these, design a refinement of what exists: keep its structure, controls and data, and improve hierarchy, spacing, legibility and finish. Say in `<id>.md` what you changed and why. A redesign from scratch would throw away tested behaviour; if you believe one is needed, ask in `QUESTIONS.md` first.
 
 **Your own standards are binding.** Once the sponsor approves `style-tile`, `chart-style-sheet` and `gate-glyphs`, every later item must follow them.
 
@@ -374,18 +374,19 @@ Do the work in this order. It matches when the developer needs each design.
 
 `reference/` holds screenshots of the explorer as it is now. The developer regenerates them after visible changes; do not edit them.
 
-| File                                                                 | Shows                                                      |
-| -------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `site-masthead-live-axiom-verity.png`                                | The real Axiom-verity.com masthead the explorer sits under |
-| `site-masthead-local-stand-in.png`                                   | The local stand-in for that masthead                       |
-| `page-landing.png`                                                   | The explorer's landing page, with placeholders             |
-| `page-module-with-placeholders.png`                                  | A module page before its content and artwork exist         |
-| `phase-wheel.png`                                                    | The phase colour key with the provisional map              |
-| `m5-stage-strip.png`                                                 | The eight-stage strip                                      |
-| `m5-state-grid-1-setup.png` to `-4-after-iqft.png`                   | The state grid at the four key frames                      |
-| `m5-circuit.png`                                                     | The circuit diagram with its playhead and stage headings   |
-| `m5-histogram.png`                                                   | The measurement histogram                                  |
-| `m5-continued-fractions.png`, `m5-factors.png`, `m5-private-key.png` | The three classical stages                                 |
-| `m3-bloch-sphere.png`, `m3-interference.png`, `m3-entanglement.png`  | Module 3's demos                                           |
-| `m4-gate-playground.png`                                             | The gate playground with a solved task                     |
-| `mobile-m5-walkthrough.png`, `mobile-m4-playground.png`              | Both at 375 px wide                                        |
+| File                                                                                           | Shows                                                      |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `site-masthead-live-axiom-verity.png`                                                          | The real Axiom-verity.com masthead the explorer sits under |
+| `site-masthead-local-stand-in.png`                                                             | The local stand-in for that masthead                       |
+| `page-landing.png`                                                                             | The explorer's landing page, with placeholders             |
+| `page-module-with-placeholders.png`                                                            | A module page before its content and artwork exist         |
+| `phase-wheel.png`                                                                              | The phase colour key with the provisional map              |
+| `m5-stage-strip.png`                                                                           | The eight-stage strip                                      |
+| `m5-state-grid-1-setup.png` to `-4-after-iqft.png`                                             | The state grid at the four key frames                      |
+| `m5-circuit.png`                                                                               | The circuit diagram with its playhead and stage headings   |
+| `m5-histogram.png`                                                                             | The measurement histogram                                  |
+| `m5-continued-fractions.png`, `m5-factors.png`, `m5-private-key.png`                           | The three classical stages                                 |
+| `m3-bloch-sphere.png`, `m3-interference.png`, `m3-entanglement.png`                            | Module 3's demos                                           |
+| `m4-gate-playground.png`                                                                       | The gate playground with a solved task                     |
+| `m6-amplitude-bars.png`, `m6-rotation.png`, `m6-effective-bits.png`, `m6-toy-cipher-pairs.png` | Module 6 at the best iteration, and the known pairs        |
+| `mobile-m5-walkthrough.png`, `mobile-m4-playground.png`                                        | Both at 375 px wide                                        |

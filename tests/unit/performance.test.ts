@@ -35,6 +35,23 @@ describe('performance budgets', () => {
 		expect(best).toBeLessThan(100);
 	});
 
+	it('Grover on a 12-bit key, 50 iterations, takes under 50 ms (the module 6 maximum)', async () => {
+		const { groverState, optimalIterations } =
+			await import('../../src/lib/quantum/algorithms/grover.ts');
+		const marked = new Uint8Array(4096);
+		marked[2931] = 1;
+		expect(optimalIterations(4096)).toBe(50);
+		expect(bestOf(3, () => groverState(12, marked, 50))).toBeLessThan(50);
+	});
+
+	it('Grover on a 16-bit key, 201 iterations, takes under 500 ms', async () => {
+		const { groverState, optimalIterations } =
+			await import('../../src/lib/quantum/algorithms/grover.ts');
+		const marked = new Uint8Array(65536);
+		marked[12345] = 1;
+		expect(bestOf(2, () => groverState(16, marked, optimalIterations(65536)))).toBeLessThan(500);
+	});
+
 	it('the 15-qubit N = 21 order-finding circuit runs in well under a second', () => {
 		expect(bestOf(3, () => runOrderFinding(SHOR_PRESETS.rsa21))).toBeLessThan(1000);
 	});

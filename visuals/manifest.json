@@ -26,7 +26,7 @@
 				"One artwork with a label sidecar, showing where the page will draw its text",
 				"One button in its default and keyboard-focus states"
 			],
-			"status": "placeholder",
+			"status": "in-progress",
 			"notes": "Do this first (BRIEF.md section 6). Stroke weights, fills and corner treatment shown here become the rule for every illustration and icon."
 		},
 		{
@@ -510,7 +510,7 @@
 				"Checker answers yes or no for a candidate key"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Context: see reference/m6-toy-cipher-pairs.png."
 		},
 		{
 			"id": "m6-amplitude-bars",
@@ -528,7 +528,7 @@
 				"Iteration slider"
 			],
 			"status": "placeholder",
-			"notes": "Use n = 6 (64 bars) for the mockup."
+			"notes": "Use n = 6 (64 bars) for the mockup. Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-amplitude-bars.png."
 		},
 		{
 			"id": "m6-rotation",
@@ -545,7 +545,7 @@
 				"State vector and its successive positions"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-rotation.png."
 		},
 		{
 			"id": "m6-effective-bits",
@@ -562,7 +562,7 @@
 				"Caveat line: Grover does not parallelise cheaply"
 			],
 			"status": "placeholder",
-			"notes": ""
+			"notes": "Already built: a working version exists. Your design refines it rather than replacing it; keep what it must show. See reference/m6-effective-bits.png."
 		},
 		{
 			"id": "m7-memory-mountain",
