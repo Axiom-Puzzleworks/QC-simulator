@@ -1,4 +1,5 @@
 <script>
+	import Cite from './components/Cite.svelte';
 	import BoardSummary from './components/BoardSummary.svelte';
 	import Maths from './components/Maths.svelte';
 	import SelfCheck from './components/SelfCheck.svelte';
@@ -16,9 +17,9 @@ This key is 4 bits long; real RSA keys are 2,048 bits. The method is the same. W
 
 ## Eight steps from public key to private key
 
-The algorithm has a quantum part and an ordinary part. The quantum part finds a hidden rhythm in a sequence of numbers. The ordinary part turns the rhythm into the two primes, and the primes into the private key.
+The algorithm has a quantum part and an ordinary part. The quantum part finds a hidden rhythm in a sequence of numbers. The ordinary part turns the rhythm into the two primes, and the primes into the private key.<Cite id="shor-1997" />
 
-Step through it below. Every picture is computed live from the simulated quantum state; nothing is pre-drawn. The colour of a cell is the phase of its amplitude, explained in module 3.
+Step through it below, with the same key and base as published worked examples.<Cite id="mathworks-shor" /> Every picture is computed live from the simulated quantum state; nothing is pre-drawn. The colour of a cell is the phase of its amplitude, explained in module 3.
 
 <ShorWalkthrough />
 

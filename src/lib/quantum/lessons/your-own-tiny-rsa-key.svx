@@ -1,4 +1,5 @@
 <script>
+	import Cite from './components/Cite.svelte';
 	import BoardSummary from './components/BoardSummary.svelte';
 	import Maths from './components/Maths.svelte';
 	import SelfCheck from './components/SelfCheck.svelte';
@@ -45,7 +46,7 @@ A quantum computer attacks exactly this step. It does not search for d; it finds
 
 For \(M = 7\): \(7^3 = 343 = 22 \times 15 + 13\), so \(C = 13\); and \(13^3 = 2197 = 146 \times 15 + 7\).
 
-**Real keys.** Practice uses \(e = 65537\), primes of about 1,024 bits each, and padding schemes (OAEP for encryption, PSS for signatures) that this toy omits. Exponentiation uses repeated squaring, not repeated multiplication, so it takes about 2,000 steps rather than an astronomical number.
+**Real keys.** Practice uses \(e = 65537\), primes of about 1,024 bits each, and padding schemes (OAEP for encryption, PSS for signatures) that this toy omits.<Cite id="rfc-8017" /> Exponentiation uses repeated squaring, not repeated multiplication, so it takes about 2,000 steps rather than an astronomical number.
 
 </Maths>
 

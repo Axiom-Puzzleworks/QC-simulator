@@ -1,4 +1,5 @@
 <script>
+	import Cite from './components/Cite.svelte';
 	import BoardSummary from './components/BoardSummary.svelte';
 	import Maths from './components/Maths.svelte';
 	import SelfCheck from './components/SelfCheck.svelte';
@@ -12,7 +13,7 @@
 
 RSA rests on one asymmetry: multiplying two large prime numbers is quick, but recovering the primes from their product is, for ordinary computers, practically impossible at the sizes in use.
 
-The public key contains that product. Anyone who can split it rebuilds the private key. A large quantum computer can split it; that is the whole of the RSA threat.
+The public key contains that product. Anyone who can split it rebuilds the private key. A large quantum computer can split it;<Cite id="shor-1997" /> that is the whole of the RSA threat.
 
 </BoardSummary>
 
@@ -43,7 +44,7 @@ RSA and its sibling, elliptic-curve cryptography, sit underneath much of a bank'
 </Visual>
 
 - **Web and app traffic.** The certificates and key exchange behind TLS, for online banking and APIs.
-- **Card authentication.** EMV chip cards and the systems that issue and check them.
+- **Card authentication.** EMV chip cards and the systems that issue and check them.<Cite id="emvco-ecc-2022" />
 - **Code signing.** The signatures that tell devices and servers a software update is genuine.
 - **Key wrapping in hardware security modules.** Keys that protect other keys.
 - **Staff identity.** Smart cards, VPNs and internal certificate authorities.
@@ -87,6 +88,6 @@ For each, the question from module 0 applies: how long must what it protects sta
 
 <Takeaway>
 
-RSA is only as strong as the difficulty of factoring its public modulus. Every system that relies on RSA or elliptic curves inherits that single assumption, which is why one algorithm, Shor's, threatens them all at once.
+RSA is only as strong as the difficulty of factoring its public modulus. Elliptic-curve cryptography rests on a related problem, the discrete logarithm. Shor's algorithm solves both,<Cite id="proos-zalka-2003" /> which is why one algorithm threatens them all at once.
 
 </Takeaway>

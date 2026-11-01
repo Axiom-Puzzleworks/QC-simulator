@@ -9,8 +9,8 @@
 	import { effectiveBits } from '../../algorithms/grover';
 
 	const rows = [
-		{ name: 'AES-128', bits: 128, safe: false },
-		{ name: 'AES-256', bits: 256, safe: true }
+		{ name: 'AES-128', bits: 128, safe: false, note: 'still approved by NIST' },
+		{ name: 'AES-256', bits: 256, safe: true, note: 'still considered safe' }
 	];
 	const pct = (bits: number) => `${(bits / 256) * 100}%`;
 </script>
@@ -34,7 +34,7 @@
 				<tr class:qte-safe={row.safe}>
 					<th scope="row">
 						<span class="qte-bits-name">{row.name}</span>
-						{#if row.safe}<span class="qte-bits-note">still considered safe</span>{/if}
+						<span class="qte-bits-note">{row.note}</span>
 					</th>
 					<td class="qte-bits-bar-cell">
 						<span class="qte-bits-bar" aria-hidden="true" style:width={pct(row.bits)}>

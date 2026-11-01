@@ -47,6 +47,7 @@ describe('module 6 on the server', () => {
 		expect(body).toContain('128 → 64 bits');
 		expect(body).toContain('256 → 128 bits');
 		expect(body).toContain('still considered safe');
+		expect(body).toContain('still approved by NIST');
 		expect(body).toContain('Grover does not parallelise cheaply.');
 	});
 

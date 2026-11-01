@@ -1,4 +1,5 @@
 <script>
+	import Cite from './components/Cite.svelte';
 	import BoardSummary from './components/BoardSummary.svelte';
 	import SelfCheck from './components/SelfCheck.svelte';
 	import Takeaway from './components/Takeaway.svelte';
@@ -16,7 +17,7 @@ The risk starts before it arrives. Encrypted data recorded today can be stored a
 
 ## Harvest now, decrypt later
 
-An attacker does not need a quantum computer to start. They can record encrypted traffic today, at no great cost, and keep it until a machine exists that can read it. This is called <Term id="hndl">harvest now, decrypt later</Term>.
+An attacker does not need a quantum computer to start. They can record encrypted traffic today, at no great cost, and keep it until a machine exists that can read it. This is called <Term id="hndl">harvest now, decrypt later</Term>.<Cite id="cisa-nsa-nist-2023" />
 
 Whether that matters depends on three numbers, which the timeline below lets you set:
 
@@ -24,7 +25,7 @@ Whether that matters depends on three numbers, which the timeline below lets you
 - **How long migration takes.** Until a system moves to <Term id="pqc">post-quantum cryptography</Term>, it keeps producing data protected the old way.
 - **When a capable quantum computer could exist.** This one is your assumption. The explorer never supplies a date.
 
-If the first two add up to more than the third, some of today's data will still be sensitive when it becomes readable. This rule of thumb is often called Mosca's inequality.
+If the first two add up to more than the third, some of today's data will still be sensitive when it becomes readable. This rule of thumb is often called Mosca's inequality.<Cite id="mosca-2018" />
 
 <HndlTimeline />
 

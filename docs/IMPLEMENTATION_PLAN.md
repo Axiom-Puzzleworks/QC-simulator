@@ -257,7 +257,9 @@ Reviewers in tasks 1, 2 and 7 see the explorer either on the sponsor's machine (
 
 - **Accessibility, performance, security:** see [hardening-report.md](hardening-report.md). A new audit suite runs with every `npm run verify`: a keyboard pass of every page, axe in interactive states, and phone layouts. Lighthouse on the production build scores 100 for accessibility and best practices on every page, and 100 for performance on desktop (92 to 97 on a simulated slow phone).
 - **Port rehearsal:** see [port-rehearsal.md](port-rehearsal.md). The port is a copy plus four small edits; the site type-checks and builds with the explorer, and the explorer's tests pass against the site's production server. Three issues only the site's styles exposed are fixed here.
-- **Open for the sponsor:** the repository link for the Labs entry (this repository is private), governance-note slugs, the Node version on Render, and the content freeze (verified sources and cited estimates).
+- **Content freeze prepared (1 November 2026):** every source re-researched and proposed in `content/citations.json` (36 kept, 17 of the specification's set aside with reasons); 16 source markers in the lessons; RSA-2048 estimates and memory-chart figures proposed in `content/estimates.json`. Two accuracy fixes made: the AES-128 wording (module 6, LO7) and elliptic curves (module 1).
+- **Review packs ready:** [review guide](review/sme-review-guide.md), [walkthrough script](review/usability-walkthrough.md), [screen-reader checklist](review/screen-reader-checklist.md), [release notes draft](release-notes/1.0.0.md) and the [draft Labs entry](labs-entry-draft.md).
+- **Open for the sponsor:** everything is listed in [sponsor-actions.md](sponsor-actions.md).
 
 **Milestone M7:** v1.0.0 tagged, with sign-offs recorded in `docs/release-notes/1.0.0.md` and a port rehearsal that passed. Publishing on Axiom-verity.com is then a merge to the `axiomverity` repository's `main`, at the sponsor's decision.
 

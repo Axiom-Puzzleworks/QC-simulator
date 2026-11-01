@@ -13,7 +13,7 @@ This repository is the local build environment: everything is developed, tested 
 
 ## Status
 
-Phases 0 to 6 are complete: all eight modules are built, from "Why you are here" to "The scale wall and what to do", and the simulation engine reproduces every number in the specification in a Web Worker. Before the content freeze, the sources and the real-hardware estimates still need verifying; until then the explorer marks them "to be verified" or "TBC". Phase 7's developer work is done: an accessibility audit, a performance and security pass ([docs/hardening-report.md](docs/hardening-report.md)) and a port rehearsal ([docs/port-rehearsal.md](docs/port-rehearsal.md)). The reviews, sign-offs and the v1.0.0 tag remain.
+Phases 0 to 6 are complete: all eight modules are built, from "Why you are here" to "The scale wall and what to do", and the simulation engine reproduces every number in the specification in a Web Worker. Before the content freeze, the sources and the real-hardware estimates still need verifying; until then the explorer marks them "to be verified" or "TBC". Phase 7's developer work is done: an accessibility audit, a performance and security pass ([docs/hardening-report.md](docs/hardening-report.md)) and a port rehearsal ([docs/port-rehearsal.md](docs/port-rehearsal.md)). The reviews, sign-offs and the v1.0.0 tag remain; what is waiting on the sponsor is in [docs/sponsor-actions.md](docs/sponsor-actions.md).
 
 ```sh
 npm run shor                 # break the specification's toy RSA key on the command line

@@ -1,4 +1,5 @@
 <script>
+	import Cite from './components/Cite.svelte';
 	import BoardSummary from './components/BoardSummary.svelte';
 	import SelfCheck from './components/SelfCheck.svelte';
 	import Takeaway from './components/Takeaway.svelte';
@@ -49,7 +50,7 @@ Return to the timeline from module 0 with some examples. The figures are illustr
 
 <BoardActions />
 
-This will not be the last change, which is why <Term id="crypto-agility">crypto-agility</Term> matters. The post-quantum standards are new, and some deployments combine them with today's algorithms during the transition, so that a connection stays secure if either one holds.
+This will not be the last change, which is why <Term id="crypto-agility">crypto-agility</Term> matters. The post-quantum standards are new,<Cite id="fips-203" /> and some deployments combine them with today's algorithms during the transition, so that a connection stays secure if either one holds.<Cite id="rfc-10024" />
 
 <SelfCheck
 	question="Why does the memory wall not protect RSA-2048 from a real quantum computer?"

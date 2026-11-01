@@ -68,7 +68,7 @@
 </script>
 
 <div class="qte-hndl">
-	<ChartFigure title="Harvest now, decrypt later" {summary}>
+	<ChartFigure title="Harvest now, decrypt later" {summary} live>
 		{#snippet chart()}
 			<div class="qte-hndl-plot" bind:clientWidth={width}>
 				<svg viewBox="0 0 {width} {H}" {width} height={H} style:height="{H}px">

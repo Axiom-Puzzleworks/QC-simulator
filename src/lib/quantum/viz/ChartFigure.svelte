@@ -24,6 +24,8 @@
 		aside?: Snippet;
 		/** Width of the side panel column (206 px by default). */
 		asideWidth?: string;
+		/** Announce the summary when it changes, for charts the reader drives with controls. */
+		live?: boolean;
 	};
 
 	let {
@@ -35,7 +37,8 @@
 		legend,
 		phaseKey = false,
 		aside,
-		asideWidth
+		asideWidth,
+		live = false
 	}: Props = $props();
 
 	// $props.id() is identical on the server and in the browser, so hydration matches.
@@ -47,7 +50,7 @@
 <figure class="qte-chart" class:qte-has-aside={!!aside} style:--qte-aside-width={asideWidth}>
 	<figcaption class:qte-with-key={phaseKey}>
 		<span class="qte-chart-title">{title}</span>
-		<span class="qte-chart-summary">{summary}</span>
+		<span class="qte-chart-summary" aria-live={live ? 'polite' : undefined}>{summary}</span>
 	</figcaption>
 	{#if phaseKey}<span class="qte-chart-key"><PhaseKey /></span>{/if}
 	{#if legend}<p class="qte-chart-legend">{@render legend()}</p>{/if}

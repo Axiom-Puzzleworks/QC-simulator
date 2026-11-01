@@ -49,6 +49,8 @@ describe('module 0 and 7 components', () => {
 	it('the timeline opens at risk, with arrival as an assumption', () => {
 		const { body } = render(HndlTimeline);
 		expect(body).toContain('At risk');
+		// The verdict is announced as the reader moves the handles.
+		expect(body).toMatch(/aria-live="polite">At risk/);
 		expect(body).toContain('uncertain');
 		expect(body).toContain('not a forecast');
 	});

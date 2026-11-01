@@ -1,4 +1,5 @@
 <script>
+	import Cite from './components/Cite.svelte';
 	import BoardSummary from './components/BoardSummary.svelte';
 	import Maths from './components/Maths.svelte';
 	import SelfCheck from './components/SelfCheck.svelte';
@@ -10,7 +11,7 @@
 
 Quantum computers do not break symmetric encryption such as AES the way they break RSA. Grover's algorithm only speeds up the search for a key, and only by a square root: a key behaves as if it had half its bits.
 
-So AES-256 keeps 128 bits of strength and remains safe; AES-128 drops to the strength of a 64-bit key, so 256-bit keys are the prudent choice for long-lived data. The urgent quantum problem is public-key cryptography, not AES.
+On paper, AES-256 keeps 128 bits of strength and AES-128 keeps 64. In practice the search must run as one very long sequence of steps and cannot be split efficiently across machines, so NIST still rates AES-128 as secure.<Cite id="nist-pqc-faq" /> For data that must stay secret for decades, some national agencies advise 256-bit keys,<Cite id="bsi-tr-02102-1" /> which cost little. The urgent quantum problem is public-key cryptography, not AES.
 
 </BoardSummary>
 
@@ -18,7 +19,7 @@ So AES-256 keeps 128 bits of strength and remains safe; AES-128 drops to the str
 
 An attacker who holds a message and its encryption, but not the key, can try keys one by one until one fits. For a key of n bits that takes about \(2^{n-1}\) guesses on average: half of all possible keys.
 
-Grover's algorithm searches differently. It starts with every key at once, all equally likely, and uses a "checker" that marks the right key without revealing it. Each round of the algorithm makes the right key a little more likely and every wrong key a little less likely. After about \(\frac{\pi}{4}\sqrt{2^n}\) rounds, the right key is almost certain to come out when the register is measured.
+Grover's algorithm searches differently.<Cite id="grover-1996" /> It starts with every key at once, all equally likely, and uses a "checker" that marks the right key without revealing it. Each round of the algorithm makes the right key a little more likely and every wrong key a little less likely. After about \(\frac{\pi}{4}\sqrt{2^n}\) rounds, the right key is almost certain to come out when the register is measured.<Cite id="bbht-1998" />
 
 Below, the simulator searches for the key of Toy-4, a deliberately tiny cipher with a 4-bit block. Step through the iterations, then measure. Try going past the best number of iterations.
 
@@ -46,7 +47,7 @@ which peaks near
 
 For a 6-bit key, \(\sin\theta = 1/8\), so \(k^\ast = 6\) and \(P = 99.7\%\), compared with 32 classical guesses on average.
 
-**Effective key length.** \(\sqrt{2^n} = 2^{n/2}\), so an \(n\)-bit key offers \(n/2\) bits of security against Grover. Splitting the search across \(P\) machines reduces each machine's iterations only to \(\frac{\pi}{4}\sqrt{N/P}\).
+**Effective key length.** \(\sqrt{2^n} = 2^{n/2}\), so an \(n\)-bit key offers \(n/2\) bits of security against Grover, counting iterations alone. Each iteration runs the cipher as a long quantum circuit, and the iterations cannot overlap, which is why the practical margin is wider. Splitting the search across \(P\) machines reduces each machine's iterations only to \(\frac{\pi}{4}\sqrt{N/P}\).<Cite id="zalka-1999" />
 
 </Maths>
 
@@ -71,7 +72,7 @@ For a 6-bit key, \(\sin\theta = 1/8\), so \(k^\ast = 6\) and \(P = 99.7\%\), com
 
 <Takeaway>
 
-For symmetric encryption the response is simple: use 256-bit keys, especially for data that must stay confidential for a long time. Mainstream protocols, including TLS 1.3, already offer AES-256.
+For symmetric encryption the response is simple: use 256-bit keys, especially for data that must stay confidential for a long time. Mainstream protocols, including TLS 1.3, already offer AES-256.<Cite id="rfc-8446" />
 
 The harder work, and the reason for a migration programme, is public-key cryptography: RSA and elliptic-curve keys protecting key exchange and signatures, which Shor's algorithm breaks outright.
 
