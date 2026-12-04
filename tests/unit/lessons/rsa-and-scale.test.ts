@@ -70,11 +70,23 @@ describe('module 0 and 7 components', () => {
 		expect(body).toContain('beyond any');
 		expect(body).toContain('physical memory');
 		expect(body).toContain('30-qubit simulation');
-		expect(body).toContain('Largest supercomputer');
+		expect(body).toContain('A leading supercomputer');
+		expect(body).toContain('El Capitan, about 6 PB');
+		expect(body).toContain('about 10⁵⁰');
 	});
 
-	it('estimates show TBC until they are cited, and the board card names the standards', () => {
-		expect(render(EstimatesPanel).body).toContain('not yet reviewed (TBC)');
+	it('estimates show cited ranges, and the board card names the standards', () => {
+		const panel = render(EstimatesPanel).body;
+		for (const text of [
+			'about 1,400 to 6,200',
+			'about 1 million to 20 million',
+			'about 8 hours to 5 days'
+		]) {
+			expect(panel).toContain(text);
+		}
+		expect(panel).toContain('Last reviewed: 4 December 2026');
+		expect(panel).toContain('How to factor 2048 bit RSA integers');
+		expect(panel).not.toContain('TBC');
 		const card = render(BoardActions).body;
 		expect(card).toContain('ML-KEM');
 		expect(card).toContain('ML-DSA');

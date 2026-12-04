@@ -1,87 +1,34 @@
 # Sponsor actions
 
-**Updated:** 1 November 2026. Everything that is waiting on you, in the order that unblocks the most. Part A is decisions you can make from this page; most need only a one-word answer. Part B is work that needs other people.
+**Updated:** 4 December 2026. Everything that is waiting on you, in the order that unblocks the most.
 
-**To answer Part A in one go,** reply with the item numbers and your choices, for example: "A1 yes, A2 yes, A3 approve all, A4 yes, A5 yes, A6 make public + MIT, …". The developer then applies everything in one pass.
+## Still open
 
-## Part A: decisions (about 30 minutes)
+**A7. Repository link and licence for the Labs entry.** Labs entries link a public GitHub repository; this one is private and has no licence. Making it public is your call and cannot be quietly undone, so the developer has not changed it.
+_Reply:_ **make public with Apache-2.0** (matches craft-a-bot), **make public with another licence**, or **stay private** (the entry then needs a different link or none).
 
-### Content (unblocks the content freeze)
+**A9. Node version on Render.** In the Render dashboard, check which Node version the site's service uses and send it to the developer. The explorer is tested on Node 26.13.
 
-**A1. AES wording in module 6. Already changed; confirm or revert.**
-The lesson said AES-128 "drops to the strength of a 64-bit key". NIST says the opposite in practice: "AES 128 will remain secure for decades to come" (PQC FAQ), and its final IR 8547 (October 2026) keeps AES-128 approved. Grover's search must run as one very long sequence and does not split well across machines. The lesson, the effective-bits gauge (AES-128 now reads "still approved by NIST") and learning outcome LO7 in DESIGN.md now say: on paper AES-128 keeps 64 bits, in practice NIST rates it secure, and some agencies (Germany's BSI) advise 256-bit keys for long-lived data.
-_Reply:_ **confirm** or **revert**.
+## Part A: decided 4 December 2026
 
-**A2. Elliptic curves in module 1. Already changed; confirm or revert.**
-The takeaway said every system using RSA _or elliptic curves_ "inherits that single assumption", that factoring is hard. Elliptic curves rest on a different problem (discrete logarithms), which Shor's algorithm also solves. It now says so.
-_Reply:_ **confirm** or **revert**.
+| #   | Decision                       | Applied                                                                                                                                                                                                                        |
+| --- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A1  | AES wording in module 6        | Confirmed: NIST still rates AES-128 as secure; 256-bit keys advised for long-lived data                                                                                                                                        |
+| A2  | Elliptic curves in module 1    | Confirmed: they rest on discrete logarithms, which Shor's algorithm also solves                                                                                                                                                |
+| A3  | Source list                    | All 36 sources verified. Proos & Zalka, RFC 8017 and Fermilab were re-read on 4 December. The Mosca paper's full text sits behind a bot check; its abstract and secondary summaries agree, and it is approved on your decision |
+| A4  | RSA-2048 estimates             | Module 7 shows about 1,400 to 6,200 logical qubits, about 1 million to 20 million physical qubits and about 8 hours to 5 days, with numbered sources; the two preprints are footnoted                                          |
+| A5  | Memory-chart lines             | "A leading supercomputer: El Capitan, about 6 PB" (second on the November 2026 TOP500 list) and "Atoms in the Earth: about 10⁵⁰"                                                                                               |
+| A6  | Regulators' dates              | Module 7 now gives NIST's 2030 and 2035 dates and the NCSC's 2028, 2031 and 2035 milestones, as dates for finishing the change, not forecasts                                                                                  |
+| A8  | Governance-note links          | No links: the draft Labs entry's four notes stand on their own                                                                                                                                                                 |
+| A10 | How reviewers see the explorer | Screen share from your machine, unless you choose a draft port later                                                                                                                                                           |
 
-**A3. Approve the source list.**
-[content/citations.json](../src/lib/quantum/content/citations.json) now holds 36 sources, each with the claims it supports and the date it was read: Shor, Grover, NIST FIPS 203 and 204, NIST IR 8547, NCSC, BSI, the RFCs, EMVCo and the RSA-2048 estimates. Lessons carry 16 source markers, which read "[source to be verified]" until you approve. The specification's 17 weaker sources (blogs, aggregators, off-topic papers) are set aside under `dropped`, each with the reason.
-Four sources could not be fully read automatically. Please open each in a browser and check the claim shown:
-
-- `mosca-2018`: that the paper states the x + y > z rule (only the abstract was readable).
-- `proos-zalka-2003`: that Shor's algorithm extends to elliptic curves.
-- `rfc-8017`: OAEP and PSS padding.
-- `fermilab-atoms-earth`: about 10⁴⁹ to 10⁵⁰ atoms in the Earth.
-
-_Reply:_ **approve all**, or approve all except the ids you name.
-
-**A4. Approve the RSA-2048 estimates (module 7).**
-Proposed in [content/estimates.json](../src/lib/quantum/content/estimates.json) (`proposed`), from Gidney and Ekerå 2021 and Gidney 2025:
-
-| Row                           | Now            | Proposed                      |
-| ----------------------------- | -------------- | ----------------------------- |
-| Logical qubits                | thousands, TBC | about 1,400 to 6,200          |
-| Physical qubits, surface code | millions, TBC  | about 1 million to 20 million |
-| Running time                  | TBC            | about 8 hours to 5 days       |
-
-Newer preprints claim far fewer physical qubits with other kinds of error correction: under 100,000 (Pinnacle, 2026) and about 23,000 cat qubits (Alice & Bob, 28 October 2026). Neither is peer-reviewed.
-_Reply:_ **approve**, and **footnote** or **no footnote** for the two preprints.
-
-**A5. Approve the memory-chart lines (module 7).**
-
-- "Largest supercomputer" becomes **"El Capitan, a leading supercomputer: about 6 PB"**. El Capitan is no longer first: the June 2026 leader publishes no memory figure.
-- "Atoms in the Earth" becomes **about 10⁵⁰**, once A3's Fermilab check is done.
-
-_Reply:_ **approve** or **change**.
-
-**A6. Add the regulators' dates to module 7?** _Optional._
-Both are now final and board-relevant:
-
-- NIST IR 8547 deprecates RSA and elliptic curves after 2030 and disallows them after 2035.
-- The UK NCSC sets milestones for 2028, 2031 and 2035.
-
-At the moment the explorer deliberately gives no dates.
-_Reply:_ **add** or **leave out**.
-
-### Publishing (unblocks the real port)
-
-**A7. Repository link for the Labs entry.**
-Labs entries link a public GitHub repository, and this one is private with no licence.
-_Reply:_ one of:
-
-- **make public**, with a licence (Apache-2.0 matches craft-a-bot);
-- **stay private**, and the entry gets a different link or none (the site's type then needs a small change).
-
-**A8. Governance-note links.**
-The site has no glossary, risk or control entries about quantum or post-quantum cryptography. The draft entry ([labs-entry-draft.md](labs-entry-draft.md)) has four notes without links, which the site allows.
-_Reply:_ **no links** or **add site entries first**.
-
-**A9. Node version on Render.**
-In the Render dashboard, check which Node version the site's service uses and tell the developer. The explorer is tested on Node 26.13.
-
-**A10. How reviewers will see the explorer.**
-_Reply:_ one of:
-
-- **screen share** from your machine;
-- **local**: a reviewer runs it, which needs Node and the repository;
-- **draft port**: a direct-link-only Labs page on axiom-verity.com. This is the easiest for reviewers, and it is a site merge.
+**The content freeze is in force:** `npm run verify` now fails on any unverified source or uncited figure.
 
 ### For later, no answer needed now
 
 - **SvelteKit 3:** move the explorer and the site together, not the explorer first ([hardening-report.md](hardening-report.md)).
 - **The site's existing checks:** 156 formatting issues and 587 lint errors are on the site's `main` today.
+- **Quarterly review of the estimates:** they fell twentyfold between 2021 and 2025. Next review due March 2027.
 
 ## Part B: work that needs people
 
@@ -97,4 +44,4 @@ Each item has a ready pack. The developer triages the results within the week.
 | B6  | Your sign-off, then the developer tags v1.0.0                                           | You                                                 | 15 minutes        | [Release notes draft](release-notes/1.0.0.md)         |
 | B7  | Decide to publish: the real port, as a draft first                                      | You                                                 | —                 | [Port rehearsal checklist](port-rehearsal.md)         |
 
-B1, B3 and B4 can run at the same time. B2 needs A3 to A5 first, so that reviewers see cited figures.
+B1, B3 and B4 can run at the same time; nothing in Part B now waits on a decision.

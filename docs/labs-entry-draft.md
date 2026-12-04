@@ -2,7 +2,7 @@
 
 **For:** the real port ([port-rehearsal.md](port-rehearsal.md), checklist step 5). **Status:** draft for the sponsor's edit. Nothing here is in the site repository.
 
-The site's `LabEntry` type describes a public GitHub repository. Three fields depend on decisions only the sponsor can make; they are marked **DECIDE** below.
+The site's `LabEntry` type describes a public GitHub repository. The governance notes carry no links (sponsor, 4 December 2026). The repository link and licence wait on the sponsor's decision ([sponsor-actions.md](sponsor-actions.md), A7); they are marked **DECIDE** below.
 
 ```ts
 {
@@ -19,17 +19,14 @@ The site's `LabEntry` type describes a public GitHub repository. Three fields de
 		{
 			title: 'Harvest now, decrypt later',
 			body: 'Data encrypted today can be recorded now and read once a capable quantum computer exists, so exposure depends on how long data must stay secret and how long migration takes, not only on when the machine arrives.'
-			// DECIDE: riskSlug, if the Risk & Control Library gains a matching entry.
 		},
 		{
 			title: 'Cryptographic inventory and crypto-agility',
 			body: 'The first two board actions: know where RSA and elliptic-curve cryptography are used, and be able to replace algorithms without rebuilding systems.'
-			// DECIDE: controlSlug, if the library gains a matching entry.
 		},
 		{
 			title: 'Migration to the NIST post-quantum standards',
 			body: 'ML-KEM for key exchange and ML-DSA for signatures, with long-lived data moved first.'
-			// DECIDE: glossarySlug, if the glossary gains "post-quantum cryptography".
 		},
 		{
 			title: 'No data collected',
@@ -39,7 +36,7 @@ The site's `LabEntry` type describes a public GitHub repository. Three fields de
 	repoUrl: 'https://github.com/Axiom-Puzzleworks/QC-simulator', // DECIDE: the repository is private today.
 	language: 'TypeScript',
 	license: 'TBC', // DECIDE: the repository has no licence file.
-	lastReviewed: '2026-11-01',
+	lastReviewed: '2026-12-04',
 	status: 'draft'
 }
 ```

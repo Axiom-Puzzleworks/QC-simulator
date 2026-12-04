@@ -1,72 +1,54 @@
 {
-	"$comment": "Published resource estimates for breaking RSA-2048 on a real, error-corrected quantum computer. Every figure stays null until the content author has read a source, recorded it as verified in citations.json and cited it here. scripts/check-content.mjs fails if a figure has no verified citation. Review quarterly (DESIGN.md risk register). 'proposed' holds the developer's figures of 1 November 2026, applied once the sponsor approves them and their sources.",
-	"lastReviewed": null,
+	"$comment": "Published resource estimates for breaking RSA-2048 on a real, error-corrected quantum computer, and the reference lines on the module 7 memory chart. Every figure names verified sources in citations.json; scripts/check-content.mjs fails otherwise. Rows with 'low' and 'high' (counts of qubits) are drawn on the estimates chart; 'citations' gives the source for the low end, then the high end. Approved by the sponsor on 4 December 2026. Review quarterly (DESIGN.md risk register): estimates have fallen sharply as methods improve.",
+	"lastReviewed": "2026-12-04",
 	"estimates": [
 		{
 			"id": "logical-qubits",
 			"label": "Logical (error-corrected) qubits",
 			"expected": "thousands",
-			"range": null,
-			"citation": null,
-			"proposed": {
-				"range": "about 1,400 to 6,200",
-				"citations": ["gidney-2025", "gidney-ekera-2021"],
-				"basis": "Low end Gidney 2025 (1,399 in its table; under 1,600 counting idle patches); high end Gidney and Ekerå 2021 (3n + 0.002n lg n for n = 2048)."
-			}
+			"range": "about 1,400 to 6,200",
+			"low": 1400,
+			"high": 6200,
+			"citations": ["gidney-2025", "gidney-ekera-2021"]
 		},
 		{
 			"id": "physical-qubits",
 			"label": "Physical qubits, with surface-code error correction",
-			"expected": "millions",
-			"range": null,
-			"citation": null,
-			"proposed": {
-				"range": "about 1 million to 20 million",
-				"citations": ["gidney-2025", "gidney-ekera-2021"],
-				"basis": "Surface code at a 0.1% error rate and a 1 µs cycle. Low end 897,864 (Gidney 2025, reported as under a million); high end 20 million (Gidney and Ekerå 2021). Other error-correction schemes now claim far fewer: under 100,000 with quantum LDPC codes (pinnacle-2026) and about 23,000 cat qubits (alice-bob-2026), both preprints.",
-				"expectedNow": "'about a million' rather than 'millions'"
-			}
+			"expected": "about a million to tens of millions",
+			"range": "about 1 million to 20 million",
+			"low": 900000,
+			"high": 20000000,
+			"citations": ["gidney-2025", "gidney-ekera-2021"]
 		},
 		{
 			"id": "runtime",
 			"label": "Running time for one factorisation",
-			"expected": "to be confirmed",
-			"range": null,
-			"citation": null,
-			"proposed": {
-				"range": "about 8 hours to 5 days",
-				"citations": ["gidney-ekera-2021", "gidney-2025"],
-				"basis": "8 hours (Gidney and Ekerå 2021) to 4.96 days (Gidney 2025). The LDPC design (pinnacle-2026) takes about a month: fewer qubits, more time."
-			}
+			"expected": "hours to days",
+			"range": "about 8 hours to 5 days",
+			"citations": ["gidney-ekera-2021", "gidney-2025"]
 		}
 	],
-	"horizons": {
-		"$comment": "Proposed figures for the memory chart (MemoryMountain.svelte), which shows the supercomputer and Earth lines as TBC placeholders until approved.",
-		"proposed": [
-			{
-				"id": "supercomputer",
-				"name": "El Capitan, a leading supercomputer",
-				"value": "about 6 PB",
-				"log10Bytes": 15.8,
-				"citations": ["llnl-el-capitan"],
-				"basis": "5,898,240 GiB = 6.33 × 10¹⁵ bytes. It led the TOP500 list in November 2025 and is second in June 2026; the leader (LineShine) publishes no memory figure, so \"largest\" should become \"a leading\"."
-			},
-			{
-				"id": "earth",
-				"name": "Atoms in the Earth",
-				"value": "about 10⁵⁰",
-				"log10": 50,
-				"citations": ["fermilab-atoms-earth"],
-				"basis": "Fermilab gives 10⁴⁹ to 10⁵⁰; the source must be opened in a browser before approval."
-			},
-			{
-				"id": "universe",
-				"name": "Atoms in the observable universe",
-				"value": "about 10⁸⁰",
-				"log10": 80,
-				"citations": ["universe-today-atoms"],
-				"basis": "Already shown; this adds its source (estimates range 10⁷⁸ to 10⁸²)."
-			}
-		]
-	}
+	"horizons": [
+		{
+			"id": "supercomputer",
+			"name": "A leading supercomputer",
+			"value": "El Capitan, about 6 PB",
+			"log10": 15.8,
+			"citation": "llnl-el-capitan"
+		},
+		{
+			"id": "earth",
+			"name": "Atoms in the Earth",
+			"value": "about 10⁵⁰",
+			"log10": 50,
+			"citation": "fermilab-atoms-earth"
+		},
+		{
+			"id": "universe",
+			"name": "Atoms in the observable universe",
+			"value": "about 10⁸⁰",
+			"log10": 80,
+			"citation": "universe-today-atoms"
+		}
+	]
 }

@@ -28,7 +28,7 @@
 		"test:perf": "vitest run tests/unit/performance.test.ts",
 		"visuals:check": "node scripts/check-visuals-manifest.mjs && node scripts/sync-visuals.mjs --check",
 		"visuals:sync": "node scripts/sync-visuals.mjs",
-		"content:check": "node scripts/check-content.mjs",
+		"content:check": "node scripts/check-content.mjs --frozen",
 		"visuals:references": "playwright test --project=reference",
 		"shor": "node scripts/shor.ts"
 	},

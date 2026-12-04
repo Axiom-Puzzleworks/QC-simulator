@@ -3,13 +3,15 @@
 	needed to simulate Shor's algorithm, on a log scale, against the
 	specification's scaling table. All bars are navy; RSA-512 and RSA-2048
 	break off the top as "beyond any physical memory". Horizon lines carry
-	their icons and two-line labels; the supercomputer and Earth lines sit at
-	placeholder heights, marked TBC, until cited figures arrive. Gold is only
+	their icons and two-line labels, with cited figures from
+	content/estimates.json. Gold is only
 	for "You are here". On a phone the chart turns to horizontal bars.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import estimates from '../../content/estimates.json';
 	import ChartFigure from '../../viz/ChartFigure.svelte';
+	import Cite from '../components/Cite.svelte';
 	import { assetUrl } from '../../visuals/registry';
 	import { SCALE_ROWS, formatBytes, log10StateBytes, qubitsForMemory } from '../logic';
 
@@ -17,16 +19,12 @@
 	const laptopQubits = qubitsForMemory(LAPTOP_BYTES);
 	const YMAX = 100; // log10 bytes at the top of the frame
 
+	type Horizon = { id: string; name: string; value: string; log10: number; citation?: string };
+	// The supercomputer line sits just above the laptop's, so its label goes
+	// above the line and the laptop's below, to keep the two apart.
+	const place: Record<string, 'above' | 'below'> = { supercomputer: 'above', laptop: 'below' };
 	const horizons = [
-		{ id: 'universe', name: 'Atoms in the observable universe', value: 'about 10⁸⁰', log10: 80 },
-		{ id: 'earth', name: 'Atoms in the Earth', value: 'TBC', log10: 50, placeholder: true },
-		{
-			id: 'supercomputer',
-			name: 'Largest supercomputer',
-			value: 'TBC',
-			log10: 27,
-			placeholder: true
-		},
+		...[...(estimates.horizons as Horizon[])].sort((a, b) => b.log10 - a.log10),
 		{
 			id: 'laptop',
 			name: 'A 16 GB laptop',
@@ -136,11 +134,18 @@
 					{/each}
 					{#each horizons as h (h.id)}
 						<line class="qte-horizon" x1={LEFT} x2={width - 8} y1={y(h.log10)} y2={y(h.log10)} />
+						{@const shift = place[h.id] === 'above' ? -16 : place[h.id] === 'below' ? 16 : 0}
 						{#if h.icon}
-							<image href={h.icon} x="0" y={y(h.log10) - 14} width="24" height="24" />
+							<image
+								href={h.icon}
+								x="0"
+								y={y(h.log10) - 14 + shift * 0.75}
+								width="24"
+								height="24"
+							/>
 						{/if}
-						<text class="qte-h-name" x="32" y={y(h.log10) - 3}>{h.name}</text>
-						<text class="qte-h-value" x="32" y={y(h.log10) + 13}>{h.value}</text>
+						<text class="qte-h-name" x="32" y={y(h.log10) - 3 + shift}>{h.name}</text>
+						<text class="qte-h-value" x="32" y={y(h.log10) + 13 + shift}>{h.value}</text>
 					{/each}
 
 					{#each SCALE_ROWS as row, i (row.label)}
@@ -259,7 +264,7 @@
 				</svg>
 				<p class="qte-phone-key">
 					<span class="qte-here-title-html">You are here:</span> N = 15, this explorer, 8 qubits. Dashed
-					lines, left to right: laptop, supercomputer (TBC), atoms in the Earth (TBC), atoms in the observable
+					lines, left to right: laptop, a leading supercomputer, atoms in the Earth, atoms in the observable
 					universe.
 				</p>
 			{/if}
@@ -294,8 +299,10 @@
 			</tbody>
 		</table>
 		<p class="qte-tbc">
-			Memory uses binary units (1 KB = 1,024 bytes) at 16 bytes per amplitude. The supercomputer and
-			Earth lines are placeholders until cited figures are added (TBC).
+			Memory uses binary units (1 KB = 1,024 bytes) at 16 bytes per amplitude. Reference lines: El
+			Capitan's memory,<Cite id="llnl-el-capitan" /> atoms in the Earth<Cite
+				id="fermilab-atoms-earth"
+			/> and atoms in the observable universe.<Cite id="universe-today-atoms" />
 		</p>
 	{/snippet}
 </ChartFigure>

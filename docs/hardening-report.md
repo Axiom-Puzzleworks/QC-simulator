@@ -67,6 +67,5 @@ The plan's targets are performance 90 or more, accessibility 100 and best practi
 
 ## Not yet done
 
-- The content freeze: verified sources for the citation list, and cited figures for the hardware estimates and the two placeholder horizon lines.
 - Phase 7 tasks 1, 2 and 7 (reviews and sign-off), and the manual screen-reader pass.
 - Tagging v1.0.0, which follows the sign-offs.

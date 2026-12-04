@@ -4,9 +4,9 @@
 //   node scripts/check-content.mjs --frozen  unverified sources also fail (content freeze, phase 6)
 //
 // Errors: a lesson whose name is not a module slug; {@html} anywhere; a <Cite>
-// to an unknown source; a <Term> with an unknown glossary id; a lesson without
-// a <BoardSummary> or a <SelfCheck>; a resource estimate with a figure but no
-// verified citation.
+// to an unknown source (in a lesson or a lesson component); a <Term> with an
+// unknown glossary id; a lesson without a <BoardSummary> or a <SelfCheck>; a
+// resource estimate or memory-chart line without a range and verified sources.
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -46,20 +46,34 @@ for (const file of lessons) {
 	for (const [, id] of text.matchAll(/<Term\s+id="([^"]+)"/g)) {
 		if (!terms.has(id)) errors.push(`${where}: <Term id="${id}"> is not in content/glossary.json`);
 	}
-	for (const [, id] of text.matchAll(/<Cite\s+id="([^"]+)"/g)) {
-		const source = byId.get(id);
-		if (!source) errors.push(`${where}: <Cite id="${id}"> names an unknown source`);
-		else if (!source.verified) {
-			(frozen ? errors : warnings).push(`${where}: source "${id}" is not yet verified`);
-		}
+	for (const [, id] of text.matchAll(/<Cite\s+id="([^"]+)"/g)) checkCite(where, id);
+}
+
+function checkCite(where, id) {
+	const source = byId.get(id);
+	if (!source) errors.push(`${where}: <Cite id="${id}"> names an unknown source`);
+	else if (!source.verified) {
+		(frozen ? errors : warnings).push(`${where}: source "${id}" is not yet verified`);
 	}
 }
 
+// Lesson components (charts, panels) may cite sources too.
+for (const entry of readdirSync(lessonsDir, { recursive: true })) {
+	const file = String(entry).replaceAll('\\', '/');
+	if (!file.endsWith('.svelte')) continue;
+	const text = readFileSync(join(lessonsDir, file), 'utf8');
+	for (const [, id] of text.matchAll(/<Cite\s+id="([^"]+)"/g)) checkCite(`lessons/${file}`, id);
+}
+
+const verified = (id) => byId.get(id)?.verified === true;
 for (const e of estimates.estimates) {
-	if (e.range === null && e.citation === null) continue;
-	const source = byId.get(e.citation);
-	if (!e.range || !source || !source.verified) {
-		errors.push(`content/estimates.json: "${e.id}" needs both a range and a verified citation`);
+	if (!e.range || !e.citations?.length || !e.citations.every(verified)) {
+		errors.push(`content/estimates.json: "${e.id}" needs a range and verified sources`);
+	}
+}
+for (const h of estimates.horizons ?? []) {
+	if (!h.value || !verified(h.citation)) {
+		errors.push(`content/estimates.json: horizon "${h.id}" needs a value and a verified source`);
 	}
 }
 

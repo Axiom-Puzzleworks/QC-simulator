@@ -50,6 +50,8 @@ Return to the timeline from module 0 with some examples. The figures are illustr
 
 <BoardActions />
 
+Regulators have set dates for the move. NIST will deprecate RSA and elliptic-curve algorithms after 2030 and disallow them after 2035.<Cite id="nist-ir-8547" /> The UK's National Cyber Security Centre asks organisations to set migration goals and finish discovery by 2028, complete their highest-priority migrations by 2031, and finish by 2035.<Cite id="ncsc-timelines-2025" /> These are dates for finishing the change, not forecasts of when a quantum computer will exist.
+
 This will not be the last change, which is why <Term id="crypto-agility">crypto-agility</Term> matters. The post-quantum standards are new,<Cite id="fips-203" /> and some deployments combine them with today's algorithms during the transition, so that a connection stays secure if either one holds.<Cite id="rfc-10024" />
 
 <SelfCheck

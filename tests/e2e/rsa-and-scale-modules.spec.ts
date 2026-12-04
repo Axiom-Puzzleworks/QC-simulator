@@ -22,7 +22,8 @@ test('prerendered HTML has each lesson and its default numbers', async ({ reques
 	const m7 = await html('the-scale-wall');
 	expect(m7).toContain('256 MB');
 	expect(m7).toContain('You are here: 4 KB');
-	expect(m7).toContain('TBC');
+	expect(m7).not.toContain('TBC');
+	expect(m7).toContain('disallow them after 2035');
 });
 
 test('module 0: a longer shelf life is exposed, a shorter one is not', async ({ page }) => {

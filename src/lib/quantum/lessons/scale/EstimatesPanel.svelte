@@ -3,25 +3,33 @@
 	visuals/specs/m7-estimates-timeline.md: each resource as a range bar on a
 	shared order-of-magnitude axis written in words, with citation chips at
 	the range ends and a last-reviewed stamp. Figures come only from
-	content/estimates.json, each with a verified citation; until then every
-	range is a placeholder marked TBC, and so is every source.
+	content/estimates.json, each with verified sources (scripts/check-content.mjs).
 -->
 <script lang="ts">
 	import citations from '../../content/citations.json';
 	import estimates from '../../content/estimates.json';
 	import ChartFigure from '../../viz/ChartFigure.svelte';
+	import Cite from '../components/Cite.svelte';
 
 	type Estimate = {
 		id: string;
 		label: string;
 		expected: string;
-		range: string | null;
-		citation: string | null;
+		range: string;
+		/** Counts of qubits; rows with both are drawn on the axis. */
+		low?: number;
+		high?: number;
+		/** The source for the low end, then the high end. */
+		citations: string[];
 	};
 	type Citation = { id: string; title: string; url: string | null; verified: boolean };
 	const rows = estimates.estimates as Estimate[];
-	const reviewed = estimates.lastReviewed as string | null;
-	const sources = citations.citations as Citation[];
+	const reviewed = new Date(estimates.lastReviewed).toLocaleDateString('en-GB', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC'
+	});
 
 	const AXIS = [
 		'hundreds',
@@ -31,90 +39,84 @@
 		'millions',
 		'tens of millions'
 	];
-	// Rows drawn on the axis: those whose order of magnitude is a word on it.
-	const plotted = rows.filter((r) => AXIS.includes(r.expected));
-	const others = rows.filter((r) => !AXIS.includes(r.expected));
+	const plotted = rows.filter((r) => r.low && r.high);
+	const others = rows.filter((r) => !(r.low && r.high));
 
-	// Placeholder spans until cited figures arrive: from just below the
-	// expected magnitude to the next one up.
-	const span = (r: Estimate) => {
-		const i = AXIS.indexOf(r.expected);
-		return { from: Math.max(0, i - 0.15), to: Math.min(AXIS.length - 1, i + 1.15) };
-	};
-	// Citation chips: two per row, numbered in order.
-	const chips = plotted.map((r, k) => ({ start: 2 * k + 1, end: 2 * k + 2, row: r }));
-	const sourceFor = (r: Estimate) => sources.find((s) => s.id === r.citation && s.verified);
+	// Axis position: "hundreds" is 10², so a count n sits at log10(n) - 2.
+	const at = (n: number) => Math.log10(n) - 2;
+	const span = (r: Estimate) => ({ from: at(r.low!), to: at(r.high!) });
+
+	// Each source is numbered once, in order of first use.
+	const used = [...new Set(rows.flatMap((r) => r.citations))];
+	const sources = used.map((id) =>
+		(citations.citations as Citation[]).find((c) => c.id === id && c.verified)!
+	);
+	const num = (id: string) => used.indexOf(id) + 1;
+	const refs = (r: Estimate) => r.citations.map((id) => `[${num(id)}]`).join('');
 
 	let width = $state(800);
 	let LABEL = $derived(width < 560 ? 0 : Math.min(260, width * 0.28));
 	let plotW = $derived(width - LABEL - 90);
 	let x = (v: number) => LABEL + 20 + (v / (AXIS.length - 1)) * plotW;
-	const ROW = 76;
+	// On a phone the row label sits above the source chips, so rows are taller.
+	let ROW = $derived(LABEL ? 76 : 96);
+	let barY = (k: number) => 16 + k * ROW + (LABEL ? 30 : 50);
 	let H = $derived(16 + plotted.length * ROW + 40);
 
-	const summary =
-		'Published estimates, shown as ranges. Thousands of logical qubits; millions of physical qubits once error correction is counted.';
+	const summary = `Published estimates: ${rows.map((r) => `${r.label.toLowerCase()}, ${r.range}`).join('; ')}.`;
 </script>
 
 <div class="qte-estimates">
 	<ChartFigure title="What a real machine would need for RSA-2048" {summary}>
 		{#snippet chart()}
-			<p class="qte-stamp mono">Last reviewed: {reviewed ?? 'TBC'}</p>
+			<p class="qte-stamp mono">Last reviewed: {reviewed}</p>
 			<div class="qte-est-plot" bind:clientWidth={width}>
 				<svg viewBox="0 0 {width} {H}" {width} height={H} style:height="{H}px" aria-hidden="true">
 					{#each AXIS as word, i (word)}
-						{#if width >= 560 || i % 2 === 1 || i === AXIS.length - 1}
+						{#if width >= 560 || i === 1 || i === 4}
 							<line class="qte-est-grid" x1={x(i)} x2={x(i)} y1="8" y2={H - 36} />
 							<text class="qte-est-axis" x={x(i)} y={H - 14}>{word}</text>
 						{/if}
 					{/each}
 					<line class="qte-est-base" x1={x(0)} x2={x(AXIS.length - 1)} y1={H - 36} y2={H - 36} />
-					{#each chips as c, k (c.row.id)}
-						{@const s = span(c.row)}
-						{@const ry = 16 + k * ROW + 30}
+					{#each plotted as row, k (row.id)}
+						{@const sp = span(row)}
+						{@const ry = barY(k)}
+						{@const right = (sp.from + sp.to) / 2 > (AXIS.length - 1) / 2}
 						{#if LABEL}
-							<text class="qte-est-label" x="0" y={ry + 5}>{c.row.label}</text>
+							<text class="qte-est-label" x="0" y={ry + 5}>{row.label}</text>
 						{:else}
-							<text class="qte-est-label" x="0" y={ry - 26}>{c.row.label}</text>
+							<text class="qte-est-label" x="0" y={ry - 44}>{row.label}</text>
 						{/if}
 						<rect
 							class="qte-est-bar"
-							x={x(s.from)}
+							x={x(sp.from)}
 							y={ry - 12}
-							width={x(s.to) - x(s.from)}
+							width={x(sp.to) - x(sp.from)}
 							height="24"
 							rx="2"
 						/>
-						<text class="qte-est-bar-text" x={(x(s.from) + x(s.to)) / 2} y={ry + 4}
-							>{c.row.range ?? 'range TBC'}</text
+						<text
+							class="qte-est-range"
+							x={right ? x(sp.to) : x(sp.from)}
+							y={ry + 28}
+							text-anchor={right ? 'end' : 'start'}>{row.range}</text
 						>
-						{#each [{ n: c.start, at: s.from }, { n: c.end, at: s.to }] as chip (chip.n)}
-							<rect
-								class="qte-chip-box"
-								x={x(chip.at) - 13}
-								y={ry - 34}
-								width="26"
-								height="17"
-								rx="2"
-							/>
-							<text class="qte-chip-text" x={x(chip.at)} y={ry - 22}>[{chip.n}]</text>
+						<!-- Chips sit just outside each end of the bar, so a short bar keeps both readable. -->
+						{#each [{ id: row.citations[0], pos: sp.from, side: -1 }, { id: row.citations[1], pos: sp.to, side: 1 }] as chip (chip.pos)}
+							{@const cx = x(chip.pos) + chip.side * 13}
+							<rect class="qte-chip-box" x={cx - 13} y={ry - 34} width="26" height="17" rx="2" />
+							<text class="qte-chip-text" x={cx} y={ry - 22}>[{num(chip.id)}]</text>
 						{/each}
 					{/each}
 				</svg>
 			</div>
 			<ol class="qte-sources">
-				{#each chips as c (c.row.id)}
-					{#each [c.start, c.end] as n (n)}
-						{@const source = sourceFor(c.row)}
-						<li>
-							<span class="mono">[{n}]</span>
-							{#if source?.url}
-								<a href={source.url} target="_blank" rel="external noopener">{source.title}</a>
-							{:else}
-								source TBC
-							{/if}
-						</li>
-					{/each}
+				{#each sources as source, i (source.id)}
+					<li>
+						<span class="mono">[{i + 1}]</span>
+						<a href={source.url} target="_blank" rel="external noopener">{source.title}</a>
+					</li>
 				{/each}
 			</ol>
 		{/snippet}
@@ -125,6 +127,7 @@
 						<th scope="col">Resource</th>
 						<th scope="col">Order of magnitude</th>
 						<th scope="col">Published range</th>
+						<th scope="col">Sources</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -132,17 +135,21 @@
 						<tr>
 							<th scope="row">{row.label}</th>
 							<td>{row.expected}</td>
-							<td>{row.range ?? 'TBC'}</td>
+							<td>{row.range}</td>
+							<td class="mono">{refs(row)}</td>
 						</tr>
 					{/each}
 				</tbody>
 			</table>
-			<p class="qte-reviewed">Last reviewed: {reviewed ?? 'not yet reviewed (TBC)'}</p>
+			<p class="qte-reviewed">Last reviewed: {reviewed}</p>
 		{/snippet}
 	</ChartFigure>
 	<p class="qte-est-note">
-		Figures stay marked TBC until each is taken from a published source and cited. Nobody can say
-		with confidence when a machine of this size will exist, and published views differ.
+		Estimates keep falling as methods improve: the physical-qubit figure fell from 20 million to
+		under a million between 2021 and 2025. Preprints using other kinds of error correction, not yet
+		peer-reviewed, claim fewer still: under 100,000 qubits<Cite id="pinnacle-2026" /> and about 23,000
+		cat qubits.<Cite id="alice-bob-2026" /> Nobody can say with confidence when a machine of this size
+		will exist.
 	</p>
 </div>
 
@@ -217,11 +224,10 @@
 		fill: var(--navy);
 	}
 
-	.qte-est-bar-text {
+	.qte-est-range {
 		font-family: var(--font-mono);
 		font-size: 12px;
-		text-anchor: middle;
-		fill: #ffffff;
+		fill: var(--text);
 	}
 
 	.qte-chip-box {

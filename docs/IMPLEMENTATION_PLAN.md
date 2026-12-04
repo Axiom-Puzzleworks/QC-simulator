@@ -259,7 +259,8 @@ Reviewers in tasks 1, 2 and 7 see the explorer either on the sponsor's machine (
 - **Port rehearsal:** see [port-rehearsal.md](port-rehearsal.md). The port is a copy plus four small edits; the site type-checks and builds with the explorer, and the explorer's tests pass against the site's production server. Three issues only the site's styles exposed are fixed here.
 - **Content freeze prepared (1 November 2026):** every source re-researched and proposed in `content/citations.json` (36 kept, 17 of the specification's set aside with reasons); 16 source markers in the lessons; RSA-2048 estimates and memory-chart figures proposed in `content/estimates.json`. Two accuracy fixes made: the AES-128 wording (module 6, LO7) and elliptic curves (module 1).
 - **Review packs ready:** [review guide](review/sme-review-guide.md), [walkthrough script](review/usability-walkthrough.md), [screen-reader checklist](review/screen-reader-checklist.md), [release notes draft](release-notes/1.0.0.md) and the [draft Labs entry](labs-entry-draft.md).
-- **Open for the sponsor:** everything is listed in [sponsor-actions.md](sponsor-actions.md).
+- **Content freeze in force (4 December 2026):** the sponsor approved every source, the estimates, the memory-chart figures and the regulators' dates for module 7. `npm run content:check` now runs with `--frozen`, so `npm run verify` fails on any unverified source or uncited figure.
+- **Open for the sponsor:** the repository link and licence, the Node version on Render, and the reviews and sign-offs. See [sponsor-actions.md](sponsor-actions.md).
 
 **Milestone M7:** v1.0.0 tagged, with sign-offs recorded in `docs/release-notes/1.0.0.md` and a port rehearsal that passed. Publishing on Axiom-verity.com is then a merge to the `axiomverity` repository's `main`, at the sponsor's decision.
 
