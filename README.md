@@ -81,3 +81,7 @@ tests/e2e/                Playwright: prerender, isolation, worker, keyboard, ac
 scripts/                  command-line Shor report and build-time helpers
 docs/                     design, plan, porting guide, ADRs
 ```
+
+## Licence
+
+Apache License 2.0. See [LICENSE](LICENSE).

@@ -2,7 +2,7 @@
 
 **For:** the real port ([port-rehearsal.md](port-rehearsal.md), checklist step 5). **Status:** draft for the sponsor's edit. Nothing here is in the site repository.
 
-The site's `LabEntry` type describes a public GitHub repository. The governance notes carry no links (sponsor, 4 December 2026). The repository link and licence wait on the sponsor's decision ([sponsor-actions.md](sponsor-actions.md), A7); they are marked **DECIDE** below.
+The site's `LabEntry` type describes a public GitHub repository. The governance notes carry no links (sponsor, 4 December 2026). The repository is public under Apache-2.0 (sponsor, 4 December 2026).
 
 ```ts
 {
@@ -33,9 +33,9 @@ The site's `LabEntry` type describes a public GitHub repository. The governance 
 			body: 'The explorer runs entirely in the browser. It stores nothing, sets no cookies and makes no network requests after the page loads, which its test suite enforces.'
 		}
 	],
-	repoUrl: 'https://github.com/Axiom-Puzzleworks/QC-simulator', // DECIDE: the repository is private today.
+	repoUrl: 'https://github.com/Axiom-Puzzleworks/QC-simulator',
 	language: 'TypeScript',
-	license: 'TBC', // DECIDE: the repository has no licence file.
+	license: 'Apache-2.0',
 	lastReviewed: '2026-12-04',
 	status: 'draft'
 }

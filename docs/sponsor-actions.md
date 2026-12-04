@@ -4,9 +4,6 @@
 
 ## Still open
 
-**A7. Repository link and licence for the Labs entry.** Labs entries link a public GitHub repository; this one is private and has no licence. Making it public is your call and cannot be quietly undone, so the developer has not changed it.
-_Reply:_ **make public with Apache-2.0** (matches craft-a-bot), **make public with another licence**, or **stay private** (the entry then needs a different link or none).
-
 **A9. Node version on Render.** In the Render dashboard, check which Node version the site's service uses and send it to the developer. The explorer is tested on Node 26.13.
 
 ## Part A: decided 4 December 2026
@@ -19,6 +16,7 @@ _Reply:_ **make public with Apache-2.0** (matches craft-a-bot), **make public wi
 | A4  | RSA-2048 estimates             | Module 7 shows about 1,400 to 6,200 logical qubits, about 1 million to 20 million physical qubits and about 8 hours to 5 days, with numbered sources; the two preprints are footnoted                                          |
 | A5  | Memory-chart lines             | "A leading supercomputer: El Capitan, about 6 PB" (second on the November 2026 TOP500 list) and "Atoms in the Earth: about 10⁵⁰"                                                                                               |
 | A6  | Regulators' dates              | Module 7 now gives NIST's 2030 and 2035 dates and the NCSC's 2028, 2031 and 2035 milestones, as dates for finishing the change, not forecasts                                                                                  |
+| A7  | Repository link and licence    | Public under Apache-2.0; the Labs entry links this repository                                                                                                                                                                  |
 | A8  | Governance-note links          | No links: the draft Labs entry's four notes stand on their own                                                                                                                                                                 |
 | A10 | How reviewers see the explorer | Screen share from your machine, unless you choose a draft port later                                                                                                                                                           |
 
