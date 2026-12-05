@@ -1,6 +1,6 @@
 # Porting Quantum Threat Explorer into Axiom-verity.com
 
-**Status:** v0.4, 5 December 2026. URL: `/projects/quantum-threat-explorer` (section 2), moved from `/labs` after the site's v5 rebuild retired Labs. Rehearsed against the v4 site: [port-rehearsal.md](port-rehearsal.md).
+**Status:** v0.5, 5 December 2026. Published at https://axiom-verity.com/projects/quantum-threat-explorer from tag `v1.0.2` (section 7). Rehearsed against the v4 site: [port-rehearsal.md](port-rehearsal.md).
 **Decision record:** [ADR 003](adr/003-publish-by-porting.md)
 
 ## 1. How publishing works
@@ -80,3 +80,16 @@ The site's Node version is already pinned to 26 (`.node-version`).
 A `draft` projects entry is reachable by direct link but not listed on `/projects`, the sitemap or `llms.txt`. The first merge therefore publishes the explorer quietly, for a final check on the live domain. A second small merge sets the entry to `published` and adds the landing page and the eight module pages to the `staticRoutes` list in the site's `sitemap.xml` route. `llms.txt` lists the landing page automatically from the entry's `home`.
 
 To withdraw it, revert the merge commit on the site's `main`.
+
+## 7. Publication record
+
+Published on 5 December 2026 from tag `v1.0.2`, in two merges to the `axiomverity` repository's `main`:
+
+| Step                                          | Site merge commit |
+| --------------------------------------------- | ----------------- |
+| Draft: code, dependencies, config and entry   | `2d89dd2`         |
+| Published: entry listed, nine sitemap entries | `2d5cd0e`         |
+
+Live addresses: the landing page at https://axiom-verity.com/projects/quantum-threat-explorer and each module at `https://axiom-verity.com/projects/quantum-threat-explorer/<module>`.
+
+This repository stays the build environment and source of truth. A later change is made and verified here, tagged, then copied across unchanged as a fresh pull request to the site, replacing `src/lib/quantum/` and `src/routes/projects/quantum-threat-explorer/` and moving the explorer's sitemap `lastmod` dates.

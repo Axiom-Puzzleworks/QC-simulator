@@ -31,7 +31,7 @@ npm start              # build the explorer and open it in your browser
 
 For development, `npm run dev` serves it with live reloading at http://localhost:5173.
 
-The explorer lives at `/projects/quantum-threat-explorer`, the same path it will have on axiom-verity.com; `/` redirects there. The component gallery is at `/dev/gallery`.
+The explorer lives at `/projects/quantum-threat-explorer`, the same path it has on axiom-verity.com, where it is published (https://axiom-verity.com/projects/quantum-threat-explorer); `/` redirects there. The component gallery is at `/dev/gallery`.
 
 ## Check it
 
