@@ -77,6 +77,9 @@ test.describe('module 3: meet the qubit', () => {
 
 	test('entanglement: the pair always agrees; independent coins do not', async ({ page }) => {
 		await page.goto(QUBIT);
+		// The buttons work only once the page's code has loaded; under a busy full run a
+		// first click can otherwise land on the prerendered HTML and do nothing.
+		await page.waitForLoadState('networkidle');
 		await page.getByRole('button', { name: 'Measure 100 pairs' }).click();
 		await expect(page.locator('.qte-entangle-result')).toContainText('agreed in 100 of 100');
 		await page.getByRole('button', { name: 'Two independent coins' }).click();
