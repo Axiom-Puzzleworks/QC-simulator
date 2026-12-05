@@ -2,7 +2,7 @@
 	"name": "quantum-threat-explorer",
 	"private": true,
 	"license": "Apache-2.0",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Browser-based quantum computer simulator and learning aid: Shor's algorithm against a toy RSA key and Grover's algorithm against a toy symmetric key.",
 	"type": "module",
 	"engines": {

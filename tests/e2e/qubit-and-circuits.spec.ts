@@ -36,6 +36,8 @@ test.describe('module 3: meet the qubit', () => {
 	test('the Bloch sphere responds to presets, keys, dragging and measurement', async ({ page }) => {
 		const errors = watchErrors(page);
 		await page.goto(QUBIT);
+		// Wait for hydration: an input changed before it is lost.
+		await page.waitForLoadState('networkidle');
 		const readout = page.locator('#qte-bloch-readout');
 
 		await page.getByRole('button', { name: '|1⟩' }).click();
@@ -69,6 +71,8 @@ test.describe('module 3: meet the qubit', () => {
 
 	test('interference: opposite phases cancel outcome 0 completely', async ({ page }) => {
 		await page.goto(QUBIT);
+		// Wait for hydration: an input changed before it is lost.
+		await page.waitForLoadState('networkidle');
 		await page.getByRole('slider', { name: /Delay one path/ }).fill('180');
 		await expect(page.locator('.qte-verdict')).toContainText('the two paths cancel');
 		await page.getByRole('button', { name: 'In step' }).click();
@@ -77,6 +81,8 @@ test.describe('module 3: meet the qubit', () => {
 
 	test('entanglement: the pair always agrees; independent coins do not', async ({ page }) => {
 		await page.goto(QUBIT);
+		// Wait for hydration: an input changed before it is lost.
+		await page.waitForLoadState('networkidle');
 		// The buttons work only once the page's code has loaded; under a busy full run a
 		// first click can otherwise land on the prerendered HTML and do nothing.
 		await page.waitForLoadState('networkidle');
@@ -89,6 +95,8 @@ test.describe('module 3: meet the qubit', () => {
 
 	test('no serious accessibility violations', async ({ page }) => {
 		await page.goto(QUBIT);
+		// Wait for hydration: an input changed before it is lost.
+		await page.waitForLoadState('networkidle');
 		await page.getByRole('button', { name: 'Measure 100 pairs' }).click();
 		expect(await seriousViolations(page)).toEqual([]);
 	});
@@ -105,6 +113,8 @@ test.describe('module 4: building circuits', () => {
 	test('the three tasks, by choosing a gate then a wire', async ({ page }) => {
 		const errors = watchErrors(page);
 		await page.goto(CIRCUITS);
+		// Wait for hydration: an input changed before it is lost.
+		await page.waitForLoadState('networkidle');
 
 		await gate(page, 'H').click();
 		await wire(page, 0).click();
@@ -132,6 +142,8 @@ test.describe('module 4: building circuits', () => {
 		// A native drag cannot scroll the page, so palette and wires must both be on screen.
 		await page.setViewportSize({ width: 1280, height: 1100 });
 		await page.goto(CIRCUITS);
+		// Wait for hydration: an input changed before it is lost.
+		await page.waitForLoadState('networkidle');
 		await page.getByRole('button', { name: 'Always measure 11' }).click();
 		// Centred, so a sticky site masthead cannot cover the palette.
 		await page.locator('.qte-palette').evaluate((el) => el.scrollIntoView({ block: 'center' }));
@@ -144,6 +156,8 @@ test.describe('module 4: building circuits', () => {
 
 	test('free play on four qubits, scrubbing back through the circuit', async ({ page }) => {
 		await page.goto(CIRCUITS);
+		// Wait for hydration: an input changed before it is lost.
+		await page.waitForLoadState('networkidle');
 		await page.getByRole('button', { name: 'Free play' }).click();
 		await page.getByRole('button', { name: 'More qubits' }).click();
 		await expect(page.locator('.qte-qubits')).toContainText('4 qubits');
@@ -161,6 +175,8 @@ test.describe('module 4: building circuits', () => {
 
 	test('no serious accessibility violations', async ({ page }) => {
 		await page.goto(CIRCUITS);
+		// Wait for hydration: an input changed before it is lost.
+		await page.waitForLoadState('networkidle');
 		await gate(page, 'H').click();
 		await wire(page, 0).click();
 		expect(await seriousViolations(page)).toEqual([]);

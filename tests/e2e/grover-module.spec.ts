@@ -18,6 +18,8 @@ test('iterating to the best point, measuring the key, then overshooting', async 
 	page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 	page.on('pageerror', (e) => errors.push(e.message));
 	await page.goto(MODULE);
+	// Wait for hydration: an input changed before it is lost.
+	await page.waitForLoadState('networkidle');
 	const readouts = page.locator('.qte-readouts');
 	await expect(readouts).toContainText('1.56%');
 
@@ -43,6 +45,8 @@ test('a 12-bit key: 50 iterations instead of 2,048 guesses, drawn with Canvas', 
 	page
 }) => {
 	await page.goto(MODULE);
+	// Wait for hydration: an input changed before it is lost.
+	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Key size').selectOption('12');
 	await page.getByRole('button', { name: 'Jump to the best' }).click();
 	const readouts = page.locator('.qte-readouts');
@@ -54,6 +58,8 @@ test('a 12-bit key: 50 iterations instead of 2,048 guesses, drawn with Canvas', 
 
 test('no serious accessibility violations', async ({ page }) => {
 	await page.goto(MODULE);
+	// Wait for hydration: an input changed before it is lost.
+	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: 'Jump to the best' }).click();
 	const results = await new AxeBuilder({ page })
 		.withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])

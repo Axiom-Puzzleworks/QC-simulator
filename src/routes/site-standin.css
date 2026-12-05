@@ -218,11 +218,6 @@ a:hover {
 	color: var(--muted);
 }
 
-.section-title {
-	font-size: var(--t-h2);
-	margin-bottom: 0.55rem;
-}
-
 @media (max-width: 560px) {
 	.standin-shell {
 		padding-top: 0.5rem;
@@ -243,6 +238,14 @@ a:hover {
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius-md);
+}
+
+/* The site sizes every panel heading as a section title. */
+.panel h2,
+.panel h3,
+.section-title {
+	font-size: var(--t-h2);
+	margin-bottom: 0.55rem;
 }
 
 .callout {

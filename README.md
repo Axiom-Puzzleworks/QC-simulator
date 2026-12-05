@@ -13,7 +13,7 @@ This repository is the local build environment: everything is developed, tested 
 
 ## Status
 
-Version 1.0.1, released 5 December 2026 ([release notes](docs/release-notes/1.0.1.md); first release [1.0.0](docs/release-notes/1.0.0.md)). All eight modules are complete, from "Why you are here" to "The scale wall and what to do". The simulation engine reproduces every number in the specification in a Web Worker, every source is verified and every figure is cited. Accessibility, performance and security are covered in [docs/hardening-report.md](docs/hardening-report.md), and the move into the site is rehearsed in [docs/port-rehearsal.md](docs/port-rehearsal.md).
+Version 1.0.2, released 5 December 2026 ([release notes](docs/release-notes/1.0.2.md); first release [1.0.0](docs/release-notes/1.0.0.md)). All eight modules are complete, from "Why you are here" to "The scale wall and what to do". The simulation engine reproduces every number in the specification in a Web Worker, every source is verified and every figure is cited. Accessibility, performance and security are covered in [docs/hardening-report.md](docs/hardening-report.md), and the move into the site is rehearsed in [docs/port-rehearsal.md](docs/port-rehearsal.md).
 
 ```sh
 npm run shor                 # break the specification's toy RSA key on the command line

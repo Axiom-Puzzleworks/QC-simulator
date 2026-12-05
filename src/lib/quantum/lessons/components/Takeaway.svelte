@@ -18,6 +18,12 @@
 		gap: 0.5rem;
 	}
 
+	/* The site styles every .panel h2 as a heading (1.5rem); this one is a label. */
+	h2.eyebrow {
+		margin: 0;
+		font-size: var(--t-label, var(--text-label));
+	}
+
 	.qte-takeaway-body {
 		display: grid;
 		gap: 0.5rem;
