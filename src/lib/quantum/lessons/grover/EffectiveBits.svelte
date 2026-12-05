@@ -9,8 +9,8 @@
 	import { effectiveBits } from '../../algorithms/grover';
 
 	const rows = [
-		{ name: 'AES-128', bits: 128, safe: false, note: 'still approved by NIST' },
-		{ name: 'AES-256', bits: 256, safe: true, note: 'still considered safe' }
+		{ name: 'AES-128', bits: 128, safe: true, note: 'approved by NIST; fine for most uses' },
+		{ name: 'AES-256', bits: 256, safe: true, note: 'preferred for long-lived data' }
 	];
 	const pct = (bits: number) => `${(bits / 256) * 100}%`;
 </script>

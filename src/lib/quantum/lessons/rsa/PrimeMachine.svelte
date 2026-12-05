@@ -166,7 +166,7 @@
 	<tbody>
 		{#each scale as row (row.label)}
 			{@const digits = digitsForBits(row.bits)}
-			{@const power = trialDivisionsExponent(digits)}
+			{@const power = trialDivisionsExponent(row.bits)}
 			{@const mantissa = Math.round(10 ** (power - Math.floor(power)))}
 			<tr>
 				<th scope="row">{row.label}</th>

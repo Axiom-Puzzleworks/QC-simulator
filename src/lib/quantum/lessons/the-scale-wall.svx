@@ -20,7 +20,7 @@ A real quantum computer is not bound by that wall. Its limit is building enough 
 
 </BoardSummary>
 
-## Why this simulator stops at 8 qubits
+## Why this simulator stops at a few dozen qubits
 
 To simulate a <Term id="qubit">qubit</Term> register, an ordinary computer stores one <Term id="amplitude">amplitude</Term> for every possible outcome. Each extra qubit doubles the number of outcomes, and so doubles the memory.
 
@@ -32,7 +32,7 @@ Breaking the toy key took 8 qubits and 4 KB. An 8-bit key takes 24 qubits and 25
 
 ## What a real machine would need
 
-A quantum computer holds those amplitudes physically rather than writing them down, so it does not hit the memory wall. Its problem is noise: today's <Term id="physical-qubit">physical qubits</Term> make errors, and error correction must combine many of them into each <Term id="logical-qubit">logical qubit</Term>.
+A quantum computer holds those amplitudes physically rather than writing them down, so it does not hit the memory wall. Its problem is noise: today's <Term id="physical-qubit">physical qubits</Term> make errors, and error correction must combine many of them into each <Term id="logical-qubit">logical qubit</Term>. The estimates below assume qubits far more reliable than most today: about one error in 1,000 operations, sustained for days. A chip's qubit count alone says little; ask how many logical qubits it can run, and for how long.
 
 <EstimatesPanel />
 
@@ -41,7 +41,7 @@ A quantum computer holds those amplitudes physically rather than writing them do
 Return to the timeline from module 0 with some examples. The figures are illustrations to try, not policy: use your own.
 
 <HndlTimeline presets={[
-	{ label: 'Card details', years: 3 },
+	{ label: 'Card numbers sent online', years: 3 },
 	{ label: 'Mortgage records', years: 25 },
 	{ label: 'Customer identity', years: 40 }
 ]} />
@@ -50,7 +50,7 @@ Return to the timeline from module 0 with some examples. The figures are illustr
 
 <BoardActions />
 
-Regulators have set dates for the move. NIST will deprecate RSA and elliptic-curve algorithms after 2030 and disallow them after 2035.<Cite id="nist-ir-8547" /> The UK's National Cyber Security Centre asks organisations to set migration goals and finish discovery by 2028, complete their highest-priority migrations by 2031, and finish by 2035.<Cite id="ncsc-timelines-2025" /> These are dates for finishing the change, not forecasts of when a quantum computer will exist.
+Standards bodies and national security agencies have set dates for the move. They are not bank regulations, but they show the pace expected. NIST will deprecate RSA and elliptic-curve algorithms after 2030 and disallow them after 2035.<Cite id="nist-ir-8547" /> The UK's National Cyber Security Centre asks organisations to set migration goals and finish discovery by 2028, complete their highest-priority migrations by 2031, and finish by 2035.<Cite id="ncsc-timelines-2025" /> These are dates for finishing the change, not forecasts of when a quantum computer will exist.
 
 This will not be the last change, which is why <Term id="crypto-agility">crypto-agility</Term> matters. The post-quantum standards are new,<Cite id="fips-203" /> and some deployments combine them with today's algorithms during the transition, so that a connection stays secure if either one holds.<Cite id="rfc-10024" />
 

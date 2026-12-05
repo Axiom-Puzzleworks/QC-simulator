@@ -18,7 +18,7 @@ describe('module 1 and 2 components', () => {
 		const { body } = render(PrimeMachine);
 		expect(body).toContain('>15</output>');
 		expect(body).toContain('617');
-		expect(body).toContain('3 × 10<sup>308</sup>');
+		expect(body).toContain('2 × 10<sup>308</sup>');
 	});
 
 	it('the Euclid ladder for e = 3, phi = 8 has four rungs and gives d = 3', () => {

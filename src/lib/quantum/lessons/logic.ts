@@ -21,11 +21,11 @@ export function trialDivision(n: number): TrialDivision {
 }
 
 /**
- * Worst-case trial divisions for a number of `digits` decimal digits: up to
- * its square root, about 10^(digits/2). Returned as a power of ten.
+ * Worst-case trial divisions for a number of `bits` bits: up to its square
+ * root, 2^(bits/2). Returned as a power of ten.
  */
-export function trialDivisionsExponent(digits: number): number {
-	return digits / 2;
+export function trialDivisionsExponent(bits: number): number {
+	return (bits / 2) * Math.log10(2);
 }
 
 /** Decimal digits of a number with this many bits. */

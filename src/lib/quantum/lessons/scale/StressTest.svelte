@@ -35,8 +35,8 @@
 <section class="panel qte-stress" aria-labelledby="qte-stress-heading">
 	<h3 id="qte-stress-heading">Try 24 qubits</h3>
 	<p>
-		This explorer uses 8 qubits for Shor's algorithm. To feel the wall, build a 24-qubit state on
-		this device: 16,777,216 amplitudes, the size an 8-bit RSA modulus would need.
+		This explorer breaks N = 15 with 8 qubits. To feel the wall, build a 24-qubit state on this
+		device: 16,777,216 amplitudes, the size an 8-bit RSA modulus would need.
 	</p>
 	<p class="qte-warning">{check.reason}</p>
 	{#if check.allowed}

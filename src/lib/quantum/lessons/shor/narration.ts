@@ -35,7 +35,7 @@ export function narrate(
 		case 0:
 			return `The counting register starts at 0 and the target register is set to 1. One cell is lit: the computer holds exactly one state.`;
 		case 1:
-			return `Hadamard gates put the counting register into all ${values} values at once, each with probability 1/${values}, all beside target value 1. Asking every question at once is free; getting an answer out is the hard part.`;
+			return `Hadamard gates put the counting register into all ${values} values at once, each with probability 1/${values}, all beside target value 1. This mix alone is not useful: one measurement would give one random value. The next steps make the values interfere.`;
 		case 2:
 			return `Each counting value x now sits beside ${a}^x mod ${N}. Reading down the columns, the target repeats ${cycle}, over and over. That repeating rhythm hides the key, but measuring now would show just one random cell, not the rhythm.`;
 		case 3:
@@ -45,7 +45,7 @@ export function narrate(
 		case 4:
 			return `Measuring the counting register gives one number, chosen at random by the probabilities above. Every run of a real quantum computer ends here. Press Measure.`;
 		case 5:
-			return `From here on it is ordinary arithmetic on an ordinary computer. The measured number, divided by ${values}, approximates a fraction whose denominator is the period.`;
+			return `From here on it is ordinary arithmetic on an ordinary computer. The measured number, divided by ${values}, approximates a fraction whose denominator is the period, or a factor of it.`;
 		case 6:
 			return `The period turns into the factors with one more step: raise ${a} to half the period, then take two greatest common divisors with ${N}.`;
 		default:

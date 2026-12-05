@@ -10,7 +10,7 @@
 
 <BoardSummary>
 
-A quantum computer is not a faster ordinary computer. Its bits, called qubits, hold a weighted mix of 0 and 1, and the weights can cancel each other out. That cancelling, called interference, is the only reason a quantum computer can do anything an ordinary one cannot.
+A quantum computer is not a faster ordinary computer. Its bits, called qubits, hold a weighted mix of 0 and 1, and the weights can cancel each other out. That cancelling, called interference, working together with entanglement, is what lets a quantum computer do things an ordinary one cannot.
 
 Remember one sentence from this module: a quantum algorithm arranges for wrong answers to cancel and right answers to reinforce.
 

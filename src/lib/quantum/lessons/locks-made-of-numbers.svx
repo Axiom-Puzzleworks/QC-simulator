@@ -88,6 +88,6 @@ For each, the question from module 0 applies: how long must what it protects sta
 
 <Takeaway>
 
-RSA is only as strong as the difficulty of factoring its public modulus. Elliptic-curve cryptography rests on a related problem, the discrete logarithm. Shor's algorithm solves both,<Cite id="proos-zalka-2003" /> which is why one algorithm threatens them all at once.
+RSA is only as strong as the difficulty of factoring its public modulus. Elliptic-curve cryptography rests on a related problem, the discrete logarithm. Shor's algorithm solves both,<Cite id="proos-zalka-2003" /> which is why one algorithm threatens them all at once. Elliptic-curve keys are not the safer choice: they are smaller, so a smaller quantum computer would break them.
 
 </Takeaway>

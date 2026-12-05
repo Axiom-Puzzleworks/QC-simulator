@@ -80,6 +80,6 @@ so \(\gcd(a^{r/2} - 1, N)\) and \(\gcd(a^{r/2} + 1, N)\) are the factors.
 
 RSA is secure only because factoring large numbers is hard. A large enough quantum computer makes it easy, and nothing about the key can be changed to stop that: the only defence is to stop relying on RSA.
 
-Anything encrypted with RSA today and recorded by an adversary could be read on the day such a machine exists. That is why the question for a bank is not only when, but which data must stay secret for longer than the time it will take to migrate.
+Anything protected today by RSA or elliptic-curve key exchange, if recorded by an adversary, could be read on the day such a machine exists. Forward secrecy does not help. That is why the question for a bank is not only when, but which data must stay secret for longer than the time it will take to migrate.
 
 </Takeaway>

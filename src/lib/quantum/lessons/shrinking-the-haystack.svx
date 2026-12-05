@@ -11,7 +11,7 @@
 
 Quantum computers do not break symmetric encryption such as AES the way they break RSA. Grover's algorithm only speeds up the search for a key, and only by a square root: a key behaves as if it had half its bits.
 
-On paper, AES-256 keeps 128 bits of strength and AES-128 keeps 64. In practice the search must run as one very long sequence of steps and cannot be split efficiently across machines, so NIST still rates AES-128 as secure.<Cite id="nist-pqc-faq" /> For data that must stay secret for decades, some national agencies advise 256-bit keys,<Cite id="bsi-tr-02102-1" /> which cost little. The urgent quantum problem is public-key cryptography, not AES.
+On paper, AES-256 keeps 128 bits of strength and AES-128 keeps 64. In practice the search must run as one very long sequence of steps and cannot be split efficiently across machines, so NIST still rates AES-128 as secure.<Cite id="nist-pqc-faq" /><Cite id="nist-pqc-cfp-2016" /> For data that must stay secret for decades, some national agencies advise 256-bit keys,<Cite id="bsi-tr-02102-1" /> which cost little. The urgent quantum problem is public-key cryptography, not AES.
 
 </BoardSummary>
 
@@ -72,7 +72,7 @@ For a 6-bit key, \(\sin\theta = 1/8\), so \(k^\ast = 6\) and \(P = 99.7\%\), com
 
 <Takeaway>
 
-For symmetric encryption the response is simple: use 256-bit keys, especially for data that must stay confidential for a long time. Mainstream protocols, including TLS 1.3, already offer AES-256.<Cite id="rfc-8446" />
+AES needs no urgent work. Where it costs little, use 256-bit keys for data that must stay confidential for a long time; AES-128 can stay where it is. Mainstream protocols, including TLS 1.3, already offer AES-256.<Cite id="rfc-8446" />
 
 The harder work, and the reason for a migration programme, is public-key cryptography: RSA and elliptic-curve keys protecting key exchange and signatures, which Shor's algorithm breaks outright.
 

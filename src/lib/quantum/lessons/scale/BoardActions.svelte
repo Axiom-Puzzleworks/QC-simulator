@@ -20,7 +20,8 @@
 			<span class="qte-num" aria-hidden="true">2</span>
 			<p>
 				<strong>Build crypto-agility.</strong> Make algorithms replaceable by configuration, and require
-				it of suppliers, so the next change is routine rather than a programme.
+				it of suppliers, so the next change is routine rather than a programme. Post-quantum keys are
+				larger, so some hardware and protocols will need replacing, not just reconfiguring.
 			</p>
 		</li>
 		<li>
@@ -28,7 +29,8 @@
 			<p>
 				<strong>Migrate long-lived data first</strong> to the NIST post-quantum standards: ML-KEM for
 				key exchange, ML-DSA for signatures. Data that must stay secret for years is exposed to recording
-				today.
+				today. Signing keys built into long-lived hardware, such as cards and devices, take longest to
+				replace, so plan them early too.
 			</p>
 		</li>
 	</ol>

@@ -24,7 +24,7 @@ describe('module 1: factoring by trial division', () => {
 
 	it('scales with the square root: a 2,048-bit number has 617 digits', () => {
 		expect(digitsForBits(2048)).toBe(617);
-		expect(trialDivisionsExponent(617)).toBe(308.5);
+		expect(trialDivisionsExponent(2048)).toBeCloseTo(308.25, 2);
 		expect(digitsForBits(4)).toBe(2);
 	});
 });

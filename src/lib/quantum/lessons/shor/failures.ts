@@ -6,7 +6,7 @@ import type { ShorFailure } from '../../algorithms/shor';
 export const FAILURE_TEXT: Record<ShorFailure, { title: string; body: string }> = {
 	'zero-phase': {
 		title: 'This run failed: the measurement was 0.',
-		body: 'A phase of 0 carries no information about the period. Real quantum computers do this too, about a quarter of the time here. Run the circuit again.'
+		body: 'A phase of 0 carries no information about the period. Real quantum computers do this too; how often depends on the base (one run in four for a = 7). Run the circuit again.'
 	},
 	'no-period': {
 		title: 'This run failed: no period was found.',
