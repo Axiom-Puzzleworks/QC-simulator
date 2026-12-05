@@ -454,7 +454,7 @@
 	}
 
 	.qte-found {
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	.qte-count {

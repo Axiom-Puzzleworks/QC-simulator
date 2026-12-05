@@ -55,7 +55,7 @@
 		{#if data.previous}
 			<a
 				class="button-secondary"
-				href={resolve('/labs/quantum-threat-explorer/[module]', { module: data.previous.slug })}
+				href={resolve('/projects/quantum-threat-explorer/[module]', { module: data.previous.slug })}
 			>
 				Previous: {data.previous.title}
 			</a>
@@ -63,7 +63,7 @@
 		{#if data.next}
 			<a
 				class="button"
-				href={resolve('/labs/quantum-threat-explorer/[module]', { module: data.next.slug })}
+				href={resolve('/projects/quantum-threat-explorer/[module]', { module: data.next.slug })}
 			>
 				Next: {data.next.title}
 			</a>

@@ -13,7 +13,7 @@ This repository is the local build environment: everything is developed, tested 
 
 ## Status
 
-Version 1.0.0, released 5 December 2026 ([release notes](docs/release-notes/1.0.0.md)). All eight modules are complete, from "Why you are here" to "The scale wall and what to do". The simulation engine reproduces every number in the specification in a Web Worker, every source is verified and every figure is cited. Accessibility, performance and security are covered in [docs/hardening-report.md](docs/hardening-report.md), and the move into the site is rehearsed in [docs/port-rehearsal.md](docs/port-rehearsal.md).
+Version 1.0.1, released 5 December 2026 ([release notes](docs/release-notes/1.0.1.md); first release [1.0.0](docs/release-notes/1.0.0.md)). All eight modules are complete, from "Why you are here" to "The scale wall and what to do". The simulation engine reproduces every number in the specification in a Web Worker, every source is verified and every figure is cited. Accessibility, performance and security are covered in [docs/hardening-report.md](docs/hardening-report.md), and the move into the site is rehearsed in [docs/port-rehearsal.md](docs/port-rehearsal.md).
 
 ```sh
 npm run shor                 # break the specification's toy RSA key on the command line
@@ -31,7 +31,7 @@ npm start              # build the explorer and open it in your browser
 
 For development, `npm run dev` serves it with live reloading at http://localhost:5173.
 
-The explorer lives at `/labs/quantum-threat-explorer`, the same path it will have on axiom-verity.com; `/` redirects there. The component gallery is at `/dev/gallery`.
+The explorer lives at `/projects/quantum-threat-explorer`, the same path it will have on axiom-verity.com; `/` redirects there. The component gallery is at `/dev/gallery`.
 
 ## Check it
 
@@ -74,7 +74,7 @@ This repository deploys nothing. To save paid GitHub Actions minutes, CI does no
 
 ```
 src/lib/quantum/          everything that is ported: engine, worker, components, content, tokens, synced visuals
-src/routes/labs/quantum-threat-explorer/   the explorer's pages, at their production path (ported)
+src/routes/projects/quantum-threat-explorer/   the explorer's pages, at their production path (ported)
 src/routes/               otherwise local stand-ins for the site's shell, plus dev/gallery (not ported)
 src/lib/components/       local stand-in for the site's SeoHead (not ported)
 visuals/                  Cowork hand-off: brief, manifest, assets, specs, drafts

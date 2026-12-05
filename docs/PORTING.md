@@ -1,6 +1,6 @@
 # Porting Quantum Threat Explorer into Axiom-verity.com
 
-**Status:** v0.3, 31 October 2026. URL decided: `/labs/quantum-threat-explorer` (section 2). Rehearsed: [port-rehearsal.md](port-rehearsal.md), with a ready-to-apply checklist.
+**Status:** v0.4, 5 December 2026. URL: `/projects/quantum-threat-explorer` (section 2), moved from `/labs` after the site's v5 rebuild retired Labs. Rehearsed against the v4 site: [port-rehearsal.md](port-rehearsal.md).
 **Decision record:** [ADR 003](adr/003-publish-by-porting.md)
 
 ## 1. How publishing works
@@ -18,17 +18,17 @@ The site has no test runner. This repository's tests are therefore the quality g
 
 ## 2. The URL
 
-The site keeps working software under `/labs`. Each entry in its `$lib/labs.ts` has a page at `/labs/<slug>`, and a static route at that path takes precedence over the generic entry page (the site already relies on this for `/labs/asd-ste-formatter`). Several future projects will live on the same domain, so a predictable `/labs/<project>/` prefix keeps them apart.
+The v5 site (November 2026) retired Labs. Its research work now sits in one registry, `$lib/projects.ts`, listed at `/projects`. `/labs` and `/labs/*` answer with a 301 to `/projects`, so the explorer cannot live there.
 
-| Option                                          | Landing page                    | A module page                                    | Assessment                                                                                                                                  |
-| ----------------------------------------------- | ------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A. `/labs/quantum-threat-explorer`** (chosen) | `/labs/quantum-threat-explorer` | `/labs/quantum-threat-explorer/breaking-the-key` | Fits the Labs convention and the project name; leaves room for sibling projects. Long, but descriptive in search results and link previews. |
-| B. `/labs/quantum`                              | `/labs/quantum`                 | `/labs/quantum/breaking-the-key`                 | Short and memorable. Ambiguous if a second quantum project, such as a post-quantum migration tool, joins Labs later.                        |
-| C. `/quantum-threat-explorer`                   | `/quantum-threat-explorer`      | `/quantum-threat-explorer/breaking-the-key`      | Top-level. Breaks the Labs pattern and the site's rule that new sections stay out of the main structure unless promoted.                    |
+**Decision (sponsor, 5 December 2026): `/projects/quantum-threat-explorer`.** The landing page is `/projects/quantum-threat-explorer` and each module follows the prefix directly, with no `/modules/` segment, for example `/projects/quantum-threat-explorer/breaking-the-key`.
 
-**Decision (sponsor, 31 October 2026): option A.** The module slugs (`why-you-are-here` to `the-scale-wall`) follow the prefix directly, with no `/modules/` segment.
+The registry entry sets `home` to the landing page. With `home` set, `/projects` links straight to the explorer and the site generates no `/projects/[slug]` page for it, so the explorer's static routes never collide with the generic entry page. The explorer was never public at `/labs/quantum-threat-explorer`, so no redirect is needed.
 
-This repository's routes live under the same path, so the local address matches production exactly: `http://localhost:5173/labs/quantum-threat-explorer`. The local root `/` redirects there.
+`/projects` is in the site's Research section, so every explorer page gets the Research sub-nav under the masthead.
+
+This repository's routes live under the same path, so the local address matches production exactly: `http://localhost:5173/projects/quantum-threat-explorer`. The local root `/` redirects there.
+
+The earlier `/labs` options and the 31 October decision are in this file's git history and in [port-rehearsal.md](port-rehearsal.md).
 
 ## 3. What moves, and what stays
 
@@ -37,7 +37,7 @@ Files that are **not** ported say so in a comment at their top ("LOCAL STAND-IN"
 | In this repository                                                           | At port time                            | Notes                                                                                                                                                                     |
 | ---------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/lib/quantum/`                                                           | Copied to the site's `src/lib/quantum/` | Engine, worker, components, content, tokens, and the synced visuals manifest and artwork. Self-contained.                                                                 |
-| `src/routes/labs/quantum-threat-explorer/`                                   | Copied to the same path in the site     | The explorer's layout, landing page and module pages.                                                                                                                     |
+| `src/routes/projects/quantum-threat-explorer/`                               | Copied to the same path in the site     | The explorer's layout, landing page and module pages.                                                                                                                     |
 | `src/routes/+layout.svelte`, `+page.ts`, `+error.svelte`, `site-standin.css` | **Not copied**                          | Local stand-ins for the site's masthead, footer, error page and global stylesheet.                                                                                        |
 | `src/lib/components/SeoHead.svelte`                                          | **Not copied**                          | Local stand-in with the same path and props as the site's real component, so explorer pages need no change.                                                               |
 | `src/routes/dev/`                                                            | **Not copied**                          | The component gallery: a local development page outside the ported path.                                                                                                  |
@@ -51,10 +51,10 @@ Files that are **not** ported say so in a comment at their top ("LOCAL STAND-IN"
 
 These are scheduled in the implementation plan and tracked there.
 
-1. **Mirror the production URL locally.** Done in phase 2: routes live under `src/routes/labs/quantum-threat-explorer/`, and `/` redirects there.
+1. **Mirror the production URL locally.** Done in phase 2 and moved on 5 December 2026: routes live under `src/routes/projects/quantum-threat-explorer/`, and `/` redirects there.
 2. **Match the site's URL style.** No trailing slash. Done on 31 October 2026.
-3. **Scope all styling.** Done in phase 2. The explorer's tokens are declared on its `.qte` root element, not `:root`; its own classes are prefixed `qte-`; and it uses the site's shared layout classes (`.page`, `.hero`, `.section`, `.panel`, `.callout`, `.card`, `.button`, `.eyebrow`, `.mono`) without redefining them. Locally those come from `site-standin.css`. An end-to-end test checks that no explorer token reaches `body`.
-4. **How the explorer sits in the site's chrome. Decided (sponsor, 31 October 2026): inside the site's own masthead, breadcrumb and footer.** No layout reset. The explorer's layout nests inside the site's root layout, exactly as it does inside the local stand-in, so the site's navigation stays available on every explorer page.
+3. **Scope all styling.** Done in phase 2. The explorer's tokens are declared on its `.qte` root element, not `:root`; its own classes are prefixed `qte-`; and it uses the site's shared layout classes (`.page`, `.hero`, `.section`, `.panel`, `.callout`, `.card`, `.button`, `.eyebrow`, `.mono`) without redefining them. Locally those come from `site-standin.css`, which mirrors the v5 template (paper ground, letterhead hero, hairline-separated sections, one 3px radius, Inter and Newsreader at 400 and 600 only, Latin subset). An end-to-end test checks that no explorer token reaches `body`.
+4. **How the explorer sits in the site's chrome. Decided (sponsor, 31 October 2026): inside the site's own masthead, breadcrumb and footer.** On the v5 site the masthead is sticky, a 4px navy rule over a 64px bar, with the Research section's 44px sub-nav beneath it; the local stand-in uses the same heights. No layout reset. The explorer's layout nests inside the site's root layout, exactly as it does inside the local stand-in, so the site's navigation stays available on every explorer page.
 5. **Use a head component with the site's `SeoHead` interface.** Done in phase 2: explorer pages import `$lib/components/SeoHead.svelte`, a local stand-in with the site's path and props.
 6. **Keep dependencies and versions aligned** with the site: Svelte, SvelteKit, Vite, fonts. Added so far: `comlink` (runtime), and `mdsvex` and `katex` (build only). The site's `vite.config.ts` needs the same two preprocess steps, in this order: `mathsPreprocessor()` from `$lib/quantum/build/maths.ts`, then `mdsvex({ extensions: ['.svx'] })`, plus `'.svx'` in `extensions`.
 7. **No network requests and no database use.** Enforced by the end-to-end tests.
@@ -62,20 +62,21 @@ These are scheduled in the implementation plan and tracked there.
 
 ## 5. Changes made in the site repository at port time
 
-None of these happens before the sponsor decides to publish.
+None of these happens before the sponsor decides to publish. Work on a branch and pull request; the site's `main` deploys automatically.
 
-1. Copy the folders in section 3.
-2. Add a `labs.ts` entry for the explorer with `status: 'draft'` and its governance notes, linking to the site's existing glossary, risk and control entries where they exist.
-3. Add the module pages to the static list in the site's `sitemap.xml` route, and a line to `llms.txt`.
-4. Add the dependencies the explorer needs to the site's `package.json`, the mdsvex settings to its `vite.config.ts`, and two lines to its `.prettierignore` for the generated visuals manifest and artwork (exact lines in [port-rehearsal.md](port-rehearsal.md)).
-5. Pin the site's Node version to 26.12.1 or later, for example with a `.node-version` file. Render runs Node 26 (sponsor, 5 December 2026), but the site's `package.json` asks only for 20 or later, so nothing yet guarantees the October 2026 security fixes.
-6. Run the site's own `npm run check`, `npm run lint` and `npm run build`, then preview locally.
-7. Merge to `main`. Render publishes it.
+1. Copy the folders in section 3, unchanged, from a tagged commit where `npm run verify` passes here.
+2. Add `comlink` to the site's `dependencies` and `katex` and `mdsvex` to its `devDependencies`. Do not upgrade the site's Svelte, SvelteKit or Vite.
+3. Add the mdsvex settings inside `sveltekit({...})` in the site's `vite.config.ts` (the site has no `svelte.config.js`), and two lines to its `.prettierignore` for the generated visuals manifest and artwork (exact lines in [port-rehearsal.md](port-rehearsal.md)).
+4. Add a `projects.ts` entry with `kind: 'instrument'`, `stage: 'live'`, `home: '/projects/quantum-threat-explorer'` and `status: 'draft'`. The draft is in [projects-entry-draft.md](projects-entry-draft.md). No navigation entry and no redirect.
+5. Run the site's own `npm run check`, `npm run lint` and a build, then preview locally. Run this repository's end-to-end suite against the site preview.
+6. Merge to `main`. Render publishes it.
+
+The site's Node version is already pinned to 26 (`.node-version`).
 
 **Site facts confirmed by the rehearsal.** The site runs on `@sveltejs/adapter-node` with a sitewide `prerender = true`, so the explorer's pages prerender there as they do here. Its global stylesheet gives every table a 42rem minimum width; the explorer overrides that inside `.qte`, and the local stand-in mirrors the rule so tests here catch similar issues. The site's build and its masthead need its Supabase settings, which Render has.
 
 ## 6. Publishing in two steps
 
-The site's Labs entries have a `draft` status: a draft page is reachable by direct link but not listed on the Labs index, the sitemap or `llms.txt`. The first merge can therefore publish the explorer quietly, as a draft, for a final check on the live domain. Changing the entry to `published` in a second small merge lists it.
+A `draft` projects entry is reachable by direct link but not listed on `/projects`, the sitemap or `llms.txt`. The first merge therefore publishes the explorer quietly, for a final check on the live domain. A second small merge sets the entry to `published` and adds the landing page and the eight module pages to the `staticRoutes` list in the site's `sitemap.xml` route. `llms.txt` lists the landing page automatically from the entry's `home`.
 
 To withdraw it, revert the merge commit on the site's `main`.

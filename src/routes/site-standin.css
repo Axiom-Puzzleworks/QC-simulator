@@ -6,17 +6,18 @@
  * .hero, .section, .panel, .callout, .card, .button, .eyebrow, .mono and so
  * on). This file approximates those so the explorer looks the same locally as
  * it will inside the site. Values copied from the site's DESIGN.md and
- * layout.css on 31 October 2026. See docs/PORTING.md section 3.
+ * layout.css on 31 October 2026 and brought up to the v5 template on
+ * 5 December 2026. See docs/PORTING.md section 3.
  */
 
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/600.css';
-@import '@fontsource/inter/700.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/700.css';
-@import '@fontsource/newsreader/400.css';
-@import '@fontsource/newsreader/600.css';
-@import '@fontsource/newsreader/700.css';
+/* The site loads these weights only, Latin subset only. */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-700.css';
+@import '@fontsource/newsreader/latin-400.css';
+@import '@fontsource/newsreader/latin-400-italic.css';
+@import '@fontsource/newsreader/latin-600.css';
 
 :root {
 	color-scheme: light;
@@ -33,9 +34,17 @@
 	--border: #dde2df;
 	--border-strong: #c4ccd3;
 	--shadow: 0 1px 2px rgba(16, 35, 58, 0.06), 0 16px 32px rgba(16, 35, 58, 0.07);
-	--shadow-sm: 0 1px 2px rgba(16, 35, 58, 0.07);
-	--radius-lg: 0.55rem;
-	--radius-md: 0.35rem;
+	--shadow-sm: none;
+	--navy-hover: #163c66;
+	--t-h1: 2.25rem;
+	--t-h2: 1.5rem;
+	--t-h3: 1.15rem;
+	--t-body: 1.0625rem;
+	--t-small: 0.9rem;
+	--t-label: 0.75rem;
+	--radius: 3px;
+	--radius-md: var(--radius);
+	--radius-lg: var(--radius);
 	--content-width: 72rem;
 	--content-narrow: 48rem;
 	--font-sans: 'Inter', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
@@ -58,8 +67,9 @@ body {
 	background: var(--bg);
 	color: var(--text);
 	font-family: var(--font-sans);
-	font-size: 1rem;
-	line-height: 1.65;
+	font-size: var(--t-body);
+	line-height: 1.6;
+	overflow-wrap: break-word;
 }
 
 h1,
@@ -98,7 +108,7 @@ a:hover {
 :focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
-	border-radius: 2px;
+	border-radius: var(--radius);
 }
 
 .skip-link {
@@ -131,76 +141,129 @@ a:hover {
 
 .mono {
 	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
 }
 
 /* The site's functional label: small-caps mono in gold ink. Never decorative. */
 .eyebrow {
 	font-family: var(--font-mono);
-	font-size: 0.8rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.09em;
 	text-transform: uppercase;
 	color: var(--accent-ink);
 }
 
-.page {
+.standin-shell {
 	width: min(calc(100% - 2rem), var(--content-width));
-	margin: 1.5rem auto 3rem;
+	margin: 0 auto;
+	padding: 2rem 0 2.5rem;
+}
+
+/* v5: the paper ground, a letterhead hero with one gold rule, and sections
+   separated by hairlines instead of a card. */
+.page {
 	display: grid;
-	gap: 2rem;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 .hero {
 	display: grid;
 	gap: 1.1rem;
-	padding: clamp(1.5rem, 2.4vw, 2.4rem) clamp(1.25rem, 2vw, 2rem);
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-top: 3px solid var(--navy);
-	box-shadow: var(--shadow-sm);
+	padding: 1.5rem 0 3rem;
+}
+
+.hero h1 {
+	font-size: var(--t-h1);
+	line-height: 1.1;
+	max-width: 22ch;
+	letter-spacing: -0.01em;
+}
+
+.hero h1::after {
+	content: '';
+	display: block;
+	width: 3rem;
+	height: 3px;
+	margin-top: 1.1rem;
+	background: var(--accent);
+}
+
+.page > .section {
+	padding: 3rem 0;
+	border-top: 1px solid var(--border);
+}
+
+.page > :not(.section, .hero) {
+	margin-block: 1.5rem;
 }
 
 .hero-copy {
 	max-width: var(--content-narrow);
 	color: var(--muted);
-	font-size: 1.1rem;
+	font-size: var(--t-body);
+	line-height: 1.7;
 }
 
 .section {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 1rem;
 }
 
+.section > p,
 .section-lead {
 	max-width: var(--content-narrow);
+	line-height: 1.7;
 	color: var(--muted);
 }
 
+.section-title {
+	font-size: var(--t-h2);
+	margin-bottom: 0.55rem;
+}
+
+@media (max-width: 560px) {
+	.standin-shell {
+		padding-top: 0.5rem;
+	}
+
+	.page,
+	.hero {
+		padding-inline: 1rem;
+	}
+
+	.hero h1 {
+		max-width: 100%;
+	}
+}
+
 .panel {
-	padding: 1.25rem;
+	padding: 1.15rem 1.2rem;
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius-md);
 }
 
 .callout {
-	padding: 1rem 1.25rem;
-	background: var(--surface-inset);
-	border: 1px solid var(--border);
+	padding: 1rem 1.1rem;
+	background: var(--accent-tint);
+	border: 1px solid var(--border-strong);
 	border-radius: var(--radius-md);
+	line-height: 1.6;
 }
 
 .card-grid {
 	display: grid;
 	gap: 1rem;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 }
 
 .card {
 	display: grid;
 	gap: 0.6rem;
 	align-content: start;
-	padding: 1rem;
+	padding: 1.05rem 1.1rem;
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius-md);
@@ -214,7 +277,8 @@ a.card:hover {
 }
 
 .card h3 {
-	font-size: 1.2rem;
+	font-size: var(--t-h3);
+	line-height: 1.25;
 }
 
 .card p {
@@ -227,12 +291,14 @@ a.card:hover {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	gap: 0.5rem;
+	min-height: 2.85rem;
 	padding: 0.75rem 1.3rem;
 	border-radius: var(--radius-md);
 	font: inherit;
+	font-size: var(--t-small);
 	font-weight: 600;
 	text-decoration: none;
-	box-shadow: var(--shadow-sm);
 	cursor: pointer;
 }
 
@@ -244,7 +310,8 @@ a.card:hover {
 
 .button:hover,
 .button:focus-visible {
-	background: #163c66;
+	background: var(--navy-hover);
+	border-color: var(--navy-hover);
 	color: #ffffff;
 }
 
@@ -252,6 +319,19 @@ a.card:hover {
 	background: var(--surface);
 	color: var(--text);
 	border: 1px solid var(--border-strong);
+}
+
+.button-secondary:hover,
+.button-secondary:focus-visible {
+	color: var(--text);
+	border-color: var(--accent);
+}
+
+@media (max-width: 560px) {
+	.button,
+	.button-secondary {
+		width: 100%;
+	}
 }
 
 /* Mirrors the site's global table rule (layout.css), so local tests see the

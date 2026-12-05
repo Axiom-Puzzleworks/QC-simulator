@@ -13,7 +13,8 @@
 		<span class="eyebrow">Error {page.status}</span>
 		<h1>{page.status === 404 ? 'That page does not exist.' : 'Something went wrong.'}</h1>
 		<p class="hero-copy">
-			<a href={resolve('/labs/quantum-threat-explorer')}>Return to the start of the explorer.</a>
+			<a href={resolve('/projects/quantum-threat-explorer')}>Return to the start of the explorer.</a
+			>
 		</p>
 	</section>
 </article>

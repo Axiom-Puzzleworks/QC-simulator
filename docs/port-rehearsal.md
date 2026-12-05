@@ -1,5 +1,7 @@
 # Port rehearsal
 
+> **Superseded path (5 December 2026).** This rehearsal ran against the v4 site, where the explorer was to live under `/labs` with a `labs.ts` entry. The v5 site retired Labs; the explorer now lives at `/projects/quantum-threat-explorer` with a `projects.ts` entry. [PORTING.md](PORTING.md) has the current procedure. The record below is kept as it was.
+
 **Date:** 31 October 2026
 **Plan:** [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), phase 7 task 6. **Guide followed:** [PORTING.md](PORTING.md), sections 3 and 5.
 **Explorer commit:** this repository at the commit that adds this file.

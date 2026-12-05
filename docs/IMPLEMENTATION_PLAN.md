@@ -97,7 +97,7 @@ Tasks:
 7. `viz/Histogram.svelte`: measurement histogram with expected distribution overlay and accumulating tally, in navy and gold-bronze only.
 8. A `/dev/gallery` route, outside the ported path so it never reaches the site, showing each component driven by a live N = 15 run, in the site's `.page`/`.section` layout vocabulary.
 9. Visual regression baselines in Playwright for each component.
-10. **Port readiness** ([PORTING.md](PORTING.md) section 4): once the sponsor chooses the URL, move the routes under `src/routes/labs/<slug>/` so the local address matches production, with `/` redirecting there; scope every explorer style under a root class so nothing applies to `body` or bare headings; move delivered visual assets under `src/lib/quantum` so the `$visuals` alias is local-only.
+10. **Port readiness** ([PORTING.md](PORTING.md) section 4): once the sponsor chooses the URL, move the routes under `src/routes/projects/<slug>/` so the local address matches production, with `/` redirecting there; scope every explorer style under a root class so nothing applies to `body` or bare headings; move delivered visual assets under `src/lib/quantum` so the `$visuals` alias is local-only.
 
 **Milestone M2:** gallery route shows the N = 15 circuit scrubbing from setup to the four-peak distribution, at 60 fps, with the worker doing the work.
 
@@ -123,7 +123,7 @@ Tasks:
 
 Tasks:
 
-1. Explorer shell as a nested layout under `/labs/<slug>`: progress rail, module page template built from the site's class vocabulary (`.page`, `.hero`, `.section`, `.panel`, `.callout`) scoped under the explorer's root class, "Simulated on your device" label, reduced-motion handling, visible breadcrumb, and a head component with the same interface as the site's `SeoHead`. Light mode only. The root layout keeps only a local stand-in for the site's masthead and footer, and is never ported. Decided by the sponsor on 31 October 2026: the explorer sits inside the site's chrome (no layout reset).
+1. Explorer shell as a nested layout under `/projects/<slug>`: progress rail, module page template built from the site's class vocabulary (`.page`, `.hero`, `.section`, `.panel`, `.callout`) scoped under the explorer's root class, "Simulated on your device" label, reduced-motion handling, visible breadcrumb, and a head component with the same interface as the site's `SeoHead`. Light mode only. The root layout keeps only a local stand-in for the site's masthead and footer, and is never ported. Decided by the sponsor on 31 October 2026: the explorer sits inside the site's chrome (no layout reset).
 2. mdsvex pipeline with the custom components (`<BoardSummary>`, `<Interactive>`, `<Maths>`, `<Callout>`, `<SelfCheck>`, `<Cite>`), build-time KaTeX rendering, the citation-id build check, and a lint rule forbidding `{@html}` in lesson files.
 3. Module 5 stage-by-stage flow (eight stages as described in the design), wiring `StateGrid`, `CircuitDiagram`, `Histogram`.
 4. `viz/ContinuedFractionLadder.svelte` and the factor-extraction and key-reconstruction panels.
@@ -136,7 +136,7 @@ Tasks:
 
 **Milestone M3:** sponsor demo of the Shor module, run locally. Go/no-go on the remaining scope and re-baseline of the schedule.
 
-**Phase 3 status (31 October 2026): built and tested; the sponsor demo (task 10) is next.** Open `http://localhost:5173/labs/quantum-threat-explorer/breaking-the-key` after `npm run dev`. Differences from the task list:
+**Phase 3 status (31 October 2026): built and tested; the sponsor demo (task 10) is next.** Open `http://localhost:5173/projects/quantum-threat-explorer/breaking-the-key` after `npm run dev`. Differences from the task list:
 
 - **Chrome.** Decided by the sponsor: the explorer sits inside the site's masthead and footer.
 - **Maths.** KaTeX runs at build time but emits MathML only. The browser renders it natively, so no KaTeX fonts or stylesheet ship, and screen readers can read it. Lesson authors write `\(…\)` and `\[…\]`.
@@ -366,17 +366,17 @@ The brief's order of work follows this plan: chart foundations and the Shor visu
 
 ## 7. Risks, dependencies and mitigations
 
-| Risk                                                                          | Likelihood        | Impact                                      | Mitigation                                                                                                                                  | Owner             |
-| ----------------------------------------------------------------------------- | ----------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| Site framework versions move on during the sixteen weeks                      | Medium            | Integration friction later                  | Pin the site's major versions at the start; re-check at the port rehearsal and upgrade then if needed                                       | Developer         |
-| Accidental change to the Axiom-verity.com repository                          | Low               | Breach of the sponsor's instruction         | All work in `QC-simulator`; the site repository is opened read-only for reference; the ADR states the boundary                              | Developer         |
-| Several future projects share the Axiom-verity.com domain and `/labs` section | Medium            | Naming or routing collisions at publication | Keep all code under `$lib/quantum` and all routes under one slug; the slug follows the `/labs/<project>` convention in PORTING.md section 2 | Developer         |
-| SME reviewers unavailable in the review windows                               | Medium            | Launch slips                                | Book both windows at project start; allow asynchronous review via screen-share recordings, a draft port, and a comments document            | Project lead      |
-| Canvas/SVG performance on low-end corporate laptops                           | Medium            | Degraded experience                         | Worker isolation, Canvas above 64 states, snapshot-per-stage for large circuits, nightly throttled tests                                    | Developer         |
-| Mathematical error in prose or maths layer                                    | Medium            | Credibility                                 | Specification numbers pinned in tests; every maths-layer formula cross-checked by SME; ADR records any deviation from the specification     | Developer and SME |
-| Scope growth in Lab mode                                                      | High              | Schedule                                    | Gate set frozen in design section 5.3; new gates go to v1.1 backlog                                                                         | Project lead      |
-| Resource estimates in module 7 go stale                                       | Certain over time | Credibility                                 | Single data file with review dates; quarterly review task in the runbook                                                                    | Content author    |
-| mdsvex diverges from the site's content pattern                               | Medium            | Conversion effort at publication            | Prose kept separable from components; dry-run conversion of one module in the readiness review quantifies the cost                          | Developer         |
+| Risk                                                                              | Likelihood        | Impact                                      | Mitigation                                                                                                                                  | Owner             |
+| --------------------------------------------------------------------------------- | ----------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| Site framework versions move on during the sixteen weeks                          | Medium            | Integration friction later                  | Pin the site's major versions at the start; re-check at the port rehearsal and upgrade then if needed                                       | Developer         |
+| Accidental change to the Axiom-verity.com repository                              | Low               | Breach of the sponsor's instruction         | All work in `QC-simulator`; the site repository is opened read-only for reference; the ADR states the boundary                              | Developer         |
+| Several future projects share the Axiom-verity.com domain and `/projects` section | Medium            | Naming or routing collisions at publication | Keep all code under `$lib/quantum` and all routes under one slug; the slug follows the `/labs/<project>` convention in PORTING.md section 2 | Developer         |
+| SME reviewers unavailable in the review windows                                   | Medium            | Launch slips                                | Book both windows at project start; allow asynchronous review via screen-share recordings, a draft port, and a comments document            | Project lead      |
+| Canvas/SVG performance on low-end corporate laptops                               | Medium            | Degraded experience                         | Worker isolation, Canvas above 64 states, snapshot-per-stage for large circuits, nightly throttled tests                                    | Developer         |
+| Mathematical error in prose or maths layer                                        | Medium            | Credibility                                 | Specification numbers pinned in tests; every maths-layer formula cross-checked by SME; ADR records any deviation from the specification     | Developer and SME |
+| Scope growth in Lab mode                                                          | High              | Schedule                                    | Gate set frozen in design section 5.3; new gates go to v1.1 backlog                                                                         | Project lead      |
+| Resource estimates in module 7 go stale                                           | Certain over time | Credibility                                 | Single data file with review dates; quarterly review task in the runbook                                                                    | Content author    |
+| mdsvex diverges from the site's content pattern                                   | Medium            | Conversion effort at publication            | Prose kept separable from components; dry-run conversion of one module in the readiness review quantifies the cost                          | Developer         |
 
 ---
 
@@ -384,7 +384,7 @@ The brief's order of work follows this plan: chart foundations and the Shor visu
 
 Not in scope for v1.0 but recorded so the architecture leaves room:
 
-- Publication on Axiom-verity.com as a native `/labs` route, with an accompanying `/learning` path walking the eight modules in order, if the sponsor decides to proceed after the port rehearsal.
+- Publication on Axiom-verity.com as a native `/projects` route, with an accompanying `/learning` path walking the eight modules in order, if the sponsor decides to proceed after the port rehearsal.
 - Noise model toggle (depolarising and dephasing channels) to show why error correction is needed.
 - WebGL Bloch sphere, if the SVG version proves limiting.
 - Shor on user-chosen semiprimes up to N = 63 in Lab mode.

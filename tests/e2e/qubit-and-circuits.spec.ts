@@ -3,8 +3,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const QUBIT = '/labs/quantum-threat-explorer/meet-the-qubit';
-const CIRCUITS = '/labs/quantum-threat-explorer/building-circuits';
+const QUBIT = '/projects/quantum-threat-explorer/meet-the-qubit';
+const CIRCUITS = '/projects/quantum-threat-explorer/building-circuits';
 
 function watchErrors(page: Page): string[] {
 	const errors: string[] = [];

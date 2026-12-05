@@ -6,7 +6,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const OUT = 'visuals/reference';
-const EXPLORER = '/labs/quantum-threat-explorer';
+const EXPLORER = '/projects/quantum-threat-explorer';
 
 async function shot(target: Locator | Page, name: string): Promise<void> {
 	await target.screenshot({ path: `${OUT}/${name}.png` });

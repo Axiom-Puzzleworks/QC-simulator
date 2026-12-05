@@ -2,7 +2,10 @@
 	LOCAL STAND-IN for the Axiom-verity.com root layout. NOT PORTED.
 
 	On the live site, its own +layout.svelte supplies the skip link, sticky
-	masthead, breadcrumb and footer around every page, including the explorer.
+	masthead (a 4px navy rule over a 64px bar), the Research section's 44px
+	sub-nav, the breadcrumb and footer around every page, including the
+	explorer. The heights here match, so sticky offsets and scrolling behave
+	the same locally.
 	This plain version only stands in for them, so the explorer can be seen
 	locally inside something shaped like the site. See docs/PORTING.md.
 -->
@@ -17,16 +20,24 @@
 
 <header class="standin-masthead">
 	<div class="standin-inner">
-		<a class="standin-wordmark" href={resolve('/labs/quantum-threat-explorer')}>
+		<a class="standin-wordmark" href={resolve('/projects/quantum-threat-explorer')}>
 			Axiom <span>Verity</span>
 		</a>
 		<p class="mono">Local stand-in for the site masthead</p>
 	</div>
 </header>
 
-<main id="main-content">
-	{@render children()}
-</main>
+<nav class="standin-subnav" aria-label="Section">
+	<div class="standin-inner">
+		<p class="mono">Research · local stand-in for the section sub-nav</p>
+	</div>
+</nav>
+
+<div class="standin-shell">
+	<main id="main-content">
+		{@render children()}
+	</main>
+</div>
 
 <footer class="standin-footer">
 	<div class="standin-inner">
@@ -36,9 +47,25 @@
 
 <style>
 	.standin-masthead {
-		border-top: 3px solid var(--navy);
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		border-top: 4px solid var(--navy);
 		border-bottom: 1px solid var(--border);
-		background: rgba(247, 247, 245, 0.96);
+		background: var(--bg);
+	}
+
+	.standin-masthead .standin-inner {
+		min-height: 64px;
+	}
+
+	.standin-subnav {
+		background: var(--surface);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.standin-subnav .standin-inner {
+		min-height: 44px;
 	}
 
 	.standin-inner {

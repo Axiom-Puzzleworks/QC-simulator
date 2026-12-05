@@ -24,13 +24,15 @@
 		<div class="qte-button-row">
 			<a
 				class="button"
-				href={resolve('/labs/quantum-threat-explorer/[module]', { module: firstExecutive.slug })}
+				href={resolve('/projects/quantum-threat-explorer/[module]', {
+					module: firstExecutive.slug
+				})}
 			>
 				Executive path, about {executiveMinutes} minutes
 			</a>
 			<a
 				class="button-secondary"
-				href={resolve('/labs/quantum-threat-explorer/[module]', { module: modules[0].slug })}
+				href={resolve('/projects/quantum-threat-explorer/[module]', { module: modules[0].slug })}
 			>
 				Full journey, about {totalMinutes} minutes
 			</a>
@@ -49,7 +51,7 @@
 				<li>
 					<a
 						class="card"
-						href={resolve('/labs/quantum-threat-explorer/[module]', { module: m.slug })}
+						href={resolve('/projects/quantum-threat-explorer/[module]', { module: m.slug })}
 					>
 						<Visual id="module-thumbnails" file="module-thumbnails-{m.number}" />
 						<span class="eyebrow">

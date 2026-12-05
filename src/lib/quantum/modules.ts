@@ -2,7 +2,7 @@
 // truth for the landing page, the progress rail and the module routes.
 
 /** Where the explorer lives, locally and on axiom-verity.com (docs/PORTING.md section 2). */
-export const EXPLORER_PATH = '/labs/quantum-threat-explorer';
+export const EXPLORER_PATH = '/projects/quantum-threat-explorer';
 
 /** The path of one module's page. */
 export function modulePath(slug: string): string {

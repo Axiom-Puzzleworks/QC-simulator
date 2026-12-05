@@ -1,7 +1,7 @@
 <!--
 	LOCAL ONLY, NOT PORTED. The phase 2 component gallery and milestone M2
 	demonstration: every visual primitive driven by a live Shor run, with the
-	simulation in a Web Worker. Lives outside /labs/quantum-threat-explorer, so
+	simulation in a Web Worker. Lives outside /projects/quantum-threat-explorer, so
 	the port (which copies only that path) never includes it.
 -->
 <script lang="ts">

@@ -3,7 +3,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const MODULE = '/labs/quantum-threat-explorer/shrinking-the-haystack';
+const MODULE = '/projects/quantum-threat-explorer/shrinking-the-haystack';
 
 test('prerendered HTML has the lesson and the starting state', async ({ request }) => {
 	const html = await (await request.get(MODULE)).text();

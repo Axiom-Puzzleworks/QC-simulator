@@ -96,6 +96,6 @@
 	.qte-current {
 		font-size: 0.8rem;
 		color: var(--accent-ink);
-		font-weight: 700;
+		font-weight: 600;
 	}
 </style>

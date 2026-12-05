@@ -3,7 +3,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const EXPLORER = '/labs/quantum-threat-explorer';
+const EXPLORER = '/projects/quantum-threat-explorer';
 const PAGES = [
 	'why-you-are-here',
 	'locks-made-of-numbers',

@@ -6,7 +6,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const MODULE = '/labs/quantum-threat-explorer/breaking-the-key';
+const MODULE = '/projects/quantum-threat-explorer/breaking-the-key';
 
 async function open(page: Page): Promise<string[]> {
 	const errors: string[] = [];

@@ -21,7 +21,7 @@
 <div class="qte">
 	<div class="qte-header">
 		<div class="qte-header-inner">
-			<a class="qte-wordmark" href={resolve('/labs/quantum-threat-explorer')}>
+			<a class="qte-wordmark" href={resolve('/projects/quantum-threat-explorer')}>
 				<Visual id="brand-mark" alt="Quantum Threat Explorer">
 					{#snippet fallback()}
 						<span class="qte-wordmark-text">Quantum Threat <em>Explorer</em></span>
@@ -35,7 +35,7 @@
 				{#each modules as m (m.slug)}
 					<li>
 						<a
-							href={resolve('/labs/quantum-threat-explorer/[module]', { module: m.slug })}
+							href={resolve('/projects/quantum-threat-explorer/[module]', { module: m.slug })}
 							aria-current={current === m.slug ? 'page' : undefined}
 						>
 							<span class="mono">{m.number}</span>

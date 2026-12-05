@@ -84,7 +84,7 @@
 	.qte-step-label {
 		display: block;
 		font-size: 0.75rem;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--muted);
 	}
 
