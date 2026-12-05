@@ -3,8 +3,6 @@
 **Date:** 31 October 2026
 **Plan:** [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), phase 7 tasks 3, 4 and 5. The port rehearsal (task 6) has its own report: [port-rehearsal.md](port-rehearsal.md).
 
-These are the automated and developer-run parts of phase 7. The subject-matter reviews, usability walkthroughs, the manual screen-reader pass and the sign-offs (tasks 1, 2 and 7, and part of 3) need people and are not covered here.
-
 ## Accessibility (task 3)
 
 A new suite, `tests/e2e/audit.spec.ts`, runs with every `npm run verify`:
@@ -65,7 +63,6 @@ The plan's targets are performance 90 or more, accessibility 100 and best practi
 
 **Recommendation:** move to SvelteKit 3 together with the site, not ahead of it. The two must stay on the same major version for the port to remain a copy, and the site is on SvelteKit 2 today.
 
-## Not yet done
+## Update, 5 December 2026
 
-- Phase 7 tasks 1, 2 and 7 (reviews and sign-off), and the manual screen-reader pass.
-- Tagging v1.0.0, which follows the sign-offs.
+`npm audit fix` moved SvelteKit to 2.70.4, adapter-static to 3.0.11 and the linter chain to current releases. Three advisories remain (one high, two low), all in SvelteKit features the explorer does not use (remote functions, query batching and cookie parsing); their fixes need SvelteKit 3.

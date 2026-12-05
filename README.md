@@ -13,7 +13,7 @@ This repository is the local build environment: everything is developed, tested 
 
 ## Status
 
-Phases 0 to 6 are complete: all eight modules are built, from "Why you are here" to "The scale wall and what to do", and the simulation engine reproduces every number in the specification in a Web Worker. Before the content freeze, the sources and the real-hardware estimates still need verifying; until then the explorer marks them "to be verified" or "TBC". Phase 7's developer work is done: an accessibility audit, a performance and security pass ([docs/hardening-report.md](docs/hardening-report.md)) and a port rehearsal ([docs/port-rehearsal.md](docs/port-rehearsal.md)). The reviews, sign-offs and the v1.0.0 tag remain; what is waiting on the sponsor is in [docs/sponsor-actions.md](docs/sponsor-actions.md).
+Version 1.0.0, released 5 December 2026 ([release notes](docs/release-notes/1.0.0.md)). All eight modules are complete, from "Why you are here" to "The scale wall and what to do". The simulation engine reproduces every number in the specification in a Web Worker, every source is verified and every figure is cited. Accessibility, performance and security are covered in [docs/hardening-report.md](docs/hardening-report.md), and the move into the site is rehearsed in [docs/port-rehearsal.md](docs/port-rehearsal.md).
 
 ```sh
 npm run shor                 # break the specification's toy RSA key on the command line
@@ -26,8 +26,10 @@ Node 26.12.1 or later; `.nvmrc` pins 26.13.0, the current active LTS release, wh
 
 ```sh
 npm install
-npm run dev            # then open http://localhost:5173
+npm start              # build the explorer and open it in your browser
 ```
+
+For development, `npm run dev` serves it with live reloading at http://localhost:5173.
 
 The explorer lives at `/labs/quantum-threat-explorer`, the same path it will have on axiom-verity.com; `/` redirects there. The component gallery is at `/dev/gallery`.
 

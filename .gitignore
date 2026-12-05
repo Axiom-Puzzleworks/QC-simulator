@@ -27,3 +27,6 @@ vite.config.ts.timestamp-*
 # Cowork work in progress: never committed (visuals/BRIEF.md section 8)
 /visuals/drafts/*
 !/visuals/drafts/.gitkeep
+
+# Local working notes: never committed
+/.internal/

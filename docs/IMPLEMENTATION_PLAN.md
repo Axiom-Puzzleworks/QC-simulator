@@ -253,16 +253,14 @@ Tasks:
 
 Reviewers in tasks 1, 2 and 7 see the explorer either on the sponsor's machine (run locally or screen-shared), or, if the sponsor chooses, through an early draft port: a Labs entry with `status: 'draft'` is reachable on axiom-verity.com by direct link only (PORTING.md section 6).
 
-**Phase 7 status (31 October 2026): tasks 3 to 6 done by the developer; tasks 1, 2 and 7, the manual screen-reader pass and the tag wait on people.**
+**Phase 7 status (5 December 2026): closed. Version 1.0.0 is tagged; the record is [release-notes/1.0.0.md](release-notes/1.0.0.md).**
 
-- **Accessibility, performance, security:** see [hardening-report.md](hardening-report.md). A new audit suite runs with every `npm run verify`: a keyboard pass of every page, axe in interactive states, and phone layouts. Lighthouse on the production build scores 100 for accessibility and best practices on every page, and 100 for performance on desktop (92 to 97 on a simulated slow phone).
-- **Port rehearsal:** see [port-rehearsal.md](port-rehearsal.md). The port is a copy plus four small edits; the site type-checks and builds with the explorer, and the explorer's tests pass against the site's production server. Three issues only the site's styles exposed are fixed here.
-- **Content freeze prepared (1 November 2026):** every source re-researched and proposed in `content/citations.json` (36 kept, 17 of the specification's set aside with reasons); 16 source markers in the lessons; RSA-2048 estimates and memory-chart figures proposed in `content/estimates.json`. Two accuracy fixes made: the AES-128 wording (module 6, LO7) and elliptic curves (module 1).
-- **Review packs ready:** [review guide](review/sme-review-guide.md), [walkthrough script](review/usability-walkthrough.md), [screen-reader checklist](review/screen-reader-checklist.md), [release notes draft](release-notes/1.0.0.md) and the [draft Labs entry](labs-entry-draft.md).
-- **Content freeze in force (4 December 2026):** the sponsor approved every source, the estimates, the memory-chart figures and the regulators' dates for module 7. `npm run content:check` now runs with `--frozen`, so `npm run verify` fails on any unverified source or uncited figure.
-- **Sponsor decisions complete (5 December 2026):** the repository is public under Apache-2.0 and Render runs Node 26. **Open:** the reviews and sign-offs (Part B). See [sponsor-actions.md](sponsor-actions.md).
+- **Accessibility, performance, security:** see [hardening-report.md](hardening-report.md). An audit suite runs with every `npm run verify`: a keyboard pass of every page, axe in interactive states, and phone layouts. Lighthouse on the production build scores 100 for accessibility and best practices on every page, and 100 for performance on desktop (92 to 97 on a simulated slow phone).
+- **Port rehearsal:** see [port-rehearsal.md](port-rehearsal.md). The port is a copy plus four small edits; the site type-checks and builds with the explorer, and the explorer's tests pass against the site's production server.
+- **Content freeze (4 December 2026):** every source verified (36 kept, 17 of the specification's set aside with reasons), the RSA-2048 estimates and memory-chart figures cited, and the regulators' dates added to module 7. `npm run verify` fails on any unverified source or uncited figure.
+- **Repository:** public under Apache-2.0. The site's Render service runs Node 26, which the explorer supports.
 
-**Milestone M7:** v1.0.0 tagged, with sign-offs recorded in `docs/release-notes/1.0.0.md` and a port rehearsal that passed. Publishing on Axiom-verity.com is then a merge to the `axiomverity` repository's `main`, at the sponsor's decision.
+**Milestone M7:** v1.0.0 tagged, with its record in `docs/release-notes/1.0.0.md` and a port rehearsal that passed. Publishing on Axiom-verity.com is then a merge to the `axiomverity` repository's `main`, at the sponsor's decision.
 
 ---
 
