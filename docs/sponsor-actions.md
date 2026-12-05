@@ -1,12 +1,8 @@
 # Sponsor actions
 
-**Updated:** 4 December 2026. Everything that is waiting on you, in the order that unblocks the most.
+**Updated:** 5 December 2026. Every decision in Part A is made; what remains is the people's work in Part B.
 
-## Still open
-
-**A9. Node version on Render.** In the Render dashboard, check which Node version the site's service uses and send it to the developer. The explorer is tested on Node 26.13.
-
-## Part A: decided 4 December 2026
+## Part A: decided 4 and 5 December 2026
 
 | #   | Decision                       | Applied                                                                                                                                                                                                                        |
 | --- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -18,6 +14,7 @@
 | A6  | Regulators' dates              | Module 7 now gives NIST's 2030 and 2035 dates and the NCSC's 2028, 2031 and 2035 milestones, as dates for finishing the change, not forecasts                                                                                  |
 | A7  | Repository link and licence    | Public under Apache-2.0; the Labs entry links this repository                                                                                                                                                                  |
 | A8  | Governance-note links          | No links: the draft Labs entry's four notes stand on their own                                                                                                                                                                 |
+| A9  | Node version on Render         | Node 26, the same major version as this repository (tested on 26.13.0). At the port, pin the site to 26.12.1 or later, the first release with the October 2026 security fixes                                                  |
 | A10 | How reviewers see the explorer | Screen share from your machine, unless you choose a draft port later                                                                                                                                                           |
 
 **The content freeze is in force:** `npm run verify` now fails on any unverified source or uncited figure.

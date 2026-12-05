@@ -13,14 +13,14 @@ The rehearsal ran in a throwaway local clone of the site, made with `git clone` 
 
 ## What was done in the clone
 
-| Step (PORTING.md section 5)          | Change                                                                                                                                                                                                              | Result                                                                 |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| 1. Copy the folders                  | `src/lib/quantum/` and `src/routes/labs/quantum-threat-explorer/` copied unchanged                                                                                                                                  | No conflicts: neither path exists in the site                          |
-| 2. Labs entry                        | A `quantum-threat-explorer` entry in `src/lib/labs.ts` with `status: 'draft'`                                                                                                                                       | Type-checks. Draft keeps it off the Labs index, sitemap and `llms.txt` |
-| 3. Sitemap and `llms.txt`            | Not needed while the entry is a draft                                                                                                                                                                               | See "When the entry is published" below                                |
-| 4. Dependencies and Vite settings    | `comlink` (runtime); `katex` and `mdsvex` (build); in `vite.config.ts`, `extensions: ['.svelte', '.svx']` and `preprocess: [mathsPreprocessor(), mdsvex({ extensions: ['.svx'] })]`; two lines in `.prettierignore` | All resolve; the site's own Tailwind and runes settings are unaffected |
-| 5. Node version                      | Rehearsed on Node 26.13.0. The site asks only for Node 20 or later and has no `render.yaml` or `.node-version`                                                                                                      | **Open:** confirm the Node version in the Render dashboard (see below) |
-| 6. `check`, `lint`, `build`, preview | See the next section                                                                                                                                                                                                | Pass, with the site's own pre-existing lint findings unchanged         |
+| Step (PORTING.md section 5)          | Change                                                                                                                                                                                                              | Result                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| 1. Copy the folders                  | `src/lib/quantum/` and `src/routes/labs/quantum-threat-explorer/` copied unchanged                                                                                                                                  | No conflicts: neither path exists in the site                                                |
+| 2. Labs entry                        | A `quantum-threat-explorer` entry in `src/lib/labs.ts` with `status: 'draft'`                                                                                                                                       | Type-checks. Draft keeps it off the Labs index, sitemap and `llms.txt`                       |
+| 3. Sitemap and `llms.txt`            | Not needed while the entry is a draft                                                                                                                                                                               | See "When the entry is published" below                                                      |
+| 4. Dependencies and Vite settings    | `comlink` (runtime); `katex` and `mdsvex` (build); in `vite.config.ts`, `extensions: ['.svelte', '.svx']` and `preprocess: [mathsPreprocessor(), mdsvex({ extensions: ['.svx'] })]`; two lines in `.prettierignore` | All resolve; the site's own Tailwind and runes settings are unaffected                       |
+| 5. Node version                      | Rehearsed on Node 26.13.0. The site asks only for Node 20 or later and has no `render.yaml` or `.node-version`                                                                                                      | Render runs Node 26 (sponsor, 5 December 2026): compatible; pin 26.12.1 or later at the port |
+| 6. `check`, `lint`, `build`, preview | See the next section                                                                                                                                                                                                | Pass, with the site's own pre-existing lint findings unchanged                               |
 
 The two `.prettierignore` lines are:
 
@@ -74,11 +74,11 @@ Transient colours during the stage strip's 300ms fade were also flagged once; ac
 
 The site uses `@sveltejs/adapter-node` with a sitewide `prerender = true`; the explorer uses `adapter-static` locally. That difference does not matter: the explorer's pages prerender in both, and its root-level files (adapter, root layout, security policy) are local stand-ins that are not ported.
 
-## Open questions for the sponsor
+## Questions for the sponsor: answered
 
-1. **Repository link.** Labs entries describe public repositories (`repoUrl`, `language`, `license`). This repository is private. Make it public, link something else, or extend the Labs entry type for a project without a public repository.
-2. **Governance notes.** The Labs entry's notes should link to existing site glossary, risk and control slugs, which must be verified against live data. Candidates: post-quantum cryptography, crypto-agility, cryptographic inventory, harvest-now-decrypt-later.
-3. **Node version on Render.** Confirm the Node version the Render service uses against the current security release (this repository uses 26.13.0).
+1. **Repository link.** The repository is public under Apache-2.0, so the Labs entry links it (4 December 2026).
+2. **Governance notes.** The notes carry no links and stand on their own (4 December 2026).
+3. **Node version on Render.** Render runs Node 26 (5 December 2026). At the port, pin the site to 26.12.1 or later, for example with a `.node-version` file, so a security floor is guaranteed.
 
 ## When the entry is published
 

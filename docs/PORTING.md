@@ -68,7 +68,7 @@ None of these happens before the sponsor decides to publish.
 2. Add a `labs.ts` entry for the explorer with `status: 'draft'` and its governance notes, linking to the site's existing glossary, risk and control entries where they exist.
 3. Add the module pages to the static list in the site's `sitemap.xml` route, and a line to `llms.txt`.
 4. Add the dependencies the explorer needs to the site's `package.json`, the mdsvex settings to its `vite.config.ts`, and two lines to its `.prettierignore` for the generated visuals manifest and artwork (exact lines in [port-rehearsal.md](port-rehearsal.md)).
-5. Check the Node version the site's Render service uses against the current security release. This repository requires Node 26.12.1 or later; the site's `package.json` asks only for 20 or later.
+5. Pin the site's Node version to 26.12.1 or later, for example with a `.node-version` file. Render runs Node 26 (sponsor, 5 December 2026), but the site's `package.json` asks only for 20 or later, so nothing yet guarantees the October 2026 security fixes.
 6. Run the site's own `npm run check`, `npm run lint` and `npm run build`, then preview locally.
 7. Merge to `main`. Render publishes it.
 
