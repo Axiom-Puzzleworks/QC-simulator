@@ -11,6 +11,10 @@ This repository is the local build environment: everything is developed, tested 
 - Source specification: `Quantum RSA Cracking Specification.docx`
 - Visuals hand-off for the Cowork session: [visuals/BRIEF.md](visuals/BRIEF.md)
 
+## Where this is published
+
+The Quantum Threat Explorer is published as a free course on Axiom Verity, an independent AI governance research lab: [Quantum Threat Explorer](https://axiom-verity.com/projects/quantum-threat-explorer). This repository is where it is built and tested. Each tagged release is copied to the site unchanged.
+
 ## Status
 
 Version 1.0.2, released 5 December 2026 ([release notes](docs/release-notes/1.0.2.md); first release [1.0.0](docs/release-notes/1.0.0.md)). All eight modules are complete, from "Why you are here" to "The scale wall and what to do". The simulation engine reproduces every number in the specification in a Web Worker, every source is verified and every figure is cited. Accessibility, performance and security are covered in [docs/hardening-report.md](docs/hardening-report.md), and the move into the site is rehearsed in [docs/port-rehearsal.md](docs/port-rehearsal.md).
